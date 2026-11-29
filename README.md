@@ -165,43 +165,28 @@ const processor = unified()
   .use(docx, { plugins: [shikiPlugin({ theme: "dark-plus" })] });
 ```
 
-#### Image
+#### Mermaid
 
-Render code blocks as images with `codeToImagePlugin`. `render` returns image data such as PNG and SVG, or `null` to leave the code block to the next plugins.
-
-##### Mermaid
-
-Render [Mermaid](https://mermaid.js.org/) in code blocks with `mermaid` language. It only works in browser.
+Render [Mermaid](https://mermaid.js.org/) in code blocks with `mermaid` language as SVG images with [pele](https://github.com/obsidianmd/pele), which requires `toPng` like other SVG images.
 
 ```javascript
 import { unified } from "unified";
 import markdown from "remark-parse";
-import docx, { browserToPng } from "remark-docx";
-import { codeToImagePlugin } from "remark-docx/plugins/code-to-image";
-import mermaid from "mermaid";
+import docx from "remark-docx";
+import { mermaidPlugin } from "remark-docx/plugins/mermaid";
+import sharp from "sharp";
 
 const processor = unified()
   .use(markdown)
   .use(docx, {
-    image: { toPng: browserToPng },
-    plugins: [
-      codeToImagePlugin({
-        render: async ({ lang, value }) => {
-          if (lang !== "mermaid") return null;
-          // Mermaid leaves its elements in the container if it fails to render
-          const container = document.createElement("div");
-          document.body.appendChild(container);
-          try {
-            const { svg } = await mermaid.render("mermaid", value, container);
-            return new TextEncoder().encode(svg);
-          } finally {
-            container.remove();
-          }
-        },
-      }),
-    ],
+    image: { toPng: ({ buffer }) => sharp(buffer).png().toBuffer() },
+    plugins: [mermaidPlugin()],
   });
 ```
+
+#### Image
+
+Render code blocks as images with `codeToImagePlugin`. `render` returns image data such as PNG and SVG, or `null` to leave the code block to the next plugins.
 
 ##### Graphviz
 
