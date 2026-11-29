@@ -6,8 +6,7 @@ import gfm from "remark-gfm";
 import math from "remark-math";
 import docx, { browserToPng } from "../src";
 import { shikiPlugin } from "../src/plugins/shiki";
-import { codeToImagePlugin } from "../src/plugins/code-to-image";
-import mermaid from "mermaid";
+import { mermaidPlugin } from "../src/plugins/mermaid";
 // @ts-expect-error no type definition
 import readmeMd from "../README.md?raw";
 // @ts-expect-error no type definition
@@ -28,23 +27,7 @@ const toDocxProcessor = unified()
   .use(math)
   .use(docx, {
     image: { toPng: browserToPng },
-    plugins: [
-      codeToImagePlugin({
-        render: async ({ lang, value }) => {
-          if (lang !== "mermaid") return null;
-          const container = document.createElement("div");
-          document.body.appendChild(container);
-          try {
-            return new TextEncoder().encode(
-              (await mermaid.render("mermaid", value, container)).svg,
-            );
-          } finally {
-            container.remove();
-          }
-        },
-      }),
-      shikiPlugin({ theme: "everforest-dark" }),
-    ],
+    plugins: [mermaidPlugin(), shikiPlugin({ theme: "everforest-dark" })],
   });
 
 export default {

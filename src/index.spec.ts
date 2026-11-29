@@ -11,6 +11,7 @@ import prettier from "prettier";
 import docx, { type DocxOptions } from ".";
 import { shikiPlugin } from "./plugins/shiki";
 import { codeToImagePlugin } from "./plugins/code-to-image";
+import { mermaidPlugin } from "./plugins/mermaid";
 import { readFile } from "fs/promises";
 
 const FIXTURE_PATH = "../fixtures";
@@ -648,6 +649,20 @@ describe("e2e", () => {
       // Highlighted by shiki
       expect(xml).toContain("<w:color ");
     });
+  });
+
+  it("mermaid", async () => {
+    const md = await fs.readFile(path.join(fixturesDir, "mermaid.md"));
+    const doc = await processor({
+      image: {
+        toPng: async () =>
+          (await fs.readFile(path.join(fixturesDir, "images/img.png"))).buffer,
+      },
+      plugins: [mermaidPlugin()],
+    }).process(md);
+    for await (const xml of readDocx(doc.value)) {
+      expect(xml).toMatchSnapshot();
+    }
   });
 
   it("code", async () => {
