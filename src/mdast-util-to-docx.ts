@@ -684,7 +684,13 @@ const buildFootnoteDefinition: NodeBuilder<"footnoteDefinition"> = (
   ctx,
 ) => {
   const contents = ctx
-    .render(children, { ...ctx, inFootnote: true })
+    .render(children, {
+      ...ctx,
+      inFootnote: true,
+      // A definition gives only the content of its note, which is not part of the blockquote or list the definition is written in
+      quote: undefined,
+      list: undefined,
+    })
     .filter((c) => c instanceof Paragraph);
   ctx.footnote.set(ctx.footnote.id(identifier), contents);
   return null;
