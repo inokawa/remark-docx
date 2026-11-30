@@ -279,8 +279,6 @@ const processor = unified()
   });
 ```
 
-Other languages can be rendered with servers such as [Kroki](https://kroki.io/). Note that code blocks are sent to the server.
-
 ## Documentation
 
 - [API reference](./docs/API.md)
