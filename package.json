@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@prettier/plugin-xml": "^3.4.2",
-    "@storybook/react-vite": "^10.6.7",
+    "@storybook/react-vite": "^11.0.0",
     "@types/file-saver": "^2.0.7",
     "@types/lodash.debounce": "^4.0.9",
     "@types/mdast": "^4.0.3",
@@ -68,7 +68,7 @@
     "remark-gfm": "^4.0.0",
     "remark-math": "^6.0.0",
     "remark-parse": "^11.0.0",
-    "storybook": "^10.6.7",
+    "storybook": "^11.0.0",
     "typedoc": "^0.28.14",
     "typedoc-plugin-markdown": "^4.9.0",
     "typescript": "^6.0.0",
