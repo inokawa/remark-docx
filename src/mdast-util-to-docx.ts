@@ -866,22 +866,6 @@ const loadWithFetch: LoadFn = async (url) => {
 
 const MAX_CACHE_SIZE = 100;
 
-const loadImage = async (
-  url: string,
-  file: VFile,
-  load: LoadFn,
-  toPng: ToPngFn | undefined,
-): Promise<DocxImageData | undefined> => {
-  let data: ArrayBuffer;
-  try {
-    data = toArrayBuffer(await load(url, file));
-  } catch (e) {
-    warnOnce(`Failed to load image: ${url} ${e}`);
-    return;
-  }
-  return readImage(data, toPng, url);
-};
-
 const loadImages = async (
   urls: ReadonlySet<string>,
   images: Map<string, DocxImageData | null>,
@@ -896,9 +880,19 @@ const loadImages = async (
       }
       // Relative urls may point to different images from other files
       const key = `${file.dirname}\0${url}`;
-      const image = cache.get(key) ?? (await loadImage(url, file, load, toPng));
+      let image = cache.get(key);
       if (!image) {
-        return;
+        let data: ArrayBuffer;
+        try {
+          data = toArrayBuffer(await load(url, file));
+        } catch (e) {
+          warnOnce(`Failed to load image: ${url} ${e}`);
+          return;
+        }
+        image = await readImage(data, toPng, url);
+        if (!image) {
+          return;
+        }
       }
       cache.set(key, image);
       // Plugins may have set this url while loading.
