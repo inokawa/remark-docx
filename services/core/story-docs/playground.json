@@ -1,0 +1,60 @@
+{
+  "components": {
+    "playground": {
+      "id": "playground",
+      "name": "Playground",
+      "path": "./stories/playground.stories.tsx",
+      "stories": {
+        "playground--readme": {
+          "id": "playground--readme",
+          "name": "Readme",
+          "snippet": "const Readme = () => <Component text={readmeMd} />;",
+          "template": [
+            "const Readme = () => <Component text={readmeMd} />;"
+          ]
+        },
+        "playground--footnotes": {
+          "id": "playground--footnotes",
+          "name": "Footnotes",
+          "snippet": "const Footnotes = () => <Component text={footnotesMd} />;",
+          "template": [
+            "const Footnotes = () => <Component text={footnotesMd} />;"
+          ]
+        },
+        "playground--code": {
+          "id": "playground--code",
+          "name": "Code",
+          "snippet": "const Code = () => <Component text={\"```ts\\n\" + codeTs + \"\\n```\"} />;",
+          "template": [
+            "const Code = () => <Component text={\"```ts\\n\" + codeTs + \"\\n```\"} />;"
+          ]
+        },
+        "playground--latex": {
+          "id": "playground--latex",
+          "name": "Latex",
+          "snippet": "const Latex = () => <Component text={latexMd} />;",
+          "template": [
+            "const Latex = () => <Component text={latexMd} />;"
+          ]
+        },
+        "playground--mermaid": {
+          "id": "playground--mermaid",
+          "name": "Mermaid",
+          "snippet": "const Mermaid = () => <Component text={mermaidMd} />;",
+          "template": [
+            "const Mermaid = () => <Component text={mermaidMd} />;"
+          ]
+        },
+        "playground--html": {
+          "id": "playground--html",
+          "name": "Html",
+          "snippet": "const Html = () => {\n  const url = \"https://en.wikipedia.org/w/rest.php/v1/page/HTML/html\";\n  const [html, setHtml] = useState(\"\");\n  useEffect(() => {\n    (async () => {\n      const res = await fetch(url);\n      if (res.ok) {\n        const h = await res.text();\n        const dom = new DOMParser().parseFromString(h, \"text/html\");\n        const serializer = new XMLSerializer();\n        setHtml(\n          [...dom.body.childNodes]\n            .map((t) => serializer.serializeToString(t))\n            .join(\"\\n\"),\n        );\n      } else {\n        setHtml(`${res.status}: ${res.statusText}`);\n      }\n    })();\n  }, []);\n  return html ? (\n    <Component\n      text={`${url}\n\n${html}`}\n    />\n  ) : (\n    <div>loading...</div>\n  );\n};",
+          "template": [
+            "const Html = () => {\n  const url = \"https://en.wikipedia.org/w/rest.php/v1/page/HTML/html\";\n  const [html, setHtml] = useState(\"\");\n  useEffect(() => {\n    (async () => {\n      const res = await fetch(url);\n      if (res.ok) {\n        const h = await res.text();\n        const dom = new DOMParser().parseFromString(h, \"text/html\");\n        const serializer = new XMLSerializer();\n        setHtml(\n          [...dom.body.childNodes]\n            .map((t) => serializer.serializeToString(t))\n            .join(\"\\n\"),\n        );\n      } else {\n        setHtml(`${res.status}: ${res.statusText}`);\n      }\n    })();\n  }, []);\n  return html ? (\n    <Component\n      text={`${url}\n\n${html}`}\n    />\n  ) : (\n    <div>loading...</div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
