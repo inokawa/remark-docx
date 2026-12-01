@@ -37,9 +37,9 @@
   },
   "dependencies": {
     "deepmerge": "^4.3.1",
-    "docx": "^9.16.0",
+    "docx": "^9.16.2",
     "github-slugger": "^2.0.0",
-    "image-size": "^2.1.0",
+    "image-size": "^2.3.0",
     "mdast-util-definitions": "^6.0.0",
     "mdast-util-to-string": "^4.0.0",
     "pele": "^1.13.0",
