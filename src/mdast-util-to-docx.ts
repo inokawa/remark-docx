@@ -275,27 +275,23 @@ const docxParagraph = (options: IParagraphOptions, ctx: Context): Paragraph => {
   const quoteStyle = quote != null && !options.heading && !inFootnote;
   let indent: IParagraphOptions["indent"];
   let numbering: IParagraphOptions["numbering"];
-  if (list) {
-    const { level, meta, continuation } = list;
-    if (continuation) {
-      indent = { left };
-    } else {
-      if (quote != null) {
-        indent = { ...listIndent(level), left };
-      }
-      numbering = {
-        reference:
-          meta.type === "task"
-            ? meta.checked
-              ? COMPLETE_TASK_LIST_REF
-              : INCOMPLETE_TASK_LIST_REF
-            : meta.type === "ordered"
-              ? meta.reference
-              : BULLET_LIST_REF,
-        level,
-      };
+  if (list && !list.continuation) {
+    const { level, meta } = list;
+    if (quote != null) {
+      indent = { ...listIndent(level), left };
     }
-  } else if (quote != null && (!quoteStyle || quote > 0)) {
+    numbering = {
+      reference:
+        meta.type === "task"
+          ? meta.checked
+            ? COMPLETE_TASK_LIST_REF
+            : INCOMPLETE_TASK_LIST_REF
+          : meta.type === "ordered"
+            ? meta.reference
+            : BULLET_LIST_REF,
+      level,
+    };
+  } else if (list || (quote != null && (!quoteStyle || quote > 0))) {
     // The Quote style indents the outermost blockquote
     indent = { left };
   }
