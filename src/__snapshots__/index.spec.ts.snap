@@ -10409,7 +10409,6 @@ exports[`e2e > heading toc 1`] = `
                 w:leader="dot"
               /></w:tabs></w:pPr><w:r><w:fldChar
               w:fldCharType="begin"
-              w:dirty="true"
             /><w:instrText
               xml:space="preserve"
             >TOC \\h \\o &quot;1-3&quot;</w:instrText><w:fldChar
@@ -10418,13 +10417,15 @@ exports[`e2e > heading toc 1`] = `
                 xml:space="preserve"
               >Alpha</w:t></w:r><w:r><w:tab /></w:r><w:r><w:fldChar
                 w:fldCharType="begin"
-                w:dirty="true"
               /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc1 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC2" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC2"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -10432,15 +10433,15 @@ exports[`e2e > heading toc 1`] = `
             w:history="1"
             w:anchor="_Toc2"
           ><w:r><w:t xml:space="preserve">Bravo</w:t></w:r><w:r><w:tab
-              /></w:r><w:r><w:fldChar
-                w:fldCharType="begin"
-                w:dirty="true"
-              /><w:instrText
+              /></w:r><w:r><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc2 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC3" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC3"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -10448,15 +10449,15 @@ exports[`e2e > heading toc 1`] = `
             w:history="1"
             w:anchor="_Toc3"
           ><w:r><w:t xml:space="preserve">Charlie</w:t></w:r><w:r><w:tab
-              /></w:r><w:r><w:fldChar
-                w:fldCharType="begin"
-                w:dirty="true"
-              /><w:instrText
+              /></w:r><w:r><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc3 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC2" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC2"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -10464,15 +10465,15 @@ exports[`e2e > heading toc 1`] = `
             w:history="1"
             w:anchor="_Toc4"
           ><w:r><w:t xml:space="preserve">Delta</w:t></w:r><w:r><w:tab
-              /></w:r><w:r><w:fldChar
-                w:fldCharType="begin"
-                w:dirty="true"
-              /><w:instrText
+              /></w:r><w:r><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc4 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC3" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC3"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -10480,28 +10481,32 @@ exports[`e2e > heading toc 1`] = `
             w:history="1"
             w:anchor="_Toc5"
           ><w:r><w:t xml:space="preserve">E</w:t></w:r><w:r><w:tab /></w:r><w:r
-            ><w:fldChar w:fldCharType="begin" w:dirty="true" /><w:instrText
+            ><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc5 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC1" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC1"
+            /><w:tabs><w:tab w:val="left" w:pos="480" /><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
               /></w:tabs></w:pPr><w:hyperlink
             w:history="1"
             w:anchor="_Toc6"
-          ><w:r><w:t xml:space="preserve">listed heading</w:t></w:r><w:r><w:tab
-              /></w:r><w:r><w:fldChar
-                w:fldCharType="begin"
-                w:dirty="true"
-              /><w:instrText
+          ><w:r><w:t xml:space="preserve">●</w:t></w:r><w:r><w:tab /></w:r><w:r
+            ><w:t xml:space="preserve">listed heading</w:t></w:r><w:r><w:tab
+              /></w:r><w:r><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc6 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC1" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC1"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -10509,15 +10514,13 @@ exports[`e2e > heading toc 1`] = `
             w:history="1"
             w:anchor="_Toc7"
           ><w:r><w:t xml:space="preserve">quoted heading</w:t></w:r><w:r><w:tab
-              /></w:r><w:r><w:fldChar
-                w:fldCharType="begin"
-                w:dirty="true"
-              /><w:instrText
+              /></w:r><w:r><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc7 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:r><w:fldChar
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:r><w:fldChar
               w:fldCharType="end"
             /></w:r></w:p></w:sdtContent></w:sdt><w:p><w:r><w:br
           w:type="page"
@@ -10902,8 +10905,7 @@ exports[`e2e > heading toc 5`] = `
   mc:Ignorable="w14 w15 wp14"
 ><w:displayBackgroundShape /><w:defaultTabStop
     w:val="720"
-  /><w:evenAndOddHeaders w:val="false" /><w:updateFields /><w:compat
-  ><w:compatSetting
+  /><w:evenAndOddHeaders w:val="false" /><w:compat><w:compatSetting
       w:val="15"
       w:name="compatibilityMode"
       w:uri="http://schemas.microsoft.com/office/word"
@@ -11406,7 +11408,6 @@ exports[`e2e > heading toc with options 1`] = `
                 w:leader="dot"
               /></w:tabs></w:pPr><w:r><w:fldChar
               w:fldCharType="begin"
-              w:dirty="true"
             /><w:instrText
               xml:space="preserve"
             >TOC \\h \\o &quot;1-6&quot;</w:instrText><w:fldChar
@@ -11415,13 +11416,15 @@ exports[`e2e > heading toc with options 1`] = `
                 xml:space="preserve"
               >Alpha</w:t></w:r><w:r><w:tab /></w:r><w:r><w:fldChar
                 w:fldCharType="begin"
-                w:dirty="true"
               /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc1 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC2" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC2"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -11429,15 +11432,15 @@ exports[`e2e > heading toc with options 1`] = `
             w:history="1"
             w:anchor="_Toc2"
           ><w:r><w:t xml:space="preserve">Bravo</w:t></w:r><w:r><w:tab
-              /></w:r><w:r><w:fldChar
-                w:fldCharType="begin"
-                w:dirty="true"
-              /><w:instrText
+              /></w:r><w:r><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc2 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC3" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC3"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -11445,15 +11448,15 @@ exports[`e2e > heading toc with options 1`] = `
             w:history="1"
             w:anchor="_Toc3"
           ><w:r><w:t xml:space="preserve">Charlie</w:t></w:r><w:r><w:tab
-              /></w:r><w:r><w:fldChar
-                w:fldCharType="begin"
-                w:dirty="true"
-              /><w:instrText
+              /></w:r><w:r><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc3 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC2" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC2"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -11461,15 +11464,15 @@ exports[`e2e > heading toc with options 1`] = `
             w:history="1"
             w:anchor="_Toc4"
           ><w:r><w:t xml:space="preserve">Delta</w:t></w:r><w:r><w:tab
-              /></w:r><w:r><w:fldChar
-                w:fldCharType="begin"
-                w:dirty="true"
-              /><w:instrText
+              /></w:r><w:r><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc4 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC3" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC3"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -11477,12 +11480,15 @@ exports[`e2e > heading toc with options 1`] = `
             w:history="1"
             w:anchor="_Toc5"
           ><w:r><w:t xml:space="preserve">E</w:t></w:r><w:r><w:tab /></w:r><w:r
-            ><w:fldChar w:fldCharType="begin" w:dirty="true" /><w:instrText
+            ><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc5 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC4" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC4"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -11490,12 +11496,15 @@ exports[`e2e > heading toc with options 1`] = `
             w:history="1"
             w:anchor="_Toc6"
           ><w:r><w:t xml:space="preserve">F</w:t></w:r><w:r><w:tab /></w:r><w:r
-            ><w:fldChar w:fldCharType="begin" w:dirty="true" /><w:instrText
+            ><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc6 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC5" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC5"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -11503,12 +11512,15 @@ exports[`e2e > heading toc with options 1`] = `
             w:history="1"
             w:anchor="_Toc7"
           ><w:r><w:t xml:space="preserve">G</w:t></w:r><w:r><w:tab /></w:r><w:r
-            ><w:fldChar w:fldCharType="begin" w:dirty="true" /><w:instrText
+            ><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc7 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC6" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC6"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -11516,28 +11528,32 @@ exports[`e2e > heading toc with options 1`] = `
             w:history="1"
             w:anchor="_Toc8"
           ><w:r><w:t xml:space="preserve">H</w:t></w:r><w:r><w:tab /></w:r><w:r
-            ><w:fldChar w:fldCharType="begin" w:dirty="true" /><w:instrText
+            ><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc8 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC1" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC1"
+            /><w:tabs><w:tab w:val="left" w:pos="480" /><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
               /></w:tabs></w:pPr><w:hyperlink
             w:history="1"
             w:anchor="_Toc9"
-          ><w:r><w:t xml:space="preserve">listed heading</w:t></w:r><w:r><w:tab
-              /></w:r><w:r><w:fldChar
-                w:fldCharType="begin"
-                w:dirty="true"
-              /><w:instrText
+          ><w:r><w:t xml:space="preserve">●</w:t></w:r><w:r><w:tab /></w:r><w:r
+            ><w:t xml:space="preserve">listed heading</w:t></w:r><w:r><w:tab
+              /></w:r><w:r><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc9 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:pPr><w:pStyle w:val="TOC1" /><w:tabs><w:tab
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
+              w:val="TOC1"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -11545,15 +11561,13 @@ exports[`e2e > heading toc with options 1`] = `
             w:history="1"
             w:anchor="_Toc10"
           ><w:r><w:t xml:space="preserve">quoted heading</w:t></w:r><w:r><w:tab
-              /></w:r><w:r><w:fldChar
-                w:fldCharType="begin"
-                w:dirty="true"
-              /><w:instrText
+              /></w:r><w:r><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
               >PAGEREF _Toc10 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:fldChar w:fldCharType="end" /></w:r></w:hyperlink></w:p><w:p
-        ><w:r><w:fldChar
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
+                w:fldCharType="end"
+              /></w:r></w:hyperlink></w:p><w:p><w:r><w:fldChar
               w:fldCharType="end"
             /></w:r></w:p></w:sdtContent></w:sdt><w:p><w:r><w:br
           w:type="page"
@@ -11948,8 +11962,7 @@ exports[`e2e > heading toc with options 5`] = `
   mc:Ignorable="w14 w15 wp14"
 ><w:displayBackgroundShape /><w:defaultTabStop
     w:val="720"
-  /><w:evenAndOddHeaders w:val="false" /><w:updateFields /><w:compat
-  ><w:compatSetting
+  /><w:evenAndOddHeaders w:val="false" /><w:compat><w:compatSetting
       w:val="15"
       w:name="compatibilityMode"
       w:uri="http://schemas.microsoft.com/office/word"
