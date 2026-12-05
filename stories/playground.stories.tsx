@@ -1,10 +1,11 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { StoryObj } from "@storybook/react-vite";
 import { unified } from "unified";
 import markdown from "remark-parse";
 import gfm from "remark-gfm";
 import math from "remark-math";
-import docx, { browserToPng } from "../src";
+import { sectionMarginDefaults, sectionPageSizeDefaults } from "docx";
+import docx, { browserToPng, type DocxOptions } from "../src";
 import { shikiPlugin } from "../src/plugins/shiki";
 import { mermaidPlugin } from "../src/plugins/mermaid";
 // @ts-expect-error no type definition
@@ -21,36 +22,227 @@ import { saveAs } from "file-saver";
 import { renderAsync } from "docx-preview";
 import debounce from "lodash.debounce";
 
-const toDocxProcessor = unified()
-  .use(markdown)
-  .use(gfm)
-  .use(math)
-  .use(docx, {
-    image: { toPng: browserToPng },
-    plugins: [mermaidPlugin(), shikiPlugin({ theme: "everforest-dark" })],
-  });
+const plugins = [mermaidPlugin(), shikiPlugin({ theme: "everforest-dark" })];
+
+const toDocx = async (text: string, options: DocxOptions) =>
+  (
+    await unified()
+      .use(markdown)
+      .use(gfm)
+      .use(math)
+      .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
+      .process(text)
+  ).value;
+
+const PAPERS = {
+  A3: { width: 16838, height: 23811 },
+  A4: { width: 11906, height: 16838 },
+  A5: { width: 8391, height: 11906 },
+  B5: { width: 10319, height: 14571 },
+  Letter: { width: 12240, height: 15840 },
+  Legal: { width: 12240, height: 20160 },
+};
+
+const MARGINS = {
+  top: sectionMarginDefaults.TOP,
+  bottom: sectionMarginDefaults.BOTTOM,
+  left: sectionMarginDefaults.LEFT,
+  right: sectionMarginDefaults.RIGHT,
+};
+
+const PROPERTIES = [
+  "title",
+  "subject",
+  "creator",
+  "keywords",
+  "description",
+] as const;
+
+const TWIP_PER_MM = 1440 / 25.4;
 
 export default {
   title: "Playground",
 };
 
-const Component = ({ text }: { text: string }) => {
-  const ref = useRef<HTMLTextAreaElement>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
-  const onChange = async (v: string) => {
-    const el = previewRef.current;
-    if (!el) return;
-    const buffer = (await toDocxProcessor.process(v)).value;
-    // Blob URLs of images are never revoked by docx-preview
-    await renderAsync(buffer, el, undefined, { useBase64URL: true });
-    // Measure the natural width without zoom. It's synchronous so it won't flicker.
-    // scrollWidth can't be used because docx-preview centers pages and they overflow on both sides.
-    el.style.removeProperty("--width");
-    el.style.setProperty("--width", `${el.offsetWidth}px`);
-  };
+// Only page options which docx-preview can render, and document properties for download
+const Controls = ({
+  value: o,
+  onChange,
+}: {
+  value: DocxOptions;
+  onChange: (o: DocxOptions) => void;
+}) => {
+  const width = o.size?.width ?? sectionPageSizeDefaults.WIDTH;
+  const height = o.size?.height ?? sectionPageSizeDefaults.HEIGHT;
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "auto 6em",
+        alignContent: "start",
+        gap: 4,
+        padding: 4,
+      }}
+    >
+      {PROPERTIES.map((k) => (
+        <React.Fragment key={k}>
+          <label>{k}</label>
+          <input
+            value={o[k] ?? ""}
+            onChange={(e) =>
+              onChange({ ...o, [k]: e.target.value || undefined })
+            }
+          />
+        </React.Fragment>
+      ))}
+      <div style={{ gridColumn: "span 2", height: 12 }} />
+      <label>paper</label>
+      <select
+        value={
+          Object.entries(PAPERS).find(
+            ([, p]) => p.width === width && p.height === height,
+          )?.[0]
+        }
+        onChange={(e) =>
+          onChange({
+            ...o,
+            size: PAPERS[e.target.value as keyof typeof PAPERS],
+          })
+        }
+      >
+        {Object.keys(PAPERS).map((k) => (
+          <option key={k}>{k}</option>
+        ))}
+      </select>
+      <label>orientation</label>
+      <select
+        value={o.orientation ?? "portrait"}
+        onChange={(e) =>
+          onChange({
+            ...o,
+            orientation: e.target.value as DocxOptions["orientation"],
+          })
+        }
+      >
+        <option>portrait</option>
+        <option>landscape</option>
+      </select>
+      <label style={{ gridColumn: "span 2" }}>margin (mm)</label>
+      {(Object.keys(MARGINS) as (keyof typeof MARGINS)[]).map((k) => (
+        <React.Fragment key={k}>
+          <label style={{ paddingLeft: "1em" }}>{k}</label>
+          <input
+            type="number"
+            min={0}
+            value={Math.round((o.margin?.[k] ?? MARGINS[k]) / TWIP_PER_MM)}
+            onChange={(e) =>
+              onChange({
+                ...o,
+                margin: {
+                  ...o.margin,
+                  [k]: Math.round(e.target.valueAsNumber * TWIP_PER_MM) || 0,
+                },
+              })
+            }
+          />
+        </React.Fragment>
+      ))}
+      <label>columns</label>
+      <input
+        type="number"
+        min={1}
+        value={o.columns ?? 1}
+        onChange={(e) =>
+          onChange({ ...o, columns: e.target.valueAsNumber || 1 })
+        }
+      />
+      <label>spacing (pt)</label>
+      <input
+        type="number"
+        min={0}
+        value={(o.spacing ?? 0) / 20}
+        onChange={(e) =>
+          onChange({ ...o, spacing: e.target.valueAsNumber * 20 || 0 })
+        }
+      />
+      <label>direction</label>
+      <select
+        value={o.direction ?? "ltr"}
+        onChange={(e) =>
+          onChange({
+            ...o,
+            direction: e.target.value as DocxOptions["direction"],
+          })
+        }
+      >
+        <option>ltr</option>
+        <option>rtl</option>
+      </select>
+      <label>thematicBreak</label>
+      <select
+        value={o.thematicBreak ?? "page"}
+        onChange={(e) =>
+          onChange({
+            ...o,
+            thematicBreak: e.target.value as DocxOptions["thematicBreak"],
+          })
+        }
+      >
+        <option>page</option>
+        <option>section</option>
+        <option>line</option>
+      </select>
+      <label>
+        <input
+          type="checkbox"
+          checked={!!o.background}
+          onChange={(e) =>
+            onChange({
+              ...o,
+              background: e.target.checked ? { color: "ffffff" } : undefined,
+            })
+          }
+        />
+        background
+      </label>
+      <input
+        type="color"
+        disabled={!o.background}
+        value={`#${o.background?.color ?? "ffffff"}`}
+        onChange={(e) =>
+          onChange({ ...o, background: { color: e.target.value.slice(1) } })
+        }
+      />
+    </div>
+  );
+};
 
+const Component = ({ text: initialText }: { text: string }) => {
+  const [text, setText] = useState(initialText);
+  const [options, setOptions] = useState<DocxOptions>({});
+  const previewRef = useRef<HTMLDivElement>(null);
+
+  const render = useMemo(
+    () =>
+      debounce(async (text: string, options: DocxOptions) => {
+        const el = previewRef.current;
+        if (!el) return;
+        const buffer = await toDocx(text, options);
+        // Blob URLs of images are never revoked by docx-preview
+        await renderAsync(buffer, el, undefined, { useBase64URL: true });
+        // Measure the natural width without zoom. It's synchronous so it won't flicker.
+        // scrollWidth can't be used because docx-preview centers pages and they overflow on both sides.
+        el.style.removeProperty("--width");
+        el.style.setProperty("--width", `${el.offsetWidth}px`);
+      }, 1000),
+    [],
+  );
   useEffect(() => {
-    onChange(text);
+    render(text, options);
+  }, [text, options]);
+  useEffect(() => {
+    // Render immediately on mount
+    render.flush();
   }, []);
 
   return (
@@ -66,10 +258,11 @@ const Component = ({ text }: { text: string }) => {
       <div>
         <button
           onClick={async () => {
-            if (!ref.current) return;
-            const buffer = (await toDocxProcessor.process(ref.current.value))
-              .value;
-            saveAs(new Blob([buffer as BlobPart]), "example.docx");
+            const buffer = await toDocx(text, options);
+            saveAs(
+              new Blob([buffer as BlobPart]),
+              `${options.title || "example"}.docx`,
+            );
           }}
         >
           {"download docx"}
@@ -78,17 +271,9 @@ const Component = ({ text }: { text: string }) => {
       </div>
       <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
         <textarea
-          ref={ref}
           style={{ flex: 1, minWidth: 0, resize: "none" }}
-          defaultValue={text}
-          onChange={useCallback(
-            debounce(
-              (e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                onChange(e.target.value),
-              2000,
-            ),
-            [],
-          )}
+          defaultValue={initialText}
+          onChange={(e) => setText(e.target.value)}
         />
         <div
           style={{
@@ -108,6 +293,7 @@ const Component = ({ text }: { text: string }) => {
             }}
           />
         </div>
+        <Controls value={options} onChange={setOptions} />
       </div>
     </div>
   );
