@@ -647,7 +647,7 @@
       <h2><span class="status-dot dot-err"></span> Playground</h2>
       <div class="badges">
         <label for="c-0-playground-err" class="badge err as-toggle">API error</label>
-        <label for="c-0-playground-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-0-playground-info" class="badge info as-toggle">1 info</label>
         <label for="c-0-playground-stories" class="badge ok as-toggle">6 stories</label>
         
         
@@ -674,18 +674,19 @@
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/playground.stories.tsx: (33:0)
-&gt; 33 | export default {
+stories/playground.stories.tsx: (63:0)
+&gt; 63 | export default {
      | ^
 
 ./stories/playground.stories.tsx:
-import React, { useCallback, useEffect, useRef, useState } from &quot;react&quot;;
+import React, { useEffect, useMemo, useRef, useState } from &quot;react&quot;;
 import type { StoryObj } from &quot;@storybook/react-vite&quot;;
 import { unified } from &quot;unified&quot;;
 import markdown from &quot;remark-parse&quot;;
 import gfm from &quot;remark-gfm&quot;;
 import math from &quot;remark-math&quot;;
-import docx, { browserToPng } from &quot;../src&quot;;
+import { sectionMarginDefaults, sectionPageSizeDefaults } from &quot;docx&quot;;
+import docx, { browserToPng, type DocxOptions } from &quot;../src&quot;;
 import { shikiPlugin } from &quot;../src/plugins/shiki&quot;;
 import { mermaidPlugin } from &quot;../src/plugins/mermaid&quot;;
 // @ts-expect-error no type definition
@@ -702,77 +703,280 @@ import { saveAs } from &quot;file-saver&quot;;
 import { renderAsync } from &quot;docx-preview&quot;;
 import debounce from &quot;lodash.debounce&quot;;
 
-const toDocxProcessor = unified()
-  .use(markdown)
-  .use(gfm)
-  .use(math)
-  .use(docx, {
-    image: { toPng: browserToPng },
-    plugins: [mermaidPlugin(), shikiPlugin({ theme: &quot;everforest-dark&quot; })],
-  });
+const plugins = [mermaidPlugin(), shikiPlugin({ theme: &quot;everforest-dark&quot; })];
+
+const toDocx = async (text: string, options: DocxOptions) =&gt;
+  (
+    await unified()
+      .use(markdown)
+      .use(gfm)
+      .use(math)
+      .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
+      .process(text)
+  ).value;
+
+const PAPERS = {
+  A3: { width: 16838, height: 23811 },
+  A4: { width: 11906, height: 16838 },
+  A5: { width: 8391, height: 11906 },
+  B5: { width: 10319, height: 14571 },
+  Letter: { width: 12240, height: 15840 },
+  Legal: { width: 12240, height: 20160 },
+};
+
+const MARGINS = {
+  top: sectionMarginDefaults.TOP,
+  bottom: sectionMarginDefaults.BOTTOM,
+  left: sectionMarginDefaults.LEFT,
+  right: sectionMarginDefaults.RIGHT,
+};
+
+const PROPERTIES = [
+  &quot;title&quot;,
+  &quot;subject&quot;,
+  &quot;creator&quot;,
+  &quot;keywords&quot;,
+  &quot;description&quot;,
+] as const;
+
+const TWIP_PER_MM = 1440 / 25.4;
 
 export default {
   title: &quot;Playground&quot;,
 };
 
-const Component = ({ text }: { text: string }) =&gt; {
-  const ref = useRef&lt;HTMLTextAreaElement&gt;(null);
-  const previewRef = useRef&lt;HTMLDivElement&gt;(null);
-  const onChange = async (v: string) =&gt; {
-    const el = previewRef.current;
-    if (!el) return;
-    const buffer = (await toDocxProcessor.process(v)).value;
-    renderAsync(buffer, el);
-  };
+// Only page options which docx-preview can render, and document properties for download
+const Controls = ({
+  value: o,
+  onChange,
+}: {
+  value: DocxOptions;
+  onChange: (o: DocxOptions) =&gt; void;
+}) =&gt; {
+  const width = o.size?.width ?? sectionPageSizeDefaults.WIDTH;
+  const height = o.size?.height ?? sectionPageSizeDefaults.HEIGHT;
+  return (
+    &lt;div
+      style={{
+        display: &quot;grid&quot;,
+        gridTemplateColumns: &quot;auto 6em&quot;,
+        alignContent: &quot;start&quot;,
+        gap: 4,
+        padding: 4,
+      }}
+    &gt;
+      {PROPERTIES.map((k) =&gt; (
+        &lt;React.Fragment key={k}&gt;
+          &lt;label&gt;{k}&lt;/label&gt;
+          &lt;input
+            value={o[k] ?? &quot;&quot;}
+            onChange={(e) =&gt;
+              onChange({ ...o, [k]: e.target.value || undefined })
+            }
+          /&gt;
+        &lt;/React.Fragment&gt;
+      ))}
+      &lt;div style={{ gridColumn: &quot;span 2&quot;, height: 12 }} /&gt;
+      &lt;label&gt;paper&lt;/label&gt;
+      &lt;select
+        value={
+          Object.entries(PAPERS).find(
+            ([, p]) =&gt; p.width === width &amp;&amp; p.height === height,
+          )?.[0]
+        }
+        onChange={(e) =&gt;
+          onChange({
+            ...o,
+            size: PAPERS[e.target.value as keyof typeof PAPERS],
+          })
+        }
+      &gt;
+        {Object.keys(PAPERS).map((k) =&gt; (
+          &lt;option key={k}&gt;{k}&lt;/option&gt;
+        ))}
+      &lt;/select&gt;
+      &lt;label&gt;orientation&lt;/label&gt;
+      &lt;select
+        value={o.orientation ?? &quot;portrait&quot;}
+        onChange={(e) =&gt;
+          onChange({
+            ...o,
+            orientation: e.target.value as DocxOptions[&quot;orientation&quot;],
+          })
+        }
+      &gt;
+        &lt;option&gt;portrait&lt;/option&gt;
+        &lt;option&gt;landscape&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;label style={{ gridColumn: &quot;span 2&quot; }}&gt;margin (mm)&lt;/label&gt;
+      {(Object.keys(MARGINS) as (keyof typeof MARGINS)[]).map((k) =&gt; (
+        &lt;React.Fragment key={k}&gt;
+          &lt;label style={{ paddingLeft: &quot;1em&quot; }}&gt;{k}&lt;/label&gt;
+          &lt;input
+            type=&quot;number&quot;
+            min={0}
+            value={Math.round((o.margin?.[k] ?? MARGINS[k]) / TWIP_PER_MM)}
+            onChange={(e) =&gt;
+              onChange({
+                ...o,
+                margin: {
+                  ...o.margin,
+                  [k]: Math.round(e.target.valueAsNumber * TWIP_PER_MM) || 0,
+                },
+              })
+            }
+          /&gt;
+        &lt;/React.Fragment&gt;
+      ))}
+      &lt;label&gt;columns&lt;/label&gt;
+      &lt;input
+        type=&quot;number&quot;
+        min={1}
+        value={o.columns ?? 1}
+        onChange={(e) =&gt;
+          onChange({ ...o, columns: e.target.valueAsNumber || 1 })
+        }
+      /&gt;
+      &lt;label&gt;spacing (pt)&lt;/label&gt;
+      &lt;input
+        type=&quot;number&quot;
+        min={0}
+        value={(o.spacing ?? 0) / 20}
+        onChange={(e) =&gt;
+          onChange({ ...o, spacing: e.target.valueAsNumber * 20 || 0 })
+        }
+      /&gt;
+      &lt;label&gt;direction&lt;/label&gt;
+      &lt;select
+        value={o.direction ?? &quot;ltr&quot;}
+        onChange={(e) =&gt;
+          onChange({
+            ...o,
+            direction: e.target.value as DocxOptions[&quot;direction&quot;],
+          })
+        }
+      &gt;
+        &lt;option&gt;ltr&lt;/option&gt;
+        &lt;option&gt;rtl&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;label&gt;thematicBreak&lt;/label&gt;
+      &lt;select
+        value={o.thematicBreak ?? &quot;page&quot;}
+        onChange={(e) =&gt;
+          onChange({
+            ...o,
+            thematicBreak: e.target.value as DocxOptions[&quot;thematicBreak&quot;],
+          })
+        }
+      &gt;
+        &lt;option&gt;page&lt;/option&gt;
+        &lt;option&gt;section&lt;/option&gt;
+        &lt;option&gt;line&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;label&gt;
+        &lt;input
+          type=&quot;checkbox&quot;
+          checked={!!o.background}
+          onChange={(e) =&gt;
+            onChange({
+              ...o,
+              background: e.target.checked ? { color: &quot;ffffff&quot; } : undefined,
+            })
+          }
+        /&gt;
+        background
+      &lt;/label&gt;
+      &lt;input
+        type=&quot;color&quot;
+        disabled={!o.background}
+        value={`#${o.background?.color ?? &quot;ffffff&quot;}`}
+        onChange={(e) =&gt;
+          onChange({ ...o, background: { color: e.target.value.slice(1) } })
+        }
+      /&gt;
+    &lt;/div&gt;
+  );
+};
 
+const Component = ({ text: initialText }: { text: string }) =&gt; {
+  const [text, setText] = useState(initialText);
+  const [options, setOptions] = useState&lt;DocxOptions&gt;({});
+  const previewRef = useRef&lt;HTMLDivElement&gt;(null);
+
+  const render = useMemo(
+    () =&gt;
+      debounce(async (text: string, options: DocxOptions) =&gt; {
+        const el = previewRef.current;
+        if (!el) return;
+        const buffer = await toDocx(text, options);
+        // Blob URLs of images are never revoked by docx-preview
+        await renderAsync(buffer, el, undefined, { useBase64URL: true });
+        // Measure the natural width without zoom. It&#39;s synchronous so it won&#39;t flicker.
+        // scrollWidth can&#39;t be used because docx-preview centers pages and they overflow on both sides.
+        el.style.removeProperty(&quot;--width&quot;);
+        el.style.setProperty(&quot;--width&quot;, `${el.offsetWidth}px`);
+      }, 1000),
+    [],
+  );
   useEffect(() =&gt; {
-    onChange(text);
+    render(text, options);
+  }, [text, options]);
+  useEffect(() =&gt; {
+    // Render immediately on mount
+    render.flush();
   }, []);
 
   return (
-    &lt;&gt;
-      &lt;div
-        style={{
-          width: &quot;100vw&quot;,
-          height: &quot;100vh&quot;,
-          display: &quot;flex&quot;,
-          flexDirection: &quot;column&quot;,
-          fontSize: &quot;10.5pt&quot;,
-        }}
-      &gt;
-        &lt;div&gt;
-          &lt;button
-            onClick={async () =&gt; {
-              if (!ref.current) return;
-              const buffer = (await toDocxProcessor.process(ref.current.value))
-                .value;
-              saveAs(new Blob([buffer as BlobPart]), &quot;example.docx&quot;);
-            }}
-          &gt;
-            {&quot;download docx&quot;}
-          &lt;/button&gt;{&quot; &quot;}
-          &lt;span&gt;
-            Live preview may be different from the real Word rendering
-          &lt;/span&gt;
-        &lt;/div&gt;
-        &lt;textarea
-          ref={ref}
-          style={{ flex: 1 }}
-          defaultValue={text}
-          onChange={useCallback(
-            debounce(
-              (e: React.ChangeEvent&lt;HTMLTextAreaElement&gt;) =&gt;
-                onChange(e.target.value),
-              2000,
-            ),
-            [],
-          )}
-        /&gt;
-        &lt;div style={{ flex: 1, overflow: &quot;auto&quot; }}&gt;
-          &lt;div ref={previewRef} style={{ flex: &quot;none&quot; }} /&gt;
-        &lt;/div&gt;
+    &lt;div
+      style={{
+        width: &quot;100vw&quot;,
+        height: &quot;100vh&quot;,
+        display: &quot;flex&quot;,
+        flexDirection: &quot;column&quot;,
+        fontSize: &quot;10.5pt&quot;,
+      }}
+    &gt;
+      &lt;div&gt;
+        &lt;button
+          onClick={async () =&gt; {
+            const buffer = await toDocx(text, options);
+            saveAs(
+              new Blob([buffer as BlobPart]),
+              `${options.title || &quot;example&quot;}.docx`,
+            );
+          }}
+        &gt;
+          {&quot;download docx&quot;}
+        &lt;/button&gt;{&quot; &quot;}
+        &lt;span&gt;Live preview may be different from the real Word rendering&lt;/span&gt;
       &lt;/div&gt;
-    &lt;/&gt;
+      &lt;div style={{ flex: 1, display: &quot;flex&quot;, minHeight: 0 }}&gt;
+        &lt;textarea
+          style={{ flex: 1, minWidth: 0, resize: &quot;none&quot; }}
+          defaultValue={initialText}
+          onChange={(e) =&gt; setText(e.target.value)}
+        /&gt;
+        &lt;div
+          style={{
+            flex: 1,
+            minWidth: 0,
+            overflow: &quot;auto&quot;,
+            containerType: &quot;inline-size&quot;,
+          }}
+        &gt;
+          &lt;div
+            ref={previewRef}
+            style={{
+              width: &quot;fit-content&quot;,
+              minWidth: &quot;100%&quot;,
+              // Shrink pages to fit the width of the container
+              zoom: &quot;min(1, calc(100cqw / var(--width)))&quot;,
+            }}
+          /&gt;
+        &lt;/div&gt;
+        &lt;Controls value={options} onChange={setOptions} /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
   );
 };
 
@@ -838,10 +1042,6 @@ ${html}`}
       <div class="note-title">Info</div>
       <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
     </div>
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Playground } from &#39;my-design-system&#39;;</div>
-    </div>
         </div>
     
     
@@ -849,7 +1049,12 @@ ${html}`}
           
           
           
-          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import React from 'react';</code></pre>
+              </div>
           
           
             <div class="note ok">
@@ -972,7 +1177,7 @@ ${html}`}
       <h2><span class="status-dot dot-err"></span> Playground</h2>
       <div class="badges">
         <label for="c-error-0-playground-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-0-playground-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-error-0-playground-info" class="badge info as-toggle">1 info</label>
         <label for="c-error-0-playground-stories" class="badge ok as-toggle">6 stories</label>
         
         
@@ -999,18 +1204,19 @@ ${html}`}
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/playground.stories.tsx: (33:0)
-&gt; 33 | export default {
+stories/playground.stories.tsx: (63:0)
+&gt; 63 | export default {
      | ^
 
 ./stories/playground.stories.tsx:
-import React, { useCallback, useEffect, useRef, useState } from &quot;react&quot;;
+import React, { useEffect, useMemo, useRef, useState } from &quot;react&quot;;
 import type { StoryObj } from &quot;@storybook/react-vite&quot;;
 import { unified } from &quot;unified&quot;;
 import markdown from &quot;remark-parse&quot;;
 import gfm from &quot;remark-gfm&quot;;
 import math from &quot;remark-math&quot;;
-import docx, { browserToPng } from &quot;../src&quot;;
+import { sectionMarginDefaults, sectionPageSizeDefaults } from &quot;docx&quot;;
+import docx, { browserToPng, type DocxOptions } from &quot;../src&quot;;
 import { shikiPlugin } from &quot;../src/plugins/shiki&quot;;
 import { mermaidPlugin } from &quot;../src/plugins/mermaid&quot;;
 // @ts-expect-error no type definition
@@ -1027,77 +1233,280 @@ import { saveAs } from &quot;file-saver&quot;;
 import { renderAsync } from &quot;docx-preview&quot;;
 import debounce from &quot;lodash.debounce&quot;;
 
-const toDocxProcessor = unified()
-  .use(markdown)
-  .use(gfm)
-  .use(math)
-  .use(docx, {
-    image: { toPng: browserToPng },
-    plugins: [mermaidPlugin(), shikiPlugin({ theme: &quot;everforest-dark&quot; })],
-  });
+const plugins = [mermaidPlugin(), shikiPlugin({ theme: &quot;everforest-dark&quot; })];
+
+const toDocx = async (text: string, options: DocxOptions) =&gt;
+  (
+    await unified()
+      .use(markdown)
+      .use(gfm)
+      .use(math)
+      .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
+      .process(text)
+  ).value;
+
+const PAPERS = {
+  A3: { width: 16838, height: 23811 },
+  A4: { width: 11906, height: 16838 },
+  A5: { width: 8391, height: 11906 },
+  B5: { width: 10319, height: 14571 },
+  Letter: { width: 12240, height: 15840 },
+  Legal: { width: 12240, height: 20160 },
+};
+
+const MARGINS = {
+  top: sectionMarginDefaults.TOP,
+  bottom: sectionMarginDefaults.BOTTOM,
+  left: sectionMarginDefaults.LEFT,
+  right: sectionMarginDefaults.RIGHT,
+};
+
+const PROPERTIES = [
+  &quot;title&quot;,
+  &quot;subject&quot;,
+  &quot;creator&quot;,
+  &quot;keywords&quot;,
+  &quot;description&quot;,
+] as const;
+
+const TWIP_PER_MM = 1440 / 25.4;
 
 export default {
   title: &quot;Playground&quot;,
 };
 
-const Component = ({ text }: { text: string }) =&gt; {
-  const ref = useRef&lt;HTMLTextAreaElement&gt;(null);
-  const previewRef = useRef&lt;HTMLDivElement&gt;(null);
-  const onChange = async (v: string) =&gt; {
-    const el = previewRef.current;
-    if (!el) return;
-    const buffer = (await toDocxProcessor.process(v)).value;
-    renderAsync(buffer, el);
-  };
+// Only page options which docx-preview can render, and document properties for download
+const Controls = ({
+  value: o,
+  onChange,
+}: {
+  value: DocxOptions;
+  onChange: (o: DocxOptions) =&gt; void;
+}) =&gt; {
+  const width = o.size?.width ?? sectionPageSizeDefaults.WIDTH;
+  const height = o.size?.height ?? sectionPageSizeDefaults.HEIGHT;
+  return (
+    &lt;div
+      style={{
+        display: &quot;grid&quot;,
+        gridTemplateColumns: &quot;auto 6em&quot;,
+        alignContent: &quot;start&quot;,
+        gap: 4,
+        padding: 4,
+      }}
+    &gt;
+      {PROPERTIES.map((k) =&gt; (
+        &lt;React.Fragment key={k}&gt;
+          &lt;label&gt;{k}&lt;/label&gt;
+          &lt;input
+            value={o[k] ?? &quot;&quot;}
+            onChange={(e) =&gt;
+              onChange({ ...o, [k]: e.target.value || undefined })
+            }
+          /&gt;
+        &lt;/React.Fragment&gt;
+      ))}
+      &lt;div style={{ gridColumn: &quot;span 2&quot;, height: 12 }} /&gt;
+      &lt;label&gt;paper&lt;/label&gt;
+      &lt;select
+        value={
+          Object.entries(PAPERS).find(
+            ([, p]) =&gt; p.width === width &amp;&amp; p.height === height,
+          )?.[0]
+        }
+        onChange={(e) =&gt;
+          onChange({
+            ...o,
+            size: PAPERS[e.target.value as keyof typeof PAPERS],
+          })
+        }
+      &gt;
+        {Object.keys(PAPERS).map((k) =&gt; (
+          &lt;option key={k}&gt;{k}&lt;/option&gt;
+        ))}
+      &lt;/select&gt;
+      &lt;label&gt;orientation&lt;/label&gt;
+      &lt;select
+        value={o.orientation ?? &quot;portrait&quot;}
+        onChange={(e) =&gt;
+          onChange({
+            ...o,
+            orientation: e.target.value as DocxOptions[&quot;orientation&quot;],
+          })
+        }
+      &gt;
+        &lt;option&gt;portrait&lt;/option&gt;
+        &lt;option&gt;landscape&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;label style={{ gridColumn: &quot;span 2&quot; }}&gt;margin (mm)&lt;/label&gt;
+      {(Object.keys(MARGINS) as (keyof typeof MARGINS)[]).map((k) =&gt; (
+        &lt;React.Fragment key={k}&gt;
+          &lt;label style={{ paddingLeft: &quot;1em&quot; }}&gt;{k}&lt;/label&gt;
+          &lt;input
+            type=&quot;number&quot;
+            min={0}
+            value={Math.round((o.margin?.[k] ?? MARGINS[k]) / TWIP_PER_MM)}
+            onChange={(e) =&gt;
+              onChange({
+                ...o,
+                margin: {
+                  ...o.margin,
+                  [k]: Math.round(e.target.valueAsNumber * TWIP_PER_MM) || 0,
+                },
+              })
+            }
+          /&gt;
+        &lt;/React.Fragment&gt;
+      ))}
+      &lt;label&gt;columns&lt;/label&gt;
+      &lt;input
+        type=&quot;number&quot;
+        min={1}
+        value={o.columns ?? 1}
+        onChange={(e) =&gt;
+          onChange({ ...o, columns: e.target.valueAsNumber || 1 })
+        }
+      /&gt;
+      &lt;label&gt;spacing (pt)&lt;/label&gt;
+      &lt;input
+        type=&quot;number&quot;
+        min={0}
+        value={(o.spacing ?? 0) / 20}
+        onChange={(e) =&gt;
+          onChange({ ...o, spacing: e.target.valueAsNumber * 20 || 0 })
+        }
+      /&gt;
+      &lt;label&gt;direction&lt;/label&gt;
+      &lt;select
+        value={o.direction ?? &quot;ltr&quot;}
+        onChange={(e) =&gt;
+          onChange({
+            ...o,
+            direction: e.target.value as DocxOptions[&quot;direction&quot;],
+          })
+        }
+      &gt;
+        &lt;option&gt;ltr&lt;/option&gt;
+        &lt;option&gt;rtl&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;label&gt;thematicBreak&lt;/label&gt;
+      &lt;select
+        value={o.thematicBreak ?? &quot;page&quot;}
+        onChange={(e) =&gt;
+          onChange({
+            ...o,
+            thematicBreak: e.target.value as DocxOptions[&quot;thematicBreak&quot;],
+          })
+        }
+      &gt;
+        &lt;option&gt;page&lt;/option&gt;
+        &lt;option&gt;section&lt;/option&gt;
+        &lt;option&gt;line&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;label&gt;
+        &lt;input
+          type=&quot;checkbox&quot;
+          checked={!!o.background}
+          onChange={(e) =&gt;
+            onChange({
+              ...o,
+              background: e.target.checked ? { color: &quot;ffffff&quot; } : undefined,
+            })
+          }
+        /&gt;
+        background
+      &lt;/label&gt;
+      &lt;input
+        type=&quot;color&quot;
+        disabled={!o.background}
+        value={`#${o.background?.color ?? &quot;ffffff&quot;}`}
+        onChange={(e) =&gt;
+          onChange({ ...o, background: { color: e.target.value.slice(1) } })
+        }
+      /&gt;
+    &lt;/div&gt;
+  );
+};
 
+const Component = ({ text: initialText }: { text: string }) =&gt; {
+  const [text, setText] = useState(initialText);
+  const [options, setOptions] = useState&lt;DocxOptions&gt;({});
+  const previewRef = useRef&lt;HTMLDivElement&gt;(null);
+
+  const render = useMemo(
+    () =&gt;
+      debounce(async (text: string, options: DocxOptions) =&gt; {
+        const el = previewRef.current;
+        if (!el) return;
+        const buffer = await toDocx(text, options);
+        // Blob URLs of images are never revoked by docx-preview
+        await renderAsync(buffer, el, undefined, { useBase64URL: true });
+        // Measure the natural width without zoom. It&#39;s synchronous so it won&#39;t flicker.
+        // scrollWidth can&#39;t be used because docx-preview centers pages and they overflow on both sides.
+        el.style.removeProperty(&quot;--width&quot;);
+        el.style.setProperty(&quot;--width&quot;, `${el.offsetWidth}px`);
+      }, 1000),
+    [],
+  );
   useEffect(() =&gt; {
-    onChange(text);
+    render(text, options);
+  }, [text, options]);
+  useEffect(() =&gt; {
+    // Render immediately on mount
+    render.flush();
   }, []);
 
   return (
-    &lt;&gt;
-      &lt;div
-        style={{
-          width: &quot;100vw&quot;,
-          height: &quot;100vh&quot;,
-          display: &quot;flex&quot;,
-          flexDirection: &quot;column&quot;,
-          fontSize: &quot;10.5pt&quot;,
-        }}
-      &gt;
-        &lt;div&gt;
-          &lt;button
-            onClick={async () =&gt; {
-              if (!ref.current) return;
-              const buffer = (await toDocxProcessor.process(ref.current.value))
-                .value;
-              saveAs(new Blob([buffer as BlobPart]), &quot;example.docx&quot;);
-            }}
-          &gt;
-            {&quot;download docx&quot;}
-          &lt;/button&gt;{&quot; &quot;}
-          &lt;span&gt;
-            Live preview may be different from the real Word rendering
-          &lt;/span&gt;
-        &lt;/div&gt;
-        &lt;textarea
-          ref={ref}
-          style={{ flex: 1 }}
-          defaultValue={text}
-          onChange={useCallback(
-            debounce(
-              (e: React.ChangeEvent&lt;HTMLTextAreaElement&gt;) =&gt;
-                onChange(e.target.value),
-              2000,
-            ),
-            [],
-          )}
-        /&gt;
-        &lt;div style={{ flex: 1, overflow: &quot;auto&quot; }}&gt;
-          &lt;div ref={previewRef} style={{ flex: &quot;none&quot; }} /&gt;
-        &lt;/div&gt;
+    &lt;div
+      style={{
+        width: &quot;100vw&quot;,
+        height: &quot;100vh&quot;,
+        display: &quot;flex&quot;,
+        flexDirection: &quot;column&quot;,
+        fontSize: &quot;10.5pt&quot;,
+      }}
+    &gt;
+      &lt;div&gt;
+        &lt;button
+          onClick={async () =&gt; {
+            const buffer = await toDocx(text, options);
+            saveAs(
+              new Blob([buffer as BlobPart]),
+              `${options.title || &quot;example&quot;}.docx`,
+            );
+          }}
+        &gt;
+          {&quot;download docx&quot;}
+        &lt;/button&gt;{&quot; &quot;}
+        &lt;span&gt;Live preview may be different from the real Word rendering&lt;/span&gt;
       &lt;/div&gt;
-    &lt;/&gt;
+      &lt;div style={{ flex: 1, display: &quot;flex&quot;, minHeight: 0 }}&gt;
+        &lt;textarea
+          style={{ flex: 1, minWidth: 0, resize: &quot;none&quot; }}
+          defaultValue={initialText}
+          onChange={(e) =&gt; setText(e.target.value)}
+        /&gt;
+        &lt;div
+          style={{
+            flex: 1,
+            minWidth: 0,
+            overflow: &quot;auto&quot;,
+            containerType: &quot;inline-size&quot;,
+          }}
+        &gt;
+          &lt;div
+            ref={previewRef}
+            style={{
+              width: &quot;fit-content&quot;,
+              minWidth: &quot;100%&quot;,
+              // Shrink pages to fit the width of the container
+              zoom: &quot;min(1, calc(100cqw / var(--width)))&quot;,
+            }}
+          /&gt;
+        &lt;/div&gt;
+        &lt;Controls value={options} onChange={setOptions} /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
   );
 };
 
@@ -1163,10 +1572,6 @@ ${html}`}
       <div class="note-title">Info</div>
       <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
     </div>
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Playground } from &#39;my-design-system&#39;;</div>
-    </div>
         </div>
     
     
@@ -1174,7 +1579,12 @@ ${html}`}
           
           
           
-          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import React from 'react';</code></pre>
+              </div>
           
           
             <div class="note ok">

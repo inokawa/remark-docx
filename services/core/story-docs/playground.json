@@ -4,6 +4,7 @@
       "id": "playground",
       "name": "Playground",
       "path": "./stories/playground.stories.tsx",
+      "import": "import React from 'react';",
       "stories": {
         "playground--readme": {
           "id": "playground--readme",
