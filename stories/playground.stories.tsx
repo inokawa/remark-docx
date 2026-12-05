@@ -219,7 +219,7 @@ const Controls = ({
 
 const Component = ({ text: initialText }: { text: string }) => {
   const [text, setText] = useState(initialText);
-  const [options, setOptions] = useState<DocxOptions>({});
+  const [options, setOptions] = useState<DocxOptions>({ title: "example" });
   const previewRef = useRef<HTMLDivElement>(null);
 
   const render = useMemo(
@@ -257,12 +257,10 @@ const Component = ({ text: initialText }: { text: string }) => {
     >
       <div>
         <button
+          disabled={!options.title}
           onClick={async () => {
             const buffer = await toDocx(text, options);
-            saveAs(
-              new Blob([buffer as BlobPart]),
-              `${options.title || "example"}.docx`,
-            );
+            saveAs(new Blob([buffer as BlobPart]), `${options.title}.docx`);
           }}
         >
           {"download docx"}
