@@ -41,7 +41,12 @@ const Component = ({ text }: { text: string }) => {
     const el = previewRef.current;
     if (!el) return;
     const buffer = (await toDocxProcessor.process(v)).value;
-    renderAsync(buffer, el);
+    // Blob URLs of images are never revoked by docx-preview
+    await renderAsync(buffer, el, undefined, { useBase64URL: true });
+    // Measure the natural width without zoom. It's synchronous so it won't flicker.
+    // scrollWidth can't be used because docx-preview centers pages and they overflow on both sides.
+    el.style.removeProperty("--width");
+    el.style.setProperty("--width", `${el.offsetWidth}px`);
   };
 
   useEffect(() => {
@@ -49,34 +54,32 @@ const Component = ({ text }: { text: string }) => {
   }, []);
 
   return (
-    <>
-      <div
-        style={{
-          width: "100vw",
-          height: "100vh",
-          display: "flex",
-          flexDirection: "column",
-          fontSize: "10.5pt",
-        }}
-      >
-        <div>
-          <button
-            onClick={async () => {
-              if (!ref.current) return;
-              const buffer = (await toDocxProcessor.process(ref.current.value))
-                .value;
-              saveAs(new Blob([buffer as BlobPart]), "example.docx");
-            }}
-          >
-            {"download docx"}
-          </button>{" "}
-          <span>
-            Live preview may be different from the real Word rendering
-          </span>
-        </div>
+    <div
+      style={{
+        width: "100vw",
+        height: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        fontSize: "10.5pt",
+      }}
+    >
+      <div>
+        <button
+          onClick={async () => {
+            if (!ref.current) return;
+            const buffer = (await toDocxProcessor.process(ref.current.value))
+              .value;
+            saveAs(new Blob([buffer as BlobPart]), "example.docx");
+          }}
+        >
+          {"download docx"}
+        </button>{" "}
+        <span>Live preview may be different from the real Word rendering</span>
+      </div>
+      <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
         <textarea
           ref={ref}
-          style={{ flex: 1 }}
+          style={{ flex: 1, minWidth: 0, resize: "none" }}
           defaultValue={text}
           onChange={useCallback(
             debounce(
@@ -87,11 +90,26 @@ const Component = ({ text }: { text: string }) => {
             [],
           )}
         />
-        <div style={{ flex: 1, overflow: "auto" }}>
-          <div ref={previewRef} style={{ flex: "none" }} />
+        <div
+          style={{
+            flex: 1,
+            minWidth: 0,
+            overflow: "auto",
+            containerType: "inline-size",
+          }}
+        >
+          <div
+            ref={previewRef}
+            style={{
+              width: "fit-content",
+              minWidth: "100%",
+              // Shrink pages to fit the width of the container
+              zoom: "min(1, calc(100cqw / var(--width)))",
+            }}
+          />
         </div>
       </div>
-    </>
+    </div>
   );
 };
 
