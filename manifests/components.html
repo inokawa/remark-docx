@@ -900,7 +900,7 @@ const Controls = ({
 
 const Component = ({ text: initialText }: { text: string }) =&gt; {
   const [text, setText] = useState(initialText);
-  const [options, setOptions] = useState&lt;DocxOptions&gt;({});
+  const [options, setOptions] = useState&lt;DocxOptions&gt;({ title: &quot;example&quot; });
   const previewRef = useRef&lt;HTMLDivElement&gt;(null);
 
   const render = useMemo(
@@ -938,12 +938,10 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
     &gt;
       &lt;div&gt;
         &lt;button
+          disabled={!options.title}
           onClick={async () =&gt; {
             const buffer = await toDocx(text, options);
-            saveAs(
-              new Blob([buffer as BlobPart]),
-              `${options.title || &quot;example&quot;}.docx`,
-            );
+            saveAs(new Blob([buffer as BlobPart]), `${options.title}.docx`);
           }}
         &gt;
           {&quot;download docx&quot;}
@@ -1430,7 +1428,7 @@ const Controls = ({
 
 const Component = ({ text: initialText }: { text: string }) =&gt; {
   const [text, setText] = useState(initialText);
-  const [options, setOptions] = useState&lt;DocxOptions&gt;({});
+  const [options, setOptions] = useState&lt;DocxOptions&gt;({ title: &quot;example&quot; });
   const previewRef = useRef&lt;HTMLDivElement&gt;(null);
 
   const render = useMemo(
@@ -1468,12 +1466,10 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
     &gt;
       &lt;div&gt;
         &lt;button
+          disabled={!options.title}
           onClick={async () =&gt; {
             const buffer = await toDocx(text, options);
-            saveAs(
-              new Blob([buffer as BlobPart]),
-              `${options.title || &quot;example&quot;}.docx`,
-            );
+            saveAs(new Blob([buffer as BlobPart]), `${options.title}.docx`);
           }}
         &gt;
           {&quot;download docx&quot;}
