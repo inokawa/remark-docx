@@ -195,7 +195,7 @@ export interface DocxOptions extends Pick<
   thematicBreak?: ThematicBreakType;
   /**
    * Insert a table of contents generated from headings at the beginning of the document.
-   * Word asks to update fields on open to fill in its page numbers.
+   * Its page numbers are written with `estimatePageNumbers` of `docx/layout`. See https://docx.js.org/#/usage/table-of-contents for details.
    */
   toc?: boolean | TocOptions;
   /**
@@ -1271,7 +1271,10 @@ export const mdastToDocx = async (
       styles || {},
     ),
     background,
-    features: tocOptions ? { updateFields: true } : undefined,
+    // Loaded only when used, because docx/layout is large
+    pageNumbers: tocOptions
+      ? (await import("docx/layout")).estimatePageNumbers
+      : undefined,
     sections: sections
       .filter((s) => s.length)
       .map((s) => ({
