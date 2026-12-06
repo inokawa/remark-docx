@@ -207,7 +207,7 @@ export interface DocxOptions extends Pick<
    */
   lineNumbers?: boolean;
   /**
-   * Embed images of `image` / `imageReference` nodes. `png`, `jpg`, `gif`, `bmp` and `svg` are supported.
+   * Embed images of `image` / `imageReference` nodes and of html. `png`, `jpg`, `gif`, `bmp` and `svg` are supported.
    * Images are not embedded if not set.
    */
   image?: boolean | ImageOptions;
