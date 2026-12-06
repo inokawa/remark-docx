@@ -8,7 +8,7 @@
 - Works in any environment (e.g. browser, Node.js, CLI).
 - Provides reasonable default style and also tunable enough (WIP).
 - Supports advanced layouts (TOC, RTL, vertical, 2 columns).
-- Has its own plugin system. You can fully customize markdown to Word transformation.
+- Has its own [plugin system](#plugins). You can fully customize markdown to Word transformation.
 
 ### Supported [mdast](https://github.com/syntax-tree/mdast) nodes
 
