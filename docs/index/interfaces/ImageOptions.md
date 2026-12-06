@@ -4,7 +4,7 @@
 
 # Interface: ImageOptions
 
-Defined in: [src/mdast-util-to-docx.ts:70](https://github.com/inokawa/remark-docx/blob/9968b801e1c24cd122dc1df2a12e3410ffee48c5/src/mdast-util-to-docx.ts#L70)
+Defined in: [src/mdast-util-to-docx.ts:70](https://github.com/inokawa/remark-docx/blob/405be4b58410f46f2891fd9d4416de89ff314c74/src/mdast-util-to-docx.ts#L70)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: [src/mdast-util-to-docx.ts:70](https://github.com/inokawa/remark-doc
 
 > `optional` **load?**: `LoadFn`
 
-Defined in: [src/mdast-util-to-docx.ts:75](https://github.com/inokawa/remark-docx/blob/9968b801e1c24cd122dc1df2a12e3410ffee48c5/src/mdast-util-to-docx.ts#L75)
+Defined in: [src/mdast-util-to-docx.ts:75](https://github.com/inokawa/remark-docx/blob/405be4b58410f46f2891fd9d4416de89ff314c74/src/mdast-util-to-docx.ts#L75)
 
 A function to resolve image data from url. `file` is the processed file, which can be used to resolve relative urls.
 
@@ -26,7 +26,7 @@ loadWithFetch
 
 > `optional` **toPng?**: [`ToPngFn`](../type-aliases/ToPngFn.md)
 
-Defined in: [src/mdast-util-to-docx.ts:81](https://github.com/inokawa/remark-docx/blob/9968b801e1c24cd122dc1df2a12e3410ffee48c5/src/mdast-util-to-docx.ts#L81)
+Defined in: [src/mdast-util-to-docx.ts:81](https://github.com/inokawa/remark-docx/blob/405be4b58410f46f2891fd9d4416de89ff314c74/src/mdast-util-to-docx.ts#L81)
 
 A function to convert images to PNG. Required to embed images other than PNG, JPEG, GIF and BMP, such as SVG and WebP.
 SVG is embedded with the PNG as fallback, because Word requires it. Others are embedded as PNG.

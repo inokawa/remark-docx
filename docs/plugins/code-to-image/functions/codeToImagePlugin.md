@@ -6,7 +6,7 @@
 
 > **codeToImagePlugin**(`__namedParameters`): [`RemarkDocxPlugin`](../../../index/type-aliases/RemarkDocxPlugin.md)
 
-Defined in: [src/plugins/code-to-image/index.ts:25](https://github.com/inokawa/remark-docx/blob/9968b801e1c24cd122dc1df2a12e3410ffee48c5/src/plugins/code-to-image/index.ts#L25)
+Defined in: [src/plugins/code-to-image/index.ts:25](https://github.com/inokawa/remark-docx/blob/405be4b58410f46f2891fd9d4416de89ff314c74/src/plugins/code-to-image/index.ts#L25)
 
 A plugin to render "code" nodes as images, such as diagrams and charts written in their own languages.
 
