@@ -6,4 +6,4 @@
 
 > `const` **default**: `Plugin`\<\[[`DocxOptions`](../interfaces/DocxOptions.md)?\], `Root`, `Uint8Array`\>
 
-Defined in: [src/plugin.ts:20](https://github.com/inokawa/remark-docx/blob/405be4b58410f46f2891fd9d4416de89ff314c74/src/plugin.ts#L20)
+Defined in: [src/plugin.ts:16](https://github.com/inokawa/remark-docx/blob/90f9230cd0c1f2c042b9866eec931129de7a01be/src/plugin.ts#L16)
