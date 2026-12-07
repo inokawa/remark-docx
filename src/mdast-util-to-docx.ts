@@ -81,11 +81,6 @@ export interface ImageOptions {
   toPng?: ToPngFn;
 }
 
-/**
- * @internal
- */
-export type ImageCache = Map<string, DocxImageData>;
-
 interface TocOptions {
   /**
    * Title of the table of contents.
@@ -860,12 +855,9 @@ const loadWithFetch: LoadFn = async (url) => {
   return res.arrayBuffer();
 };
 
-const MAX_CACHE_SIZE = 100;
-
 const loadImages = async (
   urls: ReadonlySet<string>,
   images: Map<string, DocxImageData | null>,
-  cache: ImageCache,
   file: VFile,
   { load = loadWithFetch, toPng }: ImageOptions,
 ): Promise<void> => {
@@ -874,36 +866,23 @@ const loadImages = async (
       if (images.has(url)) {
         return;
       }
-      // Relative urls may point to different images from other files
-      const key = `${file.dirname}\0${url}`;
-      let image = cache.get(key);
-      if (!image) {
-        let data: ArrayBuffer;
-        try {
-          data = toArrayBuffer(await load(url, file));
-        } catch (e) {
-          warnOnce(`Failed to load image: ${url} ${e}`);
-          return;
-        }
-        image = await readImage(data, toPng, url);
-        if (!image) {
-          return;
-        }
+      let data: ArrayBuffer;
+      try {
+        data = toArrayBuffer(await load(url, file));
+      } catch (e) {
+        warnOnce(`Failed to load image: ${url} ${e}`);
+        return;
       }
-      cache.set(key, image);
+      const image = await readImage(data, toPng, url);
+      if (!image) {
+        return;
+      }
       // Plugins may have set this url while loading.
       if (!images.has(url)) {
         images.set(url, image);
       }
     }),
   );
-
-  for (const key of cache.keys()) {
-    if (cache.size <= MAX_CACHE_SIZE) {
-      break;
-    }
-    cache.delete(key);
-  }
 };
 
 export const mdastToDocx = async (
@@ -930,7 +909,6 @@ export const mdastToDocx = async (
     lineNumbers,
     orderedListFormat,
   }: DocxOptions = {},
-  imageCache: ImageCache,
   file: VFile,
 ): Promise<Uint8Array> => {
   const definition = definitions(node);
@@ -1046,14 +1024,7 @@ export const mdastToDocx = async (
       ),
     ),
     // Images set by plugins take precedence.
-    image &&
-      loadImages(
-        imageUrls,
-        images,
-        imageCache,
-        file,
-        image === true ? {} : image,
-      ),
+    image && loadImages(imageUrls, images, file, image === true ? {} : image),
   ]);
   const layers: NodeBuilders[] = [...pluginBuilders, defaultBuilders];
 
