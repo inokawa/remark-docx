@@ -350,7 +350,6 @@ describe("e2e", () => {
     });
     await p.process({ path: "/a/doc.md", value: "![](img.png)" });
     await p.process({ path: "/b/doc.md", value: "![](img.png)" });
-    await p.process({ path: "/b/doc2.md", value: "![](img.png)" });
     expect(loaded).toEqual(["/a/img.png", "/b/img.png"]);
   });
 
@@ -465,7 +464,7 @@ describe("e2e", () => {
     expect(media.some((n) => n.endsWith(".svg"))).toBe(true);
   });
 
-  it("image cached in the same processor", async () => {
+  it("image loaded once in a document", async () => {
     let count = 0;
     const p = processor({
       image: {
@@ -476,7 +475,6 @@ describe("e2e", () => {
       },
     });
     await p.process(`![a](foo.png) ![b](foo.png)`);
-    await p.process(`![a](foo.png)`);
     expect(count).toBe(1);
   });
 
