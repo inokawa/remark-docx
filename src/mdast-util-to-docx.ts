@@ -63,6 +63,8 @@ const FOOTNOTE_TEXT_STYLE_ID = "FootnoteText";
 const COLUMN_SPACE = 720;
 const TABLE_CELL_MARGIN = 108;
 const INDENT_UNIT = 10 * 40;
+// Word has 9 levels of lists
+const LIST_LEVELS = 9;
 const QUOTE_INDENT = 720;
 
 type LoadFn = (url: string, file: VFile) => Promise<ArrayBuffer | Uint8Array>;
@@ -247,8 +249,11 @@ const imageTransformation = (
   return { width: image.width * scale, height: image.height * scale };
 };
 
-const numberingLevels = (formats: readonly ListFormat[]): ILevelsOptions[] => {
-  return formats.map(({ format, text }, i) => {
+const numberingLevels = (
+  formatOf: (level: number) => ListFormat,
+): ILevelsOptions[] => {
+  return Array.from({ length: LIST_LEVELS }, (_, i) => {
+    const { format, text } = formatOf(i);
     return {
       level: i,
       format: LevelFormat[format],
@@ -272,7 +277,8 @@ const docxParagraph = (options: IParagraphOptions, ctx: Context): Paragraph => {
   let numbering: IParagraphOptions["numbering"];
   if (list && !list.continuation) {
     const { level, meta } = list;
-    if (quote != null) {
+    // Levels deeper than the ones of Word have the marker of the deepest one, at their own indent
+    if (quote != null || level >= LIST_LEVELS) {
       indent = { ...listIndent(level), left };
     }
     numbering = {
@@ -284,7 +290,7 @@ const docxParagraph = (options: IParagraphOptions, ctx: Context): Paragraph => {
           : meta.type === "ordered"
             ? meta.reference
             : BULLET_LIST_REF,
-      level,
+      level: Math.min(level, LIST_LEVELS - 1),
     };
   } else if (list || (quote != null && (!quoteStyle || quote > 0))) {
     // The Quote style indents the outermost blockquote
@@ -384,12 +390,13 @@ const buildList: NodeBuilder<"list"> = (
 
   let meta: ListContext["meta"] = { type: "bullet" };
   if (ordered) {
+    // Deeper lists than the levels of Word are numbered apart, as they share the deepest level
     const reference =
-      parentList?.meta.type === "ordered"
+      parentList?.meta.type === "ordered" && level < LIST_LEVELS
         ? parentList.meta.reference
         : ctx.orderedId();
     if (start != null) {
-      ctx.orderedStart(reference, level, start);
+      ctx.orderedStart(reference, Math.min(level, LIST_LEVELS - 1), start);
     }
     meta = { type: "ordered", reference };
   }
@@ -1152,14 +1159,7 @@ export const mdastToDocx = async (
   }
 
   const orderedLevels = numberingLevels(
-    orderedListFormat ?? [
-      { text: "%1.", format: "DECIMAL" },
-      { text: "%2.", format: "DECIMAL" },
-      { text: "%3.", format: "DECIMAL" },
-      { text: "%4.", format: "DECIMAL" },
-      { text: "%5.", format: "DECIMAL" },
-      { text: "%6.", format: "DECIMAL" },
-    ],
+    (i) => orderedListFormat?.[i] ?? { text: `%${i + 1}.`, format: "DECIMAL" },
   );
 
   const sectionProperties: ISectionPropertiesOptions = {
@@ -1269,14 +1269,10 @@ export const mdastToDocx = async (
       config: [
         {
           reference: BULLET_LIST_REF,
-          levels: numberingLevels([
-            { text: "●", format: "BULLET" },
-            { text: "○", format: "BULLET" },
-            { text: "■", format: "BULLET" },
-            { text: "●", format: "BULLET" },
-            { text: "○", format: "BULLET" },
-            { text: "■", format: "BULLET" },
-          ]),
+          levels: numberingLevels((i) => ({
+            text: i % 3 === 0 ? "●" : i % 3 === 1 ? "○" : "■",
+            format: "BULLET",
+          })),
         },
         ...Array.from(orderedStarts, ([reference, starts]) => ({
           reference,
@@ -1286,25 +1282,11 @@ export const mdastToDocx = async (
         })),
         {
           reference: COMPLETE_TASK_LIST_REF,
-          levels: numberingLevels([
-            { text: "☑", format: "BULLET" },
-            { text: "☑", format: "BULLET" },
-            { text: "☑", format: "BULLET" },
-            { text: "☑", format: "BULLET" },
-            { text: "☑", format: "BULLET" },
-            { text: "☑", format: "BULLET" },
-          ]),
+          levels: numberingLevels(() => ({ text: "☑", format: "BULLET" })),
         },
         {
           reference: INCOMPLETE_TASK_LIST_REF,
-          levels: numberingLevels([
-            { text: "☐", format: "BULLET" },
-            { text: "☐", format: "BULLET" },
-            { text: "☐", format: "BULLET" },
-            { text: "☐", format: "BULLET" },
-            { text: "☐", format: "BULLET" },
-            { text: "☐", format: "BULLET" },
-          ]),
+          levels: numberingLevels(() => ({ text: "☐", format: "BULLET" })),
         },
       ],
     },
