@@ -1,7 +1,7 @@
 import { LevelFormat, IPropertiesOptions } from 'docx';
 import { VFile } from 'vfile';
-import { ToPngFn } from './utils';
-import { RemarkDocxPlugin, ThematicBreakType } from './types';
+import { ToPngFn } from './utils.js';
+import { RemarkDocxPlugin, ThematicBreakType } from './types.js';
 import type * as mdast from "mdast";
 type LoadFn = (url: string, file: VFile) => Promise<ArrayBuffer | Uint8Array>;
 export interface ImageOptions {

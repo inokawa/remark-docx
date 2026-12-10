@@ -1,4 +1,4 @@
-import { RemarkDocxPlugin } from '../../types';
+import { RemarkDocxPlugin } from '../../types.js';
 import { BundledTheme } from 'shiki';
 export interface ShikiPluginOptions {
     /**

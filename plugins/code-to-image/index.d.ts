@@ -1,4 +1,4 @@
-import { RemarkDocxPlugin } from '../../types';
+import { RemarkDocxPlugin } from '../../types.js';
 import type * as mdast from "mdast";
 type ImageSource = ArrayBuffer | Uint8Array;
 export interface CodeToImagePluginOptions {

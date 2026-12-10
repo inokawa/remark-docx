@@ -1,7 +1,7 @@
 import { Paragraph, ParagraphChild, Table, TableOfContents } from 'docx';
 import { GetDefinition } from 'mdast-util-definitions';
 import { VFile } from 'vfile';
-import { SupportedImageType } from './utils';
+import { SupportedImageType } from './utils.js';
 import type * as mdast from "mdast";
 export type DocxContent = Paragraph | Table | TableOfContents | ParagraphChild;
 type KnownNodeType = mdast.RootContent["type"];
