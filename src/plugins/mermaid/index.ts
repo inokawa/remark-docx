@@ -1,6 +1,6 @@
 import { render } from "pele";
-import type { RemarkDocxPlugin } from "../../types";
-import { codeToImagePlugin } from "../code-to-image";
+import type { RemarkDocxPlugin } from "../../types.js";
+import { codeToImagePlugin } from "../code-to-image/index.js";
 
 /**
  * A plugin to render Mermaid inside "code" nodes with "mermaid" language as SVG images, with [pele](https://github.com/obsidianmd/pele).

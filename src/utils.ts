@@ -1,7 +1,7 @@
 import { imageSize } from "image-size";
 import type { Node } from "unist";
 import type { VFile } from "vfile";
-import type { DocxImageData } from "./types";
+import type { DocxImageData } from "./types.js";
 
 /**
  * @internal

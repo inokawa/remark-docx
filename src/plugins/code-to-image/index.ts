@@ -1,8 +1,8 @@
 import type * as mdast from "mdast";
 import { Paragraph, type ParagraphChild } from "docx";
 import { visit } from "unist-util-visit";
-import type { RemarkDocxPlugin } from "../../types";
-import { warn } from "../../utils";
+import type { RemarkDocxPlugin } from "../../types.js";
+import { warn } from "../../utils.js";
 
 type ImageSource = ArrayBuffer | Uint8Array;
 
