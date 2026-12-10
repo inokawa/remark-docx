@@ -394,6 +394,9 @@ describe("e2e", () => {
         "word/document.xml",
       );
       expect(xml).not.toContain("<a:blip ");
+      expect(doc.messages.map(String)).toEqual([
+        "1:1-1:17: toPng option is required to embed webp: image.webp",
+      ]);
     });
   });
 
@@ -406,6 +409,9 @@ describe("e2e", () => {
     }).process(`![a](foo.png)`);
     const xml = new Zip(Buffer.from(doc.value)).readAsText("word/document.xml");
     expect(xml).not.toContain("<a:blip ");
+    expect(doc.messages.map((m) => m.reason)).toEqual([
+      expect.stringContaining("Failed to detect image type: foo.png"),
+    ]);
   });
 
   it("image resolved by plugins takes precedence", async () => {
@@ -476,6 +482,47 @@ describe("e2e", () => {
     });
     await p.process(`![a](foo.png) ![b](foo.png)`);
     expect(count).toBe(1);
+  });
+
+  it("image failed to load", async () => {
+    const doc = await processor({
+      image: {
+        load: async () => {
+          throw new Error("404");
+        },
+      },
+    }).process("a ![image](missing.png) b");
+    expect(doc.messages.map(String)).toEqual([
+      "1:3-1:24: Failed to load image: missing.png Error: 404",
+    ]);
+  });
+
+  it("nodes not supported without plugins", async () => {
+    // reported at each node
+    const doc = await processor().process(
+      "---\na: 1\n---\n\n```js\na\n```\n\n```js\nb\n```",
+    );
+    expect(doc.messages.map(String)).toEqual([
+      "1:1-3:4: yaml node is not supported without plugins.",
+      "5:1-7:4: code node is not supported without plugins, falling back to text.",
+      "9:1-11:4: code node is not supported without plugins, falling back to text.",
+    ]);
+    expect(new Set(doc.messages.map((m) => m.source))).toEqual(
+      new Set(["remark-docx"]),
+    );
+  });
+
+  it("html not converted as is", async () => {
+    // reported at the html joined with the phrasing around it
+    const doc = await processor().process(
+      "a <b>x</b> <table><tr><td>y</td></tr></table> b",
+    );
+    expect(doc.messages.map((m) => m.place)).toEqual([
+      {
+        start: { line: 1, column: 1, offset: 0 },
+        end: { line: 1, column: 48, offset: 47 },
+      },
+    ]);
   });
 
   it("image disabled by default", async () => {
@@ -603,27 +650,22 @@ describe("e2e", () => {
     });
 
     it("falls back to code if it can't be embedded", async () => {
-      const warn = vitest.spyOn(console, "warn").mockImplementation(() => {});
-      try {
-        for (const render of [
-          // svg without toPng
-          () => svg,
-          () => {
-            throw new Error("syntax error");
-          },
-          () => new TextEncoder().encode("not an image"),
-        ]) {
-          warn.mockClear();
-          const doc = await processor({
-            plugins: [codeToImagePlugin({ render })],
-          }).process("```diagram\na -> b\n```");
-          const { xml } = read(doc.value as Uint8Array);
-          expect(xml).not.toContain("<a:blip ");
-          expect(xml).toContain("a -&gt; b");
-          expect(warn).toHaveBeenCalledOnce();
-        }
-      } finally {
-        warn.mockRestore();
+      for (const render of [
+        // svg without toPng
+        () => svg,
+        () => {
+          throw new Error("syntax error");
+        },
+        () => new TextEncoder().encode("not an image"),
+      ]) {
+        const doc = await processor({
+          plugins: [codeToImagePlugin({ render })],
+        }).process("```diagram\na -> b\n```");
+        const { xml } = read(doc.value as Uint8Array);
+        expect(xml).not.toContain("<a:blip ");
+        expect(xml).toContain("a -&gt; b");
+        // the failure, and the code falling back to text
+        expect(doc.messages).toHaveLength(2);
       }
     });
 
@@ -665,9 +707,17 @@ describe("e2e", () => {
 
   it("code", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "code.md"));
-    const doc = await processor({
-      plugins: [shikiPlugin({ theme: "dark-plus" })],
-    }).process(md);
+    const plugins = [shikiPlugin({ theme: "dark-plus" })];
+    const doc = await processor({ plugins }).process(md);
+    // a language shiki doesn't know falls back to text, reported every time
+    const unknown = [
+      "64:1-66:4: ShikiError: Language `unknown` is not included in this bundle. You may want to load it from external source.",
+      "64:1-66:4: code node is not supported without plugins, falling back to text.",
+    ];
+    expect(doc.messages.map(String)).toEqual(unknown);
+    expect(
+      (await processor({ plugins }).process(md)).messages.map(String),
+    ).toEqual(unknown);
     for await (const xml of readDocx(doc.value)) {
       expect(xml).toMatchSnapshot();
     }
@@ -731,24 +781,22 @@ describe("e2e", () => {
   });
 
   it("math fallback", async () => {
-    const warn = vitest.spyOn(console, "warn").mockImplementation(() => {});
-    try {
-      const md = [
-        "inline $\\newcommand{\\R}{\\mathbb{R}}\\R$ math",
-        "$$\n\\frac{a}\n\\undefinedcommand\n$$",
-      ].join("\n\n");
-      const doc = await processor().process(md);
-      const xml = new Zip(Buffer.from(doc.value as Uint8Array)).readAsText(
-        "word/document.xml",
-      );
-      expect(xml).not.toContain("<m:oMath");
-      expect(xml).toContain("\\newcommand{\\R}{\\mathbb{R}}\\R");
-      expect(xml).toContain("\\frac{a}");
-      expect(xml).toContain("\\undefinedcommand");
-      expect(warn).toHaveBeenCalled();
-    } finally {
-      warn.mockRestore();
-    }
+    const md = [
+      "inline $\\newcommand{\\R}{\\mathbb{R}}\\R$ math",
+      "$$\n\\frac{a}\n\\undefinedcommand\n$$",
+    ].join("\n\n");
+    const doc = await processor().process(md);
+    const xml = new Zip(Buffer.from(doc.value as Uint8Array)).readAsText(
+      "word/document.xml",
+    );
+    expect(xml).not.toContain("<m:oMath");
+    expect(xml).toContain("\\newcommand{\\R}{\\mathbb{R}}\\R");
+    expect(xml).toContain("\\frac{a}");
+    expect(xml).toContain("\\undefinedcommand");
+    expect(doc.messages.map((m) => String(m).split("\n")[0])).toEqual([
+      "1:8-1:39: Failed to convert LaTeX to a Word equation, falling back to text.",
+      "3:1-6:3: Failed to convert LaTeX to a Word equation, falling back to text.",
+    ]);
   });
 
   it("html", async () => {

@@ -18,17 +18,17 @@ Currently, some of the default styles may not be nice. If you have feature reque
 - [x] heading
 - [x] thematicBreak (rendered as Page Break / Section Break / Horizontal line)
 - [x] blockquote
-- [x] list / listItem
-- [x] table / tableRow / tableCell
+- [x] list / listItem (task lists require [remark-gfm](https://github.com/remarkjs/remark-gfm))
+- [x] table / tableRow / tableCell (requires [remark-gfm](https://github.com/remarkjs/remark-gfm))
 - [x] definition
 - [x] text
 - [x] emphasis
 - [x] strong
-- [x] delete
+- [x] delete (requires [remark-gfm](https://github.com/remarkjs/remark-gfm))
 - [x] inlineCode
 - [x] break
 - [x] link / linkReference (links to headings like `[text](#heading-text)` are resolved by [github-slugger](https://github.com/Flet/github-slugger))
-- [x] footnoteReference / footnoteDefinition
+- [x] footnoteReference / footnoteDefinition (requires [remark-gfm](https://github.com/remarkjs/remark-gfm))
 - [x] image / imageReference (requires [`image` option](#image))
 - [x] html (see [supported HTML](https://docx.js.org/#/usage/html))
 - [x] code ([plugin](#code))
@@ -45,6 +45,8 @@ npm install remark-docx
 ```
 
 ## Getting started
+
+The result is a `Uint8Array` in [`file.value`](https://github.com/unifiedjs/unified#processorprocessfile-done). Warnings are reported in [`file.messages`](https://github.com/vfile/vfile#filemessages).
 
 ### Browser
 

@@ -34,7 +34,7 @@ import { latexToMath } from "docx/math";
 import { htmlToContent, htmlToRuns } from "docx/html";
 import type * as mdast from "mdast";
 import type { VFile } from "vfile";
-import { readImage, toArrayBuffer, warnOnce, type ToPngFn } from "./utils";
+import { readImage, toArrayBuffer, warn, type ToPngFn } from "./utils";
 import { definitions } from "mdast-util-definitions";
 import { visit } from "unist-util-visit";
 import deepmerge from "deepmerge";
@@ -322,13 +322,18 @@ const docxTextLines = (value: string): TextRun[] => {
   );
 };
 
-const docxMath = (value: string): DocxMath | null => {
+const docxMath = (
+  node: Extract<mdast.RootContent, { type: "math" | "inlineMath" }>,
+  ctx: Context,
+): DocxMath | null => {
   try {
-    return new DocxMath({ children: latexToMath(value) });
+    return new DocxMath({ children: latexToMath(node.value) });
   } catch (e) {
-    warnOnce(
+    warn(
+      ctx.file,
       `Failed to convert LaTeX to a Word equation, falling back to text.\n` +
         (e instanceof Error ? e.message : String(e)),
+      node,
     );
     return null;
   }
@@ -521,7 +526,16 @@ const joinInlineHtml = (
       if (head.type === "text" && /^\s/.test(head.value)) {
         results.push({ type: "text", value: " " });
       }
-      const node: mdast.Html = { type: "html", value: "" };
+      // Spans the joined nodes, to report warnings at them
+      const node: mdast.Html = {
+        type: "html",
+        value: "",
+        position: head.position &&
+          tail.position && {
+            start: head.position.start,
+            end: tail.position.end,
+          },
+      };
       joined.set(node, content);
       results.push(node);
       if (tail.type === "text" && /\s$/.test(tail.value)) {
@@ -614,7 +628,7 @@ const toHtml = (node: mdast.RootContent, ctx: Context): string => {
     }
     case "inlineMath":
       // docx.js reads LaTeX in MathML annotation like KaTeX's output
-      return docxMath(node.value)
+      return docxMath(node, ctx)
         ? `<math><annotation encoding="application/x-tex">${escapeHtml(node.value)}</annotation></math>`
         : escapeHtml(node.value);
   }
@@ -642,9 +656,11 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
       [`.${HTML_LINK_CLASS}`]: HYPERLINK_STYLE_ID,
     },
     onWarning: ({ message }) => {
-      warnOnce(
+      warn(
+        ctx.file,
         `Failed to convert some HTML to Word as is, leaving it out or changing it.\n` +
           message,
+        node,
       );
     },
     images: (source) => {
@@ -667,14 +683,21 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
     : (results as DocxContent[]);
 };
 
-const buildCode: NodeBuilder<"code"> = ({ value }, ctx) => {
-  warnOnce(`code node is not supported without plugins, falling back to text.`);
-  return docxParagraph({ children: docxTextLines(value) }, ctx);
+const buildCode: NodeBuilder<"code"> = (node, ctx) => {
+  warn(
+    ctx.file,
+    `code node is not supported without plugins, falling back to text.`,
+    node,
+  );
+  return docxParagraph({ children: docxTextLines(node.value) }, ctx);
 };
 
-const buildMath: NodeBuilder<"math"> = ({ value }, ctx) => {
-  const math = docxMath(value);
-  return docxParagraph({ children: math ? [math] : docxTextLines(value) }, ctx);
+const buildMath: NodeBuilder<"math"> = (node, ctx) => {
+  const math = docxMath(node, ctx);
+  return docxParagraph(
+    { children: math ? [math] : docxTextLines(node.value) },
+    ctx,
+  );
 };
 
 const buildFootnoteDefinition: NodeBuilder<"footnoteDefinition"> = (
@@ -821,8 +844,10 @@ const buildFootnoteReference: NodeBuilder<"footnoteReference"> = (
   return new FootnoteReferenceRun(ctx.footnote.id(identifier));
 };
 
-const buildInlineMath: NodeBuilder<"inlineMath"> = ({ value }, ctx) => {
-  return docxMath(value) ?? buildText({ type: "text", value }, ctx);
+const buildInlineMath: NodeBuilder<"inlineMath"> = (node, ctx) => {
+  return (
+    docxMath(node, ctx) ?? buildText({ type: "text", value: node.value }, ctx)
+  );
 };
 
 const defaultBuilders: NodeBuilders = {
@@ -863,13 +888,13 @@ const loadWithFetch: LoadFn = async (url) => {
 };
 
 const loadImages = async (
-  urls: ReadonlySet<string>,
+  urls: ReadonlyMap<string, mdast.Nodes>,
   images: Map<string, DocxImageData | null>,
   file: VFile,
   { load = loadWithFetch, toPng }: ImageOptions,
 ): Promise<void> => {
   await Promise.all(
-    Array.from(urls, async (url) => {
+    Array.from(urls, async ([url, node]) => {
       if (images.has(url)) {
         return;
       }
@@ -877,10 +902,10 @@ const loadImages = async (
       try {
         data = toArrayBuffer(await load(url, file));
       } catch (e) {
-        warnOnce(`Failed to load image: ${url} ${e}`);
+        warn(file, `Failed to load image: ${url} ${e}`, node);
         return;
       }
-      const image = await readImage(data, toPng, url);
+      const image = await readImage(data, toPng, url, file, node);
       if (!image) {
         return;
       }
@@ -927,7 +952,7 @@ export const mdastToDocx = async (
   const headings = new Map<string, mdast.Heading>();
   const fragments = new Map<string, string>();
   let hasBlockquote = false;
-  const imageUrls = new Set<string>();
+  const imageUrls = new Map<string, mdast.Nodes>();
   const inlineHtml = new Map<mdast.Html, readonly mdast.RootContent[]>();
   // Children with inline html joined, keyed by the original children
   const joinedChildren = new WeakMap<
@@ -961,12 +986,12 @@ export const mdastToDocx = async (
         break;
       }
       case "image":
-        imageUrls.add(n.url);
+        imageUrls.set(n.url, n);
         break;
       case "imageReference": {
         const def = definition(n.identifier);
         if (def) {
-          imageUrls.add(def.url);
+          imageUrls.set(def.url, n);
         }
         break;
       }
@@ -975,7 +1000,7 @@ export const mdastToDocx = async (
           // Collect <img> sources as docx.js reads them
           htmlToRuns(n.value, {
             images: (source) => {
-              imageUrls.add(source);
+              imageUrls.set(source, n);
               return undefined;
             },
           });
@@ -1020,12 +1045,14 @@ export const mdastToDocx = async (
       plugins.map((p) =>
         p({
           root: node,
+          file,
           images,
           readImage: (data, name) =>
             readImage(
               toArrayBuffer(data),
               typeof image === "object" ? image.toPng : undefined,
               name,
+              file,
             ),
         }),
       ),
@@ -1052,7 +1079,7 @@ export const mdastToDocx = async (
       }
     }
     if (!supported) {
-      warnOnce(`${node.type} node is not supported without plugins.`);
+      warn(file, `${node.type} node is not supported without plugins.`, node);
     }
     return null;
   };
@@ -1124,6 +1151,7 @@ export const mdastToDocx = async (
     },
     bookmarks,
     inlineHtml,
+    file,
   };
 
   const sections: DocxContent[][] = [[]];
