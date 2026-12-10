@@ -1,4 +1,5 @@
 import { Paragraph, TextRun } from "docx";
+import type * as mdast from "mdast";
 import type { RemarkDocxPlugin } from "../../types";
 import {
   createHighlighter,
@@ -7,7 +8,7 @@ import {
 } from "shiki";
 import { visit } from "unist-util-visit";
 import type { FontStyle } from "shiki/textmate";
-import { warnOnce } from "../../utils";
+import { warn } from "../../utils";
 
 /**
  * Format to 6 disit hex. Alpha is blended onto base (6 digit hex) because docx doesn't support it.
@@ -50,18 +51,14 @@ export const shikiPlugin = ({
   theme,
 }: ShikiPluginOptions): RemarkDocxPlugin => {
   let highlighter: Awaited<ReturnType<typeof createHighlighter>> | undefined;
-  const langs = new Set<string>();
-  const failedLangs = new Set<string>();
 
-  return async ({ root }) => {
-    const newLangs: string[] = [];
+  return async ({ root, file }) => {
+    const langs = new Map<string, mdast.Code>();
+    const failedLangs = new Set<string>();
 
-    visit(root, "code", ({ lang }) => {
-      if (lang) {
-        if (!langs.has(lang)) {
-          langs.add(lang);
-          newLangs.push(lang);
-        }
+    visit(root, "code", (node) => {
+      if (node.lang) {
+        langs.set(node.lang, node);
       }
     });
 
@@ -72,12 +69,13 @@ export const shikiPlugin = ({
       });
     }
     await Promise.all(
-      newLangs.map(async (l) => {
+      Array.from(langs, async ([lang, node]) => {
         try {
-          await highlighter!.loadLanguage(l as BundledLanguage);
+          await highlighter!.loadLanguage(lang as BundledLanguage);
         } catch (e) {
-          failedLangs.add(l);
-          warnOnce(String(e));
+          // falling back to plain code
+          failedLangs.add(lang);
+          warn(file, String(e), node);
         }
       }),
     );

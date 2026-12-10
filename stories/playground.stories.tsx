@@ -24,15 +24,18 @@ import debounce from "lodash.debounce";
 
 const plugins = [mermaidPlugin(), shikiPlugin({ theme: "everforest-dark" })];
 
-const toDocx = async (text: string, options: DocxOptions) =>
-  (
-    await unified()
-      .use(markdown)
-      .use(gfm)
-      .use(math)
-      .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
-      .process(text)
-  ).value;
+const toDocx = async (text: string, options: DocxOptions) => {
+  const doc = await unified()
+    .use(markdown)
+    .use(gfm)
+    .use(math)
+    .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
+    .process(text);
+  for (const message of doc.messages) {
+    console.warn(String(message));
+  }
+  return doc.value;
+};
 
 const PAPERS = {
   A3: { width: 16838, height: 23811 },

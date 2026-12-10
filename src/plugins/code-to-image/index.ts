@@ -2,7 +2,7 @@ import type * as mdast from "mdast";
 import { Paragraph, type ParagraphChild } from "docx";
 import { visit } from "unist-util-visit";
 import type { RemarkDocxPlugin } from "../../types";
-import { warnOnce } from "../../utils";
+import { warn } from "../../utils";
 
 type ImageSource = ArrayBuffer | Uint8Array;
 
@@ -30,7 +30,7 @@ export const codeToImagePlugin = ({
   const keyOf = ({ lang, meta, value }: mdast.Code): string =>
     prefix + JSON.stringify([lang, meta, value]);
 
-  return async ({ root, images, readImage }) => {
+  return async ({ root, file, images, readImage }) => {
     const promises: Promise<void>[] = [];
     visit(root, "code", (node) => {
       const key = keyOf(node);
@@ -46,7 +46,7 @@ export const codeToImagePlugin = ({
           try {
             source = await render(node);
           } catch (e) {
-            warnOnce(`Failed to render ${name}: ${e}`);
+            warn(file, `Failed to render ${name}: ${e}`, node);
             return;
           }
           if (source == null) {

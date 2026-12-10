@@ -1,17 +1,14 @@
 import { imageSize } from "image-size";
+import type { Node } from "unist";
+import type { VFile } from "vfile";
 import type { DocxImageData } from "./types";
-
-const alreadyWarned: { [message: string]: boolean } = {};
 
 /**
  * @internal
  */
-export function warnOnce(message: string): void {
-  if (!alreadyWarned[message]) {
-    alreadyWarned[message] = true;
-    console.warn(message);
-  }
-}
+export const warn = (file: VFile, reason: string, node?: Node): void => {
+  file.message(reason, { place: node?.position, source: "remark-docx" });
+};
 
 const supportedTypes = ["png", "jpg", "gif", "bmp", "svg"] as const;
 export type SupportedImageType = (typeof supportedTypes)[number];
@@ -50,12 +47,14 @@ export const readImage = async (
   data: ArrayBuffer,
   toPng: ToPngFn | undefined,
   name: string,
+  file: VFile,
+  node?: Node,
 ): Promise<DocxImageData | undefined> => {
   let size: ReturnType<typeof imageSize>;
   try {
     size = imageSize(new Uint8Array(data));
   } catch (e) {
-    warnOnce(`Failed to detect image type: ${name} ${e}`);
+    warn(file, `Failed to detect image type: ${name} ${e}`, node);
     return;
   }
   const { width, height } = size;
@@ -64,14 +63,14 @@ export const readImage = async (
     return { type, width, height, data };
   }
   if (!toPng) {
-    warnOnce(`toPng option is required to embed ${type}: ${name}`);
+    warn(file, `toPng option is required to embed ${type}: ${name}`, node);
     return;
   }
   let png: ArrayBuffer;
   try {
     png = toArrayBuffer(await toPng({ buffer: data, width, height }));
   } catch (e) {
-    warnOnce(`Failed to convert image to png: ${name} ${e}`);
+    warn(file, `Failed to convert image to png: ${name} ${e}`, node);
     return;
   }
   return type === "svg"
