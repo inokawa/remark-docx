@@ -34,7 +34,7 @@ import { latexToMath } from "docx/math";
 import { htmlToContent, htmlToRuns } from "docx/html";
 import type * as mdast from "mdast";
 import type { VFile } from "vfile";
-import { readImage, toArrayBuffer, warn, type ToPngFn } from "./utils";
+import { readImage, toArrayBuffer, warn, type ToPngFn } from "./utils.js";
 import { definitions } from "mdast-util-definitions";
 import { visit } from "unist-util-visit";
 import deepmerge from "deepmerge";
@@ -49,7 +49,7 @@ import type {
   NodeBuilders,
   RemarkDocxPlugin,
   ThematicBreakType,
-} from "./types";
+} from "./types.js";
 
 const BULLET_LIST_REF = "bullet";
 const ORDERED_LIST_REF = "ordered";

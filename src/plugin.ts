@@ -1,6 +1,6 @@
 import type { Plugin, Transformer } from "unified";
 import type { Root } from "mdast";
-import { mdastToDocx, type DocxOptions } from "./mdast-util-to-docx";
+import { mdastToDocx, type DocxOptions } from "./mdast-util-to-docx.js";
 
 export type { DocxOptions };
 

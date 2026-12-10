@@ -1,6 +1,6 @@
 import { Paragraph, TextRun } from "docx";
 import type * as mdast from "mdast";
-import type { RemarkDocxPlugin } from "../../types";
+import type { RemarkDocxPlugin } from "../../types.js";
 import {
   createHighlighter,
   type BundledLanguage,
@@ -8,7 +8,7 @@ import {
 } from "shiki";
 import { visit } from "unist-util-visit";
 import type { FontStyle } from "shiki/textmate";
-import { warn } from "../../utils";
+import { warn } from "../../utils.js";
 
 /**
  * Format to 6 disit hex. Alpha is blended onto base (6 digit hex) because docx doesn't support it.

@@ -2,7 +2,7 @@ import type { Paragraph, ParagraphChild, Table, TableOfContents } from "docx";
 import type * as mdast from "mdast";
 import type { GetDefinition } from "mdast-util-definitions";
 import type { VFile } from "vfile";
-import type { SupportedImageType } from "./utils";
+import type { SupportedImageType } from "./utils.js";
 
 export type DocxContent = Paragraph | Table | TableOfContents | ParagraphChild;
 

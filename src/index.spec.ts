@@ -8,10 +8,10 @@ import frontmatter from "remark-frontmatter";
 import math from "remark-math";
 import Zip from "adm-zip";
 import prettier from "prettier";
-import docx, { type DocxOptions } from ".";
-import { shikiPlugin } from "./plugins/shiki";
-import { codeToImagePlugin } from "./plugins/code-to-image";
-import { mermaidPlugin } from "./plugins/mermaid";
+import docx, { type DocxOptions } from "./index.js";
+import { shikiPlugin } from "./plugins/shiki/index.js";
+import { codeToImagePlugin } from "./plugins/code-to-image/index.js";
+import { mermaidPlugin } from "./plugins/mermaid/index.js";
 import { readFile } from "fs/promises";
 
 const FIXTURE_PATH = "../fixtures";
@@ -243,7 +243,9 @@ describe("e2e", () => {
   it("image with data uri", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "image-data-uri.md"));
     const file = await processor({ image: true }).process(md);
-    const xml = new Zip(Buffer.from(file.value)).readAsText("word/document.xml");
+    const xml = new Zip(Buffer.from(file.value)).readAsText(
+      "word/document.xml",
+    );
     expect(xml).toContain("<a:blip ");
   });
 
@@ -321,7 +323,9 @@ describe("e2e", () => {
     const file = await processor({
       image: { load: dummyImage },
     }).process(`<img src="foo.png">`);
-    const xml = new Zip(Buffer.from(file.value)).readAsText("word/document.xml");
+    const xml = new Zip(Buffer.from(file.value)).readAsText(
+      "word/document.xml",
+    );
     expect(xml).toContain("<a:blip ");
   });
 
@@ -333,7 +337,9 @@ describe("e2e", () => {
     const file = await processor({
       image: { load: async () => pool.subarray(10, 10 + img.byteLength) },
     }).process(`![a](foo.png)`);
-    const xml = new Zip(Buffer.from(file.value)).readAsText("word/document.xml");
+    const xml = new Zip(Buffer.from(file.value)).readAsText(
+      "word/document.xml",
+    );
     expect(xml).toContain("<a:blip ");
   });
 
@@ -407,7 +413,9 @@ describe("e2e", () => {
           new TextEncoder().encode("<html>Not Found</html>").buffer,
       },
     }).process(`![a](foo.png)`);
-    const xml = new Zip(Buffer.from(file.value)).readAsText("word/document.xml");
+    const xml = new Zip(Buffer.from(file.value)).readAsText(
+      "word/document.xml",
+    );
     expect(xml).not.toContain("<a:blip ");
     expect(file.messages.map((m) => m.reason)).toEqual([
       expect.stringContaining("Failed to detect image type: foo.png"),
@@ -530,7 +538,9 @@ describe("e2e", () => {
       path: path.join(fixturesDir, "dummy.md"),
       value: `![a](images/img.png)`,
     });
-    const xml = new Zip(Buffer.from(file.value)).readAsText("word/document.xml");
+    const xml = new Zip(Buffer.from(file.value)).readAsText(
+      "word/document.xml",
+    );
     expect(xml).not.toContain("<a:blip ");
   });
 
