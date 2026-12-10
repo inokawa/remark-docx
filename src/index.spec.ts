@@ -79,118 +79,118 @@ describe("e2e", () => {
 
   it("article", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "article.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("article rtl", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "article.md"));
-    const doc = await processor({ direction: "rtl" }).process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor({ direction: "rtl" }).process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("blockquote", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "blockquote.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("break", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "break.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("footnotes", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "footnotes.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("heading", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "heading.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("heading toc", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "heading.md"));
-    const doc = await processor({ toc: true }).process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor({ toc: true }).process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("heading toc with options", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "heading.md"));
-    const doc = await processor({
+    const file = await processor({
       toc: { title: "Contents", depth: 6 },
     }).process(md);
-    for await (const xml of readDocx(doc.value)) {
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("paragraph", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "paragraph.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("decoration", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "decoration.md"));
-    const doc = await processor({
+    const file = await processor({
       image: { load: dummyImage },
     }).process(md);
-    for await (const xml of readDocx(doc.value)) {
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("link", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "link.md"));
-    const doc = await processor({
+    const file = await processor({
       image: { load: dummyImage },
     }).process(md);
-    for await (const xml of readDocx(doc.value)) {
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("link heading", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "link-heading.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("image", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "image.md"));
-    const doc = await processor({
+    const file = await processor({
       image: { load: dummyImage },
     }).process(md);
-    for await (const xml of readDocx(doc.value)) {
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("svg", async () => {
-    const doc = await processor({
+    const file = await processor({
       image: {
         load: async () => {
           const img = await fs.readFile(
@@ -200,21 +200,21 @@ describe("e2e", () => {
         },
       },
     }).process(`svg ![tiger](image.svg) test`);
-    for await (const xml of readDocx(doc.value)) {
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("table align", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "table-align.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("svg with toPng", async () => {
-    const doc = await processor({
+    const file = await processor({
       image: {
         load: async () => {
           const img = await fs.readFile(
@@ -231,7 +231,7 @@ describe("e2e", () => {
         },
       },
     }).process(`svg ![tiger](image.svg) test`);
-    const z = new Zip(Buffer.from(doc.value));
+    const z = new Zip(Buffer.from(file.value));
     const media = z
       .getEntries()
       .map((e) => e.entryName)
@@ -242,8 +242,8 @@ describe("e2e", () => {
 
   it("image with data uri", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "image-data-uri.md"));
-    const doc = await processor({ image: true }).process(md);
-    const xml = new Zip(Buffer.from(doc.value)).readAsText("word/document.xml");
+    const file = await processor({ image: true }).process(md);
+    const xml = new Zip(Buffer.from(file.value)).readAsText("word/document.xml");
     expect(xml).toContain("<a:blip ");
   });
 
@@ -263,8 +263,8 @@ describe("e2e", () => {
       },
     };
     const extents = async (md: string, options: DocxOptions = {}) => {
-      const doc = await processor({ image, ...options }).process(md);
-      return readExtents(doc.value as Uint8Array);
+      const file = await processor({ image, ...options }).process(md);
+      return readExtents(file.value as Uint8Array);
     };
 
     it("page", async () => {
@@ -318,10 +318,10 @@ describe("e2e", () => {
   });
 
   it("image in html", async () => {
-    const doc = await processor({
+    const file = await processor({
       image: { load: dummyImage },
     }).process(`<img src="foo.png">`);
-    const xml = new Zip(Buffer.from(doc.value)).readAsText("word/document.xml");
+    const xml = new Zip(Buffer.from(file.value)).readAsText("word/document.xml");
     expect(xml).toContain("<a:blip ");
   });
 
@@ -330,10 +330,10 @@ describe("e2e", () => {
     // A view with other bytes around, like Node.js Buffer in a shared pool
     const pool = new Uint8Array(img.byteLength + 20);
     pool.set(img, 10);
-    const doc = await processor({
+    const file = await processor({
       image: { load: async () => pool.subarray(10, 10 + img.byteLength) },
     }).process(`![a](foo.png)`);
-    const xml = new Zip(Buffer.from(doc.value)).readAsText("word/document.xml");
+    const xml = new Zip(Buffer.from(file.value)).readAsText("word/document.xml");
     expect(xml).toContain("<a:blip ");
   });
 
@@ -365,7 +365,7 @@ describe("e2e", () => {
 
     it("converted with toPng", async () => {
       const converted: { width: number; height: number }[] = [];
-      const doc = await processor({
+      const file = await processor({
         image: {
           load: async () => webp.buffer,
           toPng: async ({ width, height }) => {
@@ -378,7 +378,7 @@ describe("e2e", () => {
         },
       }).process(`![a](image.webp)`);
       expect(converted).toEqual([{ width: 120, height: 100 }]);
-      const media = new Zip(Buffer.from(doc.value))
+      const media = new Zip(Buffer.from(file.value))
         .getEntries()
         .map((e) => e.entryName)
         .filter((n) => n.startsWith("word/media/"));
@@ -387,29 +387,29 @@ describe("e2e", () => {
     });
 
     it("not embedded without toPng", async () => {
-      const doc = await processor({
+      const file = await processor({
         image: { load: async () => webp.buffer },
       }).process(`![a](image.webp)`);
-      const xml = new Zip(Buffer.from(doc.value)).readAsText(
+      const xml = new Zip(Buffer.from(file.value)).readAsText(
         "word/document.xml",
       );
       expect(xml).not.toContain("<a:blip ");
-      expect(doc.messages.map(String)).toEqual([
+      expect(file.messages.map(String)).toEqual([
         "1:1-1:17: toPng option is required to embed webp: image.webp",
       ]);
     });
   });
 
   it("image with invalid data", async () => {
-    const doc = await processor({
+    const file = await processor({
       image: {
         load: async () =>
           new TextEncoder().encode("<html>Not Found</html>").buffer,
       },
     }).process(`![a](foo.png)`);
-    const xml = new Zip(Buffer.from(doc.value)).readAsText("word/document.xml");
+    const xml = new Zip(Buffer.from(file.value)).readAsText("word/document.xml");
     expect(xml).not.toContain("<a:blip ");
-    expect(doc.messages.map((m) => m.reason)).toEqual([
+    expect(file.messages.map((m) => m.reason)).toEqual([
       expect.stringContaining("Failed to detect image type: foo.png"),
     ]);
   });
@@ -417,7 +417,7 @@ describe("e2e", () => {
   it("image resolved by plugins takes precedence", async () => {
     const svg = await fs.readFile(path.join(fixturesDir, "images/tiger.svg"));
     const png = await fs.readFile(path.join(fixturesDir, "images/img.png"));
-    const doc = await processor({
+    const file = await processor({
       image: { load: dummyImage },
       plugins: [
         async ({ images }) => {
@@ -432,7 +432,7 @@ describe("e2e", () => {
         },
       ],
     }).process(`![a](foo.png)`);
-    const media = new Zip(Buffer.from(doc.value))
+    const media = new Zip(Buffer.from(file.value))
       .getEntries()
       .map((e) => e.entryName)
       .filter((n) => n.startsWith("word/media/"));
@@ -442,7 +442,7 @@ describe("e2e", () => {
   it("image set by async plugins takes precedence", async () => {
     const svg = await fs.readFile(path.join(fixturesDir, "images/tiger.svg"));
     const png = await fs.readFile(path.join(fixturesDir, "images/img.png"));
-    const doc = await processor({
+    const file = await processor({
       image: {
         load: async (url) => {
           await new Promise((r) => setTimeout(r, 10));
@@ -463,7 +463,7 @@ describe("e2e", () => {
         },
       ],
     }).process(`![a](foo.png)`);
-    const media = new Zip(Buffer.from(doc.value))
+    const media = new Zip(Buffer.from(file.value))
       .getEntries()
       .map((e) => e.entryName)
       .filter((n) => n.startsWith("word/media/"));
@@ -485,39 +485,39 @@ describe("e2e", () => {
   });
 
   it("image failed to load", async () => {
-    const doc = await processor({
+    const file = await processor({
       image: {
         load: async () => {
           throw new Error("404");
         },
       },
     }).process("a ![image](missing.png) b");
-    expect(doc.messages.map(String)).toEqual([
+    expect(file.messages.map(String)).toEqual([
       "1:3-1:24: Failed to load image: missing.png Error: 404",
     ]);
   });
 
   it("nodes not supported without plugins", async () => {
     // reported at each node
-    const doc = await processor().process(
+    const file = await processor().process(
       "---\na: 1\n---\n\n```js\na\n```\n\n```js\nb\n```",
     );
-    expect(doc.messages.map(String)).toEqual([
+    expect(file.messages.map(String)).toEqual([
       "1:1-3:4: yaml node is not supported without plugins.",
       "5:1-7:4: code node is not supported without plugins, falling back to text.",
       "9:1-11:4: code node is not supported without plugins, falling back to text.",
     ]);
-    expect(new Set(doc.messages.map((m) => m.source))).toEqual(
+    expect(new Set(file.messages.map((m) => m.source))).toEqual(
       new Set(["remark-docx"]),
     );
   });
 
   it("html not converted as is", async () => {
     // reported at the html joined with the phrasing around it
-    const doc = await processor().process(
+    const file = await processor().process(
       "a <b>x</b> <table><tr><td>y</td></tr></table> b",
     );
-    expect(doc.messages.map((m) => m.place)).toEqual([
+    expect(file.messages.map((m) => m.place)).toEqual([
       {
         start: { line: 1, column: 1, offset: 0 },
         end: { line: 1, column: 48, offset: 47 },
@@ -526,26 +526,26 @@ describe("e2e", () => {
   });
 
   it("image disabled by default", async () => {
-    const doc = await processor().process({
+    const file = await processor().process({
       path: path.join(fixturesDir, "dummy.md"),
       value: `![a](images/img.png)`,
     });
-    const xml = new Zip(Buffer.from(doc.value)).readAsText("word/document.xml");
+    const xml = new Zip(Buffer.from(file.value)).readAsText("word/document.xml");
     expect(xml).not.toContain("<a:blip ");
   });
 
   it("list bullet", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "list-bullet.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("list ordered", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "list-ordered.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
@@ -554,24 +554,24 @@ describe("e2e", () => {
     const md = await fs.readFile(
       path.join(fixturesDir, "list-ordered-start.md"),
     );
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("list spread", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "list-spread.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("list task", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "list-task.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
@@ -580,8 +580,8 @@ describe("e2e", () => {
     const md = await fs.readFile(
       path.join(fixturesDir, "list-multiple-blocks.md"),
     );
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
@@ -605,7 +605,7 @@ describe("e2e", () => {
 
     it("renders code in the language as svg with png fallback", async () => {
       const rendered: string[] = [];
-      const doc = await processor({
+      const file = await processor({
         image: { toPng },
         plugins: [
           codeToImagePlugin({
@@ -619,7 +619,7 @@ describe("e2e", () => {
       }).process(
         "```diagram\na -> b\n```\n\n```diagram\na -> b\n```\n\n```js\nconst a = 1;\n```",
       );
-      const { xml, media } = read(doc.value as Uint8Array);
+      const { xml, media } = read(file.value as Uint8Array);
       // Same code is rendered once
       expect(rendered).toEqual(["a -> b"]);
       expect(xml.match(/<a:blip /g)).toHaveLength(2);
@@ -627,7 +627,7 @@ describe("e2e", () => {
       expect(xml).toContain("const a = 1;");
       expect(media.some((n) => n.endsWith(".svg"))).toBe(true);
       expect(media.some((n) => n.endsWith(".png"))).toBe(true);
-      expect(readExtents(doc.value as Uint8Array)).toEqual([
+      expect(readExtents(file.value as Uint8Array)).toEqual([
         [40, 20],
         [40, 20],
       ]);
@@ -635,7 +635,7 @@ describe("e2e", () => {
 
     it("embeds png without toPng", async () => {
       const buf = await png();
-      const doc = await processor({
+      const file = await processor({
         plugins: [
           codeToImagePlugin({
             // A view of a larger buffer, like Buffer of Node.js
@@ -643,7 +643,7 @@ describe("e2e", () => {
           }),
         ],
       }).process("```diagram\na\n```");
-      const { xml, media } = read(doc.value as Uint8Array);
+      const { xml, media } = read(file.value as Uint8Array);
       expect(xml).toContain("<a:blip ");
       expect(media).toHaveLength(1);
       expect(media[0]).toMatch(/\.png$/);
@@ -658,19 +658,19 @@ describe("e2e", () => {
         },
         () => new TextEncoder().encode("not an image"),
       ]) {
-        const doc = await processor({
+        const file = await processor({
           plugins: [codeToImagePlugin({ render })],
         }).process("```diagram\na -> b\n```");
-        const { xml } = read(doc.value as Uint8Array);
+        const { xml } = read(file.value as Uint8Array);
         expect(xml).not.toContain("<a:blip ");
         expect(xml).toContain("a -&gt; b");
         // the failure, and the code falling back to text
-        expect(doc.messages).toHaveLength(2);
+        expect(file.messages).toHaveLength(2);
       }
     });
 
     it("leaves code to the next plugins", async () => {
-      const doc = await processor({
+      const file = await processor({
         image: { toPng },
         plugins: [
           codeToImagePlugin({
@@ -682,7 +682,7 @@ describe("e2e", () => {
           shikiPlugin({ theme: "dark-plus" }),
         ],
       }).process("```a\nx\n```\n\n```b\nx\n```\n\n```js\nx\n```");
-      const { xml } = read(doc.value as Uint8Array);
+      const { xml } = read(file.value as Uint8Array);
       expect(xml.match(/<a:blip /g)).toHaveLength(2);
       // Only the code in "a" is svg, though the code in "b" is the same
       expect(xml.match(/<asvg:svgBlip /g)).toHaveLength(1);
@@ -693,14 +693,14 @@ describe("e2e", () => {
 
   it("mermaid", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "mermaid.md"));
-    const doc = await processor({
+    const file = await processor({
       image: {
         toPng: async () =>
           (await fs.readFile(path.join(fixturesDir, "images/img.png"))).buffer,
       },
       plugins: [mermaidPlugin()],
     }).process(md);
-    for await (const xml of readDocx(doc.value)) {
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
@@ -708,41 +708,41 @@ describe("e2e", () => {
   it("code", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "code.md"));
     const plugins = [shikiPlugin({ theme: "dark-plus" })];
-    const doc = await processor({ plugins }).process(md);
+    const file = await processor({ plugins }).process(md);
     // a language shiki doesn't know falls back to text, reported every time
     const unknown = [
       "64:1-66:4: ShikiError: Language `unknown` is not included in this bundle. You may want to load it from external source.",
       "64:1-66:4: code node is not supported without plugins, falling back to text.",
     ];
-    expect(doc.messages.map(String)).toEqual(unknown);
+    expect(file.messages.map(String)).toEqual(unknown);
     expect(
       (await processor({ plugins }).process(md)).messages.map(String),
     ).toEqual(unknown);
-    for await (const xml of readDocx(doc.value)) {
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("frontmatter", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "frontmatter.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("math", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "math.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
 
   it("latex", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "latex.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });
@@ -759,8 +759,8 @@ describe("e2e", () => {
       "$\\text{if } x$",
       "$\\infty \\mathrm{d}x \\mathbb{R} \\%$",
     ].join("\n\n");
-    const doc = await processor().process(md);
-    const xml = new Zip(Buffer.from(doc.value as Uint8Array)).readAsText(
+    const file = await processor().process(md);
+    const xml = new Zip(Buffer.from(file.value as Uint8Array)).readAsText(
       "word/document.xml",
     );
     const texts = [...xml.matchAll(/<m:t[^>]*>([^<]*)<\/m:t>/g)].map(
@@ -785,15 +785,15 @@ describe("e2e", () => {
       "inline $\\newcommand{\\R}{\\mathbb{R}}\\R$ math",
       "$$\n\\frac{a}\n\\undefinedcommand\n$$",
     ].join("\n\n");
-    const doc = await processor().process(md);
-    const xml = new Zip(Buffer.from(doc.value as Uint8Array)).readAsText(
+    const file = await processor().process(md);
+    const xml = new Zip(Buffer.from(file.value as Uint8Array)).readAsText(
       "word/document.xml",
     );
     expect(xml).not.toContain("<m:oMath");
     expect(xml).toContain("\\newcommand{\\R}{\\mathbb{R}}\\R");
     expect(xml).toContain("\\frac{a}");
     expect(xml).toContain("\\undefinedcommand");
-    expect(doc.messages.map((m) => String(m).split("\n")[0])).toEqual([
+    expect(file.messages.map((m) => String(m).split("\n")[0])).toEqual([
       "1:8-1:39: Failed to convert LaTeX to a Word equation, falling back to text.",
       "3:1-6:3: Failed to convert LaTeX to a Word equation, falling back to text.",
     ]);
@@ -801,8 +801,8 @@ describe("e2e", () => {
 
   it("html", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "html.md"));
-    const doc = await processor().process(md);
-    for await (const xml of readDocx(doc.value)) {
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
   });

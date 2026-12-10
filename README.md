@@ -61,8 +61,8 @@ const processor = unified().use(markdown).use(docx);
 const text = "# hello world";
 
 (async () => {
-  const doc = await processor.process(text);
-  const uint8Array = doc.value;
+  const file = await processor.process(text);
+  const uint8Array = file.value;
   saveAs(new Blob([uint8Array as BlobPart]), "example.docx");
 })();
 ```
@@ -80,8 +80,8 @@ const processor = unified().use(markdown).use(docx);
 const text = "# hello world";
 
 (async () => {
-  const doc = await processor.process(text);
-  const uint8Array = doc.value;
+  const file = await processor.process(text);
+  const uint8Array = file.value;
   fs.writeFileSync("example.docx", uint8Array);
 })();
 ```

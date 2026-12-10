@@ -25,16 +25,16 @@ import debounce from "lodash.debounce";
 const plugins = [mermaidPlugin(), shikiPlugin({ theme: "everforest-dark" })];
 
 const toDocx = async (text: string, options: DocxOptions) => {
-  const doc = await unified()
+  const file = await unified()
     .use(markdown)
     .use(gfm)
     .use(math)
     .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
     .process(text);
-  for (const message of doc.messages) {
+  for (const message of file.messages) {
     console.warn(String(message));
   }
-  return doc.value;
+  return file.value;
 };
 
 const PAPERS = {
