@@ -706,16 +706,16 @@ import debounce from &quot;lodash.debounce&quot;;
 const plugins = [mermaidPlugin(), shikiPlugin({ theme: &quot;everforest-dark&quot; })];
 
 const toDocx = async (text: string, options: DocxOptions) =&gt; {
-  const doc = await unified()
+  const file = await unified()
     .use(markdown)
     .use(gfm)
     .use(math)
     .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
     .process(text);
-  for (const message of doc.messages) {
+  for (const message of file.messages) {
     console.warn(String(message));
   }
-  return doc.value;
+  return file.value;
 };
 
 const PAPERS = {
@@ -1243,16 +1243,16 @@ import debounce from &quot;lodash.debounce&quot;;
 const plugins = [mermaidPlugin(), shikiPlugin({ theme: &quot;everforest-dark&quot; })];
 
 const toDocx = async (text: string, options: DocxOptions) =&gt; {
-  const doc = await unified()
+  const file = await unified()
     .use(markdown)
     .use(gfm)
     .use(math)
     .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
     .process(text);
-  for (const message of doc.messages) {
+  for (const message of file.messages) {
     console.warn(String(message));
   }
-  return doc.value;
+  return file.value;
 };
 
 const PAPERS = {
