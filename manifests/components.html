@@ -674,8 +674,8 @@
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/playground.stories.tsx: (63:0)
-&gt; 63 | export default {
+stories/playground.stories.tsx: (66:0)
+&gt; 66 | export default {
      | ^
 
 ./stories/playground.stories.tsx:
@@ -705,15 +705,18 @@ import debounce from &quot;lodash.debounce&quot;;
 
 const plugins = [mermaidPlugin(), shikiPlugin({ theme: &quot;everforest-dark&quot; })];
 
-const toDocx = async (text: string, options: DocxOptions) =&gt;
-  (
-    await unified()
-      .use(markdown)
-      .use(gfm)
-      .use(math)
-      .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
-      .process(text)
-  ).value;
+const toDocx = async (text: string, options: DocxOptions) =&gt; {
+  const doc = await unified()
+    .use(markdown)
+    .use(gfm)
+    .use(math)
+    .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
+    .process(text);
+  for (const message of doc.messages) {
+    console.warn(String(message));
+  }
+  return doc.value;
+};
 
 const PAPERS = {
   A3: { width: 16838, height: 23811 },
@@ -1208,8 +1211,8 @@ ${html}`}
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/playground.stories.tsx: (63:0)
-&gt; 63 | export default {
+stories/playground.stories.tsx: (66:0)
+&gt; 66 | export default {
      | ^
 
 ./stories/playground.stories.tsx:
@@ -1239,15 +1242,18 @@ import debounce from &quot;lodash.debounce&quot;;
 
 const plugins = [mermaidPlugin(), shikiPlugin({ theme: &quot;everforest-dark&quot; })];
 
-const toDocx = async (text: string, options: DocxOptions) =&gt;
-  (
-    await unified()
-      .use(markdown)
-      .use(gfm)
-      .use(math)
-      .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
-      .process(text)
-  ).value;
+const toDocx = async (text: string, options: DocxOptions) =&gt; {
+  const doc = await unified()
+    .use(markdown)
+    .use(gfm)
+    .use(math)
+    .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
+    .process(text);
+  for (const message of doc.messages) {
+    console.warn(String(message));
+  }
+  return doc.value;
+};
 
 const PAPERS = {
   A3: { width: 16838, height: 23811 },

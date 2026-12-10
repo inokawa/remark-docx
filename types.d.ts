@@ -1,5 +1,6 @@
 import { Paragraph, ParagraphChild, Table, TableOfContents } from 'docx';
 import { GetDefinition } from 'mdast-util-definitions';
+import { VFile } from 'vfile';
 import { SupportedImageType } from './utils';
 import type * as mdast from "mdast";
 export type DocxContent = Paragraph | Table | TableOfContents | ParagraphChild;
@@ -60,6 +61,7 @@ export type Context = Readonly<{
     orderedStart: (id: string, level: number, start: number) => void;
     bookmarks: ReadonlyMap<mdast.Heading | string, string>;
     inlineHtml: ReadonlyMap<mdast.Html, readonly mdast.RootContent[]>;
+    file: VFile;
 }>;
 export type NodeBuilder<T extends KnownNodeType> = (node: MdastNode<T>, ctx: Context) => DocxContent | DocxContent[] | null;
 export type NodeBuilders = {
@@ -67,6 +69,7 @@ export type NodeBuilders = {
 };
 export type RemarkDocxPlugin = (ctx: Readonly<{
     root: mdast.Root;
+    file: VFile;
     images: Map<string, DocxImageData | null>;
     readImage: (data: ArrayBuffer | Uint8Array, name: string) => Promise<DocxImageData | undefined>;
 }>) => Promise<NodeBuilders>;
