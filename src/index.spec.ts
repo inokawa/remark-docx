@@ -37,8 +37,17 @@ const dummyImage = async (url: string): Promise<ArrayBuffer> => {
   return img.buffer;
 };
 
+const readXml = (docx: Uint8Array | string, name: string): string =>
+  new Zip(Buffer.from(docx)).readAsText(name);
+
+const listMedia = (docx: Uint8Array | string): string[] =>
+  new Zip(Buffer.from(docx))
+    .getEntries()
+    .map((e) => e.entryName)
+    .filter((n) => n.startsWith("word/media/"));
+
 const readExtents = (docx: Uint8Array): [number, number][] => {
-  const xml = new Zip(Buffer.from(docx)).readAsText("word/document.xml");
+  const xml = readXml(docx, "word/document.xml");
   return [...xml.matchAll(/<wp:extent cx="(\d+)" cy="(\d+)"/g)].map((m) => [
     Math.round(Number(m[1]) / 9525),
     Math.round(Number(m[2]) / 9525),
@@ -70,11 +79,24 @@ describe("e2e", () => {
 
   it("writes a page-number field in the footer when requested", async () => {
     const result = await processor({ pageNumbers: true }).process("content");
-    const zip = new Zip(Buffer.from(result.value));
-    expect(zip.readAsText("word/document.xml")).toContain("<w:footerReference");
-    expect(zip.readAsText("word/footer1.xml")).toMatch(
+    expect(readXml(result.value, "word/document.xml")).toContain(
+      "<w:footerReference",
+    );
+    expect(readXml(result.value, "word/footer1.xml")).toMatch(
       /<w:instrText[^>]*>\s*PAGE\s*<\/w:instrText>/,
     );
+  });
+
+  it("author", async () => {
+    const named = await processor({ creator: "Alice" }).process("content");
+    const namedXml = readXml(named.value, "docProps/core.xml");
+    expect(namedXml).toContain("<dc:creator>Alice</dc:creator>");
+    expect(namedXml).toContain("<cp:lastModifiedBy>Alice</cp:lastModifiedBy>");
+
+    const unnamed = await processor().process("content");
+    const unnamedXml = readXml(unnamed.value, "docProps/core.xml");
+    expect(unnamedXml).not.toContain("<dc:creator");
+    expect(unnamedXml).not.toContain("<cp:lastModifiedBy");
   });
 
   it("article", async () => {
@@ -231,11 +253,7 @@ describe("e2e", () => {
         },
       },
     }).process(`svg ![tiger](image.svg) test`);
-    const z = new Zip(Buffer.from(file.value));
-    const media = z
-      .getEntries()
-      .map((e) => e.entryName)
-      .filter((n) => n.startsWith("word/media/"));
+    const media = listMedia(file.value);
     expect(media.some((n) => n.endsWith(".svg"))).toBe(true);
     expect(media.some((n) => n.endsWith(".png"))).toBe(true);
   });
@@ -243,9 +261,7 @@ describe("e2e", () => {
   it("image with data uri", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "image-data-uri.md"));
     const file = await processor({ image: true }).process(md);
-    const xml = new Zip(Buffer.from(file.value)).readAsText(
-      "word/document.xml",
-    );
+    const xml = readXml(file.value, "word/document.xml");
     expect(xml).toContain("<a:blip ");
   });
 
@@ -323,9 +339,7 @@ describe("e2e", () => {
     const file = await processor({
       image: { load: dummyImage },
     }).process(`<img src="foo.png">`);
-    const xml = new Zip(Buffer.from(file.value)).readAsText(
-      "word/document.xml",
-    );
+    const xml = readXml(file.value, "word/document.xml");
     expect(xml).toContain("<a:blip ");
   });
 
@@ -337,9 +351,7 @@ describe("e2e", () => {
     const file = await processor({
       image: { load: async () => pool.subarray(10, 10 + img.byteLength) },
     }).process(`![a](foo.png)`);
-    const xml = new Zip(Buffer.from(file.value)).readAsText(
-      "word/document.xml",
-    );
+    const xml = readXml(file.value, "word/document.xml");
     expect(xml).toContain("<a:blip ");
   });
 
@@ -384,10 +396,7 @@ describe("e2e", () => {
         },
       }).process(`![a](image.webp)`);
       expect(converted).toEqual([{ width: 120, height: 100 }]);
-      const media = new Zip(Buffer.from(file.value))
-        .getEntries()
-        .map((e) => e.entryName)
-        .filter((n) => n.startsWith("word/media/"));
+      const media = listMedia(file.value);
       expect(media).toHaveLength(1);
       expect(media[0]).toMatch(/\.png$/);
     });
@@ -396,9 +405,7 @@ describe("e2e", () => {
       const file = await processor({
         image: { load: async () => webp.buffer },
       }).process(`![a](image.webp)`);
-      const xml = new Zip(Buffer.from(file.value)).readAsText(
-        "word/document.xml",
-      );
+      const xml = readXml(file.value, "word/document.xml");
       expect(xml).not.toContain("<a:blip ");
       expect(file.messages.map(String)).toEqual([
         "1:1-1:17: toPng option is required to embed webp: image.webp",
@@ -413,9 +420,7 @@ describe("e2e", () => {
           new TextEncoder().encode("<html>Not Found</html>").buffer,
       },
     }).process(`![a](foo.png)`);
-    const xml = new Zip(Buffer.from(file.value)).readAsText(
-      "word/document.xml",
-    );
+    const xml = readXml(file.value, "word/document.xml");
     expect(xml).not.toContain("<a:blip ");
     expect(file.messages.map((m) => m.reason)).toEqual([
       expect.stringContaining("Failed to detect image type: foo.png"),
@@ -440,10 +445,7 @@ describe("e2e", () => {
         },
       ],
     }).process(`![a](foo.png)`);
-    const media = new Zip(Buffer.from(file.value))
-      .getEntries()
-      .map((e) => e.entryName)
-      .filter((n) => n.startsWith("word/media/"));
+    const media = listMedia(file.value);
     expect(media.some((n) => n.endsWith(".svg"))).toBe(true);
   });
 
@@ -471,10 +473,7 @@ describe("e2e", () => {
         },
       ],
     }).process(`![a](foo.png)`);
-    const media = new Zip(Buffer.from(file.value))
-      .getEntries()
-      .map((e) => e.entryName)
-      .filter((n) => n.startsWith("word/media/"));
+    const media = listMedia(file.value);
     expect(media.some((n) => n.endsWith(".svg"))).toBe(true);
   });
 
@@ -538,9 +537,7 @@ describe("e2e", () => {
       path: path.join(fixturesDir, "dummy.md"),
       value: `![a](images/img.png)`,
     });
-    const xml = new Zip(Buffer.from(file.value)).readAsText(
-      "word/document.xml",
-    );
+    const xml = readXml(file.value, "word/document.xml");
     expect(xml).not.toContain("<a:blip ");
   });
 
@@ -602,16 +599,6 @@ describe("e2e", () => {
     );
     const png = () => fs.readFile(path.join(fixturesDir, "images/img.png"));
     const toPng = async () => (await png()).buffer;
-    const read = (doc: Uint8Array) => {
-      const z = new Zip(Buffer.from(doc));
-      return {
-        xml: z.readAsText("word/document.xml"),
-        media: z
-          .getEntries()
-          .map((e) => e.entryName)
-          .filter((n) => n.startsWith("word/media/")),
-      };
-    };
 
     it("renders code in the language as svg with png fallback", async () => {
       const rendered: string[] = [];
@@ -629,7 +616,8 @@ describe("e2e", () => {
       }).process(
         "```diagram\na -> b\n```\n\n```diagram\na -> b\n```\n\n```js\nconst a = 1;\n```",
       );
-      const { xml, media } = read(file.value as Uint8Array);
+      const xml = readXml(file.value as Uint8Array, "word/document.xml");
+      const media = listMedia(file.value as Uint8Array);
       // Same code is rendered once
       expect(rendered).toEqual(["a -> b"]);
       expect(xml.match(/<a:blip /g)).toHaveLength(2);
@@ -653,7 +641,8 @@ describe("e2e", () => {
           }),
         ],
       }).process("```diagram\na\n```");
-      const { xml, media } = read(file.value as Uint8Array);
+      const xml = readXml(file.value as Uint8Array, "word/document.xml");
+      const media = listMedia(file.value as Uint8Array);
       expect(xml).toContain("<a:blip ");
       expect(media).toHaveLength(1);
       expect(media[0]).toMatch(/\.png$/);
@@ -671,7 +660,7 @@ describe("e2e", () => {
         const file = await processor({
           plugins: [codeToImagePlugin({ render })],
         }).process("```diagram\na -> b\n```");
-        const { xml } = read(file.value as Uint8Array);
+        const xml = readXml(file.value as Uint8Array, "word/document.xml");
         expect(xml).not.toContain("<a:blip ");
         expect(xml).toContain("a -&gt; b");
         // the failure, and the code falling back to text
@@ -692,7 +681,7 @@ describe("e2e", () => {
           shikiPlugin({ theme: "dark-plus" }),
         ],
       }).process("```a\nx\n```\n\n```b\nx\n```\n\n```js\nx\n```");
-      const { xml } = read(file.value as Uint8Array);
+      const xml = readXml(file.value as Uint8Array, "word/document.xml");
       expect(xml.match(/<a:blip /g)).toHaveLength(2);
       // Only the code in "a" is svg, though the code in "b" is the same
       expect(xml.match(/<asvg:svgBlip /g)).toHaveLength(1);
@@ -770,9 +759,7 @@ describe("e2e", () => {
       "$\\infty \\mathrm{d}x \\mathbb{R} \\%$",
     ].join("\n\n");
     const file = await processor().process(md);
-    const xml = new Zip(Buffer.from(file.value as Uint8Array)).readAsText(
-      "word/document.xml",
-    );
+    const xml = readXml(file.value as Uint8Array, "word/document.xml");
     const texts = [...xml.matchAll(/<m:t[^>]*>([^<]*)<\/m:t>/g)].map(
       (m) => m[1],
     );
@@ -796,9 +783,7 @@ describe("e2e", () => {
       "$$\n\\frac{a}\n\\undefinedcommand\n$$",
     ].join("\n\n");
     const file = await processor().process(md);
-    const xml = new Zip(Buffer.from(file.value as Uint8Array)).readAsText(
-      "word/document.xml",
-    );
+    const xml = readXml(file.value as Uint8Array, "word/document.xml");
     expect(xml).not.toContain("<m:oMath");
     expect(xml).toContain("\\newcommand{\\R}{\\mathbb{R}}\\R");
     expect(xml).toContain("\\frac{a}");

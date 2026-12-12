@@ -1217,7 +1217,9 @@ export const mdastToDocx = async (
   const doc = new Document({
     title,
     subject,
-    creator,
+    // docx.js names them "Un-named" if not set
+    creator: creator ?? "",
+    lastModifiedBy: creator ?? "",
     keywords,
     description,
     styles: deepmerge<IStylesOptions>(
