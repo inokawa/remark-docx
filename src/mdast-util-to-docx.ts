@@ -1230,13 +1230,13 @@ export const mdastToDocx = async (
               spacing: spacing ? { after: spacing } : undefined,
             },
           },
-          // Outline levels of Word's built-in heading styles, for the navigation pane and the TOC
-          heading1: { paragraph: { outlineLevel: 0 } },
-          heading2: { paragraph: { outlineLevel: 1 } },
-          heading3: { paragraph: { outlineLevel: 2 } },
-          heading4: { paragraph: { outlineLevel: 3 } },
-          heading5: { paragraph: { outlineLevel: 4 } },
-          heading6: { paragraph: { outlineLevel: 5 } },
+          // Same as Word's built-in heading styles. Outline levels are for the navigation pane and the TOC
+          heading1: { paragraph: { keepNext: true, outlineLevel: 0 } },
+          heading2: { paragraph: { keepNext: true, outlineLevel: 1 } },
+          heading3: { paragraph: { keepNext: true, outlineLevel: 2 } },
+          heading4: { paragraph: { keepNext: true, outlineLevel: 3 } },
+          heading5: { paragraph: { keepNext: true, outlineLevel: 4 } },
+          heading6: { paragraph: { keepNext: true, outlineLevel: 5 } },
         },
         paragraphStyles: [
           // Word's built-in "TOC Heading" style.
