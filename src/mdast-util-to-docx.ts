@@ -887,36 +887,6 @@ const loadWithFetch: LoadFn = async (url) => {
   return res.arrayBuffer();
 };
 
-const loadImages = async (
-  urls: ReadonlyMap<string, mdast.Nodes>,
-  images: Map<string, DocxImageData | null>,
-  file: VFile,
-  { load = loadWithFetch, toPng }: ImageOptions,
-): Promise<void> => {
-  await Promise.all(
-    Array.from(urls, async ([url, node]) => {
-      if (images.has(url)) {
-        return;
-      }
-      let data: ArrayBuffer;
-      try {
-        data = toArrayBuffer(await load(url, file));
-      } catch (e) {
-        warn(file, `Failed to load image: ${url} ${e}`, node);
-        return;
-      }
-      const image = await readImage(data, toPng, url, file, node);
-      if (!image) {
-        return;
-      }
-      // Plugins may have set this url while loading.
-      if (!images.has(url)) {
-        images.set(url, image);
-      }
-    }),
-  );
-};
-
 export const mdastToDocx = async (
   node: mdast.Root,
   {
@@ -1040,26 +1010,40 @@ export const mdastToDocx = async (
   }
 
   const images = new Map<string, DocxImageData | null>();
-  const [pluginBuilders] = await Promise.all([
-    Promise.all(
-      plugins.map((p) =>
-        p({
-          root: node,
-          file,
-          images,
-          readImage: (data, name) =>
-            readImage(
-              toArrayBuffer(data),
-              typeof image === "object" ? image.toPng : undefined,
-              name,
-              file,
-            ),
-        }),
-      ),
+  const { load = loadWithFetch, toPng }: Partial<ImageOptions> =
+    typeof image === "object" ? image : {};
+  const pluginBuilders = await Promise.all(
+    plugins.map((p) =>
+      p({
+        root: node,
+        file,
+        images,
+        readImage: (data, name) =>
+          readImage(toArrayBuffer(data), toPng, name, file),
+      }),
     ),
-    // Images set by plugins take precedence.
-    image && loadImages(imageUrls, images, file, image === true ? {} : image),
-  ]);
+  );
+  if (image) {
+    await Promise.all(
+      Array.from(imageUrls, async ([url, n]) => {
+        // Images set by plugins take precedence.
+        if (images.has(url)) {
+          return;
+        }
+        let data: ArrayBuffer;
+        try {
+          data = toArrayBuffer(await load(url, file));
+        } catch (e) {
+          warn(file, `Failed to load image: ${url} ${e}`, n);
+          return;
+        }
+        const loaded = await readImage(data, toPng, url, file, n);
+        if (loaded) {
+          images.set(url, loaded);
+        }
+      }),
+    );
+  }
   const layers: NodeBuilders[] = [...pluginBuilders, defaultBuilders];
 
   const renderNode = (
