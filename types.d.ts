@@ -1,7 +1,7 @@
 import { Paragraph, ParagraphChild, Table, TableOfContents } from 'docx';
 import { GetDefinition } from 'mdast-util-definitions';
 import { VFile } from 'vfile';
-import { SupportedImageType } from './utils.js';
+import { SupportedImageType } from './mdast-util-to-docx.js';
 import type * as mdast from "mdast";
 export type DocxContent = Paragraph | Table | TableOfContents | ParagraphChild;
 type KnownNodeType = mdast.RootContent["type"];
@@ -44,6 +44,7 @@ export type FootnoteRegistry = {
     set: (id: number, children: Paragraph[]) => void;
 };
 export type ThematicBreakType = "page" | "section" | "line";
+export type WarnFn = (reason: string, node?: mdast.Nodes) => void;
 export type Context = Readonly<{
     render: (node: readonly mdast.RootContent[], ctx?: Context) => DocxContent[];
     width: number;
@@ -60,7 +61,7 @@ export type Context = Readonly<{
     orderedId: (numbers: readonly number[], id?: string) => string;
     bookmarks: ReadonlyMap<mdast.Heading | string, string>;
     inlineHtml: ReadonlyMap<mdast.Html, readonly mdast.RootContent[]>;
-    file: VFile;
+    warn: WarnFn;
 }>;
 export type NodeBuilder<T extends KnownNodeType> = (node: MdastNode<T>, ctx: Context) => DocxContent | DocxContent[] | null;
 export type NodeBuilders = {
@@ -69,6 +70,7 @@ export type NodeBuilders = {
 export type RemarkDocxPlugin = (ctx: Readonly<{
     root: mdast.Root;
     file: VFile;
+    warn: WarnFn;
     images: Map<string, DocxImageData | null>;
     readImage: (data: ArrayBuffer | Uint8Array, name: string) => Promise<DocxImageData | undefined>;
 }>) => Promise<NodeBuilders>;

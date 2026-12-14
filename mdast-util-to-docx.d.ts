@@ -1,6 +1,6 @@
 import { LevelFormat, IPropertiesOptions } from 'docx';
 import { VFile } from 'vfile';
-import { ToPngFn } from './utils.js';
+import { ToPngFn } from './shared.js';
 import { RemarkDocxPlugin, ThematicBreakType } from './types.js';
 import type * as mdast from "mdast";
 type LoadFn = (url: string, file: VFile) => Promise<ArrayBuffer | Uint8Array>;
@@ -139,5 +139,7 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
      */
     plugins?: RemarkDocxPlugin[];
 }
+declare const supportedTypes: readonly ["png", "jpg", "gif", "bmp", "svg"];
+export type SupportedImageType = (typeof supportedTypes)[number];
 export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, columns, spacing, direction, background, thematicBreak, toc, pageNumbers, lineNumbers, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
 export {};
