@@ -34,13 +34,7 @@ import { latexToMath } from "docx/math";
 import { htmlToContent, htmlToRuns } from "docx/html";
 import type * as mdast from "mdast";
 import type { VFile } from "vfile";
-import {
-  deepMerge,
-  isSupportedType,
-  toArrayBuffer,
-  warn,
-  type ToPngFn,
-} from "./utils.js";
+import { warn, type ToPngFn } from "./shared.js";
 import { imageSize } from "image-size";
 import { definitions } from "mdast-util-definitions";
 import { visit } from "unist-util-visit";
@@ -928,6 +922,39 @@ const loadWithFetch: LoadFn = async (url) => {
   }
   return res.arrayBuffer();
 };
+
+const deepMerge = <T extends object>(a: T, b: T): T => {
+  const res = { ...a };
+  for (const k of Object.keys(b) as (keyof T)[]) {
+    const prev = a[k];
+    const next = b[k];
+    if (Array.isArray(prev) && Array.isArray(next)) {
+      res[k] = [...prev, ...next] as T[keyof T];
+    } else if (prev && next && typeof prev === "object") {
+      res[k] = deepMerge(prev, next);
+    } else {
+      res[k] = next;
+    }
+  }
+  return res;
+};
+
+const supportedTypes = ["png", "jpg", "gif", "bmp", "svg"] as const;
+export type SupportedImageType = (typeof supportedTypes)[number];
+
+const isSupportedType = (
+  type: string | undefined,
+): type is SupportedImageType => {
+  if (!type) return false;
+  if ((supportedTypes as readonly string[]).includes(type)) {
+    return true;
+  }
+  return false;
+};
+
+const toArrayBuffer = (data: ArrayBuffer | Uint8Array): ArrayBuffer =>
+  // copies a view, as Node.js Buffer may be one of a shared pool
+  new Uint8Array(data).buffer;
 
 export const mdastToDocx = async (
   node: mdast.Root,

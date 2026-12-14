@@ -8,7 +8,7 @@ import {
 } from "shiki";
 import { visit } from "unist-util-visit";
 import type { FontStyle } from "shiki/textmate";
-import { warn } from "../../utils.js";
+import { warn } from "../../shared.js";
 
 /**
  * Format to 6 disit hex. Alpha is blended onto base (6 digit hex) because docx doesn't support it.
