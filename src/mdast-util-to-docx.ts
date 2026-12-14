@@ -34,10 +34,15 @@ import { latexToMath } from "docx/math";
 import { htmlToContent, htmlToRuns } from "docx/html";
 import type * as mdast from "mdast";
 import type { VFile } from "vfile";
-import { readImage, toArrayBuffer, warn, type ToPngFn } from "./utils.js";
+import {
+  deepMerge,
+  readImage,
+  toArrayBuffer,
+  warn,
+  type ToPngFn,
+} from "./utils.js";
 import { definitions } from "mdast-util-definitions";
 import { visit } from "unist-util-visit";
-import deepmerge from "deepmerge";
 import GithubSlugger from "github-slugger";
 import { toString } from "mdast-util-to-string";
 import type {
@@ -1254,7 +1259,7 @@ export const mdastToDocx = async (
     lastModifiedBy: creator ?? "",
     keywords,
     description,
-    styles: deepmerge<IStylesOptions>(
+    styles: deepMerge<IStylesOptions>(
       {
         default: {
           document: {
