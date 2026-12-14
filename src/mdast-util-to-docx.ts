@@ -28,6 +28,7 @@ import {
   type FileChild,
   type ParagraphChild,
   Math as DocxMath,
+  BuilderElement,
   TableOfContents,
 } from "docx";
 import { latexToMath } from "docx/math";
@@ -658,7 +659,17 @@ const buildCode: NodeBuilder<"code"> = (node, ctx) => {
 const buildMath: NodeBuilder<"math"> = (node, ctx) => {
   const math = docxMath(node, ctx);
   return docxParagraph(
-    { children: math ? [math] : docxTextLines(node.value) },
+    {
+      children: math
+        ? [
+            // https://github.com/dolanmiu/docx/issues/3964
+            new BuilderElement({
+              name: "m:oMathPara",
+              children: [math],
+            }) as ParagraphChild,
+          ]
+        : docxTextLines(node.value),
+    },
     ctx,
   );
 };
