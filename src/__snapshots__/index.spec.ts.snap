@@ -8178,6 +8178,34 @@ exports[`e2e > footnotes 1`] = `
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteReference w:id="12" /></w:r><w:r><w:t
           xml:space="preserve"
+        >.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="Heading3"
+        /></w:pPr><w:r><w:t
+          xml:space="preserve"
+        >Tables in Footnotes</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >Table between paragraphs</w:t></w:r><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteReference w:id="13" /></w:r><w:r><w:t
+          xml:space="preserve"
+        >, only a table</w:t></w:r><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteReference w:id="14" /></w:r><w:r><w:t
+          xml:space="preserve"
+        > and HTML table</w:t></w:r><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteReference w:id="15" /></w:r><w:r><w:t
+          xml:space="preserve"
+        >.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="Heading3"
+        /></w:pPr><w:r><w:t
+          xml:space="preserve"
+        >Empty Footnotes</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >No content</w:t></w:r><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteReference w:id="16" /></w:r><w:r><w:t
+          xml:space="preserve"
         >.</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"
         w:h="16838"
@@ -8550,7 +8578,114 @@ exports[`e2e > footnotes 3`] = `
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:rPr><w:i /><w:iCs
           /></w:rPr><w:t xml:space="preserve">Italic</w:t></w:r><w:r><w:t
           xml:space="preserve"
-        > text.</w:t></w:r></w:p></w:footnote></w:footnotes>
+        > text.</w:t></w:r></w:p></w:footnote><w:footnote w:id="13"><w:p><w:pPr
+      ><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        >Before the table.</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
+          w:type="auto"
+          w:w="100"
+        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
+          w:w="4513"
+        /><w:gridCol w:w="4513" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
+          /></w:trPr><w:tc><w:tcPr><w:tcW
+              w:type="dxa"
+              w:w="4513"
+            /></w:tcPr><w:p><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r
+            ><w:t xml:space="preserve">a</w:t></w:r></w:p></w:tc><w:tc><w:tcPr
+          ><w:tcW w:type="dxa" w:w="4513" /></w:tcPr><w:p><w:pPr><w:pStyle
+                w:val="FootnoteText"
+              /><w:jc w:val="right" /></w:pPr><w:r><w:t
+                xml:space="preserve"
+              >b</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:tcPr><w:tcW
+              w:type="dxa"
+              w:w="4513"
+            /></w:tcPr><w:p><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r
+            ><w:t xml:space="preserve">c</w:t></w:r></w:p></w:tc><w:tc><w:tcPr
+          ><w:tcW w:type="dxa" w:w="4513" /></w:tcPr><w:p><w:pPr><w:pStyle
+                w:val="FootnoteText"
+              /><w:jc w:val="right" /></w:pPr><w:r><w:t
+                xml:space="preserve"
+              >d</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:pPr><w:pStyle
+          w:val="FootnoteText"
+        /></w:pPr><w:r><w:t
+          xml:space="preserve"
+        >After the table.</w:t></w:r></w:p></w:footnote><w:footnote
+    w:id="14"
+  ><w:p><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteRef /></w:r></w:p><w:tbl><w:tblPr><w:tblW
+          w:type="auto"
+          w:w="100"
+        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
+          w:w="9026"
+        /></w:tblGrid><w:tr><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
+              w:type="dxa"
+              w:w="9026"
+            /></w:tcPr><w:p><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r
+            ><w:t xml:space="preserve">a</w:t></w:r></w:p></w:tc></w:tr><w:tr
+      ><w:tc><w:tcPr><w:tcW w:type="dxa" w:w="9026" /></w:tcPr><w:p><w:pPr
+            ><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:t
+                xml:space="preserve"
+              >b</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:pPr><w:pStyle
+          w:val="FootnoteText"
+        /></w:pPr></w:p></w:footnote><w:footnote w:id="15"><w:p><w:pPr><w:pStyle
+          w:val="FootnoteText"
+        /></w:pPr><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        >Before the table.</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
+          w:type="auto"
+          w:w="100"
+        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
+          w:w="9026"
+        /></w:tblGrid><w:tr><w:tc><w:p><w:r><w:t
+                xml:space="preserve"
+              >a</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:pPr><w:pStyle
+          w:val="FootnoteText"
+        /></w:pPr></w:p></w:footnote><w:footnote w:id="16"><w:p><w:pPr><w:pStyle
+          w:val="FootnoteText"
+        /></w:pPr><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteRef /></w:r></w:p></w:footnote></w:footnotes>
 "
 `;
 

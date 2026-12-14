@@ -27,6 +27,14 @@ Here is a [link[^link]](https://example.com) in the text.
 
 This is a **bold text[^bold]** and _italic[^italic]_.
 
+### Tables in Footnotes
+
+Table between paragraphs[^table], only a table[^table-only] and HTML table[^table-html].
+
+### Empty Footnotes
+
+No content[^empty].
+
 [^1]: Footnote definition.
 
 [^note-2]: String identifier with dashes.
@@ -62,3 +70,22 @@ This is a **bold text[^bold]** and _italic[^italic]_.
     > > Nested blockquote in a footnote.
 
     Add as many paragraphs as you like.
+
+[^table]: Before the table.
+
+    | a   | b   |
+    | --- | --: |
+    | c   | d   |
+
+    After the table.
+
+[^table-only]:
+    | a   |
+    | --- |
+    | b   |
+
+[^table-html]: Before the table.
+
+    <table><tr><td>a</td></tr></table>
+
+[^empty]:
