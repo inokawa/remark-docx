@@ -22,6 +22,14 @@ Nested list with start:
 
    5. Fifth inner again
 
+3. Third outer
+
+   1. First inner
+
+   Another list in the same item:
+
+   1. First inner again
+
 Bullet list with nested ordered list:
 
 - Bullet

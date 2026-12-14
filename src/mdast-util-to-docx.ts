@@ -226,7 +226,7 @@ const textIndent = (
   return {
     left:
       (quote != null ? QUOTE_INDENT * (quote + 1) : 0) +
-      (list ? listIndent(list.level).left : 0),
+      (list ? listIndent(list.numbers.length - 1).left : 0),
     right: quote != null ? QUOTE_INDENT : 0,
   };
 };
@@ -276,7 +276,8 @@ const docxParagraph = (options: IParagraphOptions, ctx: Context): Paragraph => {
   let indent: IParagraphOptions["indent"];
   let numbering: IParagraphOptions["numbering"];
   if (list && !list.continuation) {
-    const { level, meta } = list;
+    const { numbers, meta } = list;
+    const level = numbers.length - 1;
     // Levels deeper than the ones of Word have the marker of the deepest one, at their own indent
     if (quote != null || level >= LIST_LEVELS) {
       indent = { ...listIndent(level), left };
@@ -347,7 +348,7 @@ const buildParagraph: NodeBuilder<"paragraph"> = ({ children }, ctx) => {
   return docxParagraph(
     {
       children: ctx.render(children) as ParagraphChild[],
-      // Later blocks of an item in tight lists aren't paragraphs of the item itself (e.g. in blockquotes)
+      // Not for later paragraphs of an item, as they have the same style as the text after the list and would lose the space before it
       contextualSpacing:
         (ctx.list?.tight && !ctx.list.continuation) || undefined,
     },
@@ -370,19 +371,48 @@ const buildHeading: NodeBuilder<"heading"> = (node, ctx) => {
 const buildThematicBreak: NodeBuilder<"thematicBreak"> = (_, ctx) => {
   switch (ctx.thematicBreak) {
     case "page":
-      return new Paragraph({ children: [new PageBreak()] });
+      return docxParagraph({ children: [new PageBreak()] }, ctx);
     case "section":
       // Returning empty array at toplevel means section insertion.
       return [];
     case "line":
-      return new Paragraph({ thematicBreak: true });
+      return docxParagraph({ thematicBreak: true }, ctx);
   }
 };
 
+const renderItemContents = (
+  children: readonly mdast.RootContent[],
+  ctx: Context,
+): DocxContent[] => {
+  const { list } = ctx;
+  if (!list || list.continuation) {
+    return ctx.render(children, ctx);
+  }
+  // Only the first content of list items has the numbering
+  const restCtx: Context = { ...ctx, list: { ...list, continuation: true } };
+  const empty = () =>
+    buildParagraph({ type: "paragraph", children: [] }, ctx) as Paragraph;
+  const results: DocxContent[] = [];
+  for (const child of children) {
+    // Nested lists have their own numbering
+    if (child.type === "list" && !results.length) {
+      results.push(empty());
+    }
+    results.push(...ctx.render([child], results.length ? restCtx : ctx));
+  }
+  // Only paragraphs can have numbering in Word
+  if (!(results.at(0) instanceof Paragraph)) {
+    results.unshift(empty());
+  }
+  return results;
+};
+
 const buildBlockquote: NodeBuilder<"blockquote"> = ({ children }, ctx) => {
-  return ctx.render(children, {
+  return renderItemContents(children, {
     ...ctx,
     quote: ctx.quote == null ? 0 : ctx.quote + 1,
+    // Tight lists affect only paragraphs directly in their items
+    list: ctx.list && { ...ctx.list, tight: false },
   });
 };
 
@@ -390,30 +420,25 @@ const buildList: NodeBuilder<"list"> = (
   { children, ordered, start, spread },
   ctx,
 ) => {
-  const parentList = ctx.list;
-  const level = parentList ? parentList.level + 1 : 0;
+  const parentNumbers = ctx.list?.numbers ?? [];
+  const parentMeta = ctx.list?.meta;
+  // https://spec.commonmark.org/0.31.2/#loose
+  const tight = !spread && !children.some((c) => c.spread);
+  // Deeper lists than the levels of Word are numbered apart, as they share the deepest level
+  let reference =
+    parentMeta?.type === "ordered" && parentNumbers.length < LIST_LEVELS
+      ? parentMeta.reference
+      : undefined;
 
-  let meta: ListContext["meta"] = { type: "bullet" };
-  if (ordered) {
-    // Deeper lists than the levels of Word are numbered apart, as they share the deepest level
-    const reference =
-      parentList?.meta.type === "ordered" && level < LIST_LEVELS
-        ? parentList.meta.reference
-        : ctx.orderedId();
-    if (start != null) {
-      ctx.orderedStart(reference, Math.min(level, LIST_LEVELS - 1), start);
+  return children.flatMap((child, i) => {
+    const numbers = [...parentNumbers, ordered ? (start ?? 1) + i : 1];
+    let meta: ListContext["meta"] = { type: "bullet" };
+    // Task items have a checkbox instead of the number
+    if (ordered && child.checked == null) {
+      reference = ctx.orderedId(numbers.slice(-LIST_LEVELS), reference);
+      meta = { type: "ordered", reference };
     }
-    meta = { type: "ordered", reference };
-  }
-
-  return ctx.render(children, {
-    ...ctx,
-    list: {
-      level,
-      meta,
-      // https://spec.commonmark.org/0.31.2/#loose
-      tight: !spread && !children.some((c) => c.spread),
-    },
+    return ctx.render([child], { ...ctx, list: { numbers, meta, tight } });
   });
 };
 
@@ -423,12 +448,7 @@ const buildListItem: NodeBuilder<"listItem"> = ({ children, checked }, ctx) => {
   if (list && checked != null) {
     list = { ...list, meta: { type: "task", checked } };
   }
-  return children.flatMap((child, i) =>
-    ctx.render([child], {
-      ...ctx,
-      list: list && i > 0 ? { ...list, continuation: true } : list,
-    }),
-  );
+  return renderItemContents(children, { ...ctx, list });
 };
 
 const buildTable: NodeBuilder<"table"> = ({ children, align }, ctx) => {
@@ -1097,8 +1117,11 @@ export const mdastToDocx = async (
   // Numbered in the order of rendering
   const footnoteIds = new Map<string, number>();
   const footnotes: { [id: number]: { children: Paragraph[] } } = {};
-  // Start numbers by level, keyed by ordered list references
-  const orderedStarts = new Map<string, (number | undefined)[]>();
+  // Start numbers and the numbers of the last item by level, keyed by ordered list references
+  const numberings = new Map<
+    string,
+    { starts: number[]; last: readonly number[] }
+  >();
 
   const ctx: Context = {
     render(nodes, c) {
@@ -1136,14 +1159,23 @@ export const mdastToDocx = async (
         footnotes[id] = { children };
       },
     },
-    orderedId: () => {
-      const id = `${ORDERED_LIST_REF}-${orderedStarts.size + 1}`;
-      orderedStarts.set(id, []);
-      return id;
-    },
-    orderedStart: (id, level, start) => {
-      // Nested lists at the same level share a numbering, so the first one wins.
-      orderedStarts.get(id)![level] ??= start;
+    orderedId: (numbers, id) => {
+      const level = numbers.length - 1;
+      const number = numbers[level]!;
+      const numbering = id && numberings.get(id);
+      if (id && numbering) {
+        const start = (numbering.starts[level] ??= number);
+        const last = numbering.last[level];
+        // Word counts up from the last item, or from the start number after an item of outer levels
+        if (number === (last != null ? last + 1 : start)) {
+          numbering.last = numbers;
+          return id;
+        }
+      }
+      // Number apart if Word would count differently from markdown
+      const newId = `${ORDERED_LIST_REF}-${numberings.size + 1}`;
+      numberings.set(newId, { starts: [...numbers], last: numbers });
+      return newId;
     },
     bookmarks,
     inlineHtml,
@@ -1300,7 +1332,7 @@ export const mdastToDocx = async (
             format: "BULLET",
           })),
         },
-        ...Array.from(orderedStarts, ([reference, starts]) => ({
+        ...Array.from(numberings, ([reference, { starts }]) => ({
           reference,
           levels: orderedLevels.map((l, i) =>
             starts[i] != null ? { ...l, start: starts[i] } : l,

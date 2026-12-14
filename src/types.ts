@@ -36,7 +36,7 @@ type StyleContext = Readonly<{
 }>;
 
 export type ListContext = Readonly<{
-  level: number;
+  numbers: readonly number[];
   continuation?: boolean;
   tight?: boolean;
   meta: Readonly<
@@ -74,8 +74,7 @@ export type Context = Readonly<{
   definition: GetDefinition;
   images: ReadonlyMap<string, DocxImageData | null>;
   footnote: FootnoteRegistry;
-  orderedId: () => string;
-  orderedStart: (id: string, level: number, start: number) => void;
+  orderedId: (numbers: readonly number[], id?: string) => string;
   bookmarks: ReadonlyMap<mdast.Heading | string, string>;
   inlineHtml: ReadonlyMap<mdast.Html, readonly mdast.RootContent[]>;
   file: VFile;

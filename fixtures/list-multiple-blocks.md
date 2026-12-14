@@ -22,3 +22,16 @@
 - [ ] Dog
 
   Dog paragraph.
+
+1. | Table |
+   | ----- |
+   | Egg   |
+2. - Nested fig
+3. > Grape quote.
+   >
+   > Grape quote again.
+4.
+5. Empty item above
+6. ***
+7. [honeydew]: https://example.com
+   Definition above
