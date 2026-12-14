@@ -531,70 +531,8 @@ const isHtmlPhrasing = (node: mdast.RootContent): boolean =>
   HTML_PHRASING.has(node.type) &&
   (!("children" in node) || node.children.every(isHtmlPhrasing));
 
-/**
- * In markdown, inline raw HTML is split into a node per tag, with markdown parsed between them.
- * https://spec.commonmark.org/0.31.2/#raw-html
- * So join nodes around it into one node, to let docx.js parse them as HTML like browsers.
- */
-const joinInlineHtml = (
-  nodes: readonly mdast.RootContent[],
-  joined: Map<mdast.Html, readonly mdast.RootContent[]>,
-): mdast.RootContent[] => {
-  const results: mdast.RootContent[] = [];
-  let run: mdast.RootContent[] = [];
-  const flush = () => {
-    // docx.js trims whitespaces at the edges and line breaks at the end of HTML like browsers, so keep them outside
-    let end = run.length;
-    while (end && run[end - 1]!.type === "break") end--;
-    const content = run.slice(0, end);
-    if (content.some((n) => n.type === "html")) {
-      const head = content[0]!;
-      const tail = content[content.length - 1]!;
-      if (head.type === "text" && /^\s/.test(head.value)) {
-        results.push({ type: "text", value: " " });
-      }
-      // Spans the joined nodes, to report warnings at them
-      const node: mdast.Html = {
-        type: "html",
-        value: "",
-        position: head.position &&
-          tail.position && {
-            start: head.position.start,
-            end: tail.position.end,
-          },
-      };
-      joined.set(node, content);
-      results.push(node);
-      if (tail.type === "text" && /\s$/.test(tail.value)) {
-        results.push({ type: "text", value: " " });
-      }
-      results.push(...run.slice(end));
-    } else {
-      results.push(...run);
-    }
-    run = [];
-  };
-  for (const n of nodes) {
-    if (isHtmlPhrasing(n)) {
-      run.push(
-        n.type === "html" && /^<br[\s/>]/i.test(n.value)
-          ? { type: "break" }
-          : n,
-      );
-    } else {
-      flush();
-      results.push(n);
-    }
-  }
-  flush();
-  return results;
-};
-
 const HTML_LINK_CLASS = "remark-docx-link";
 
-/**
- * Converts markdown to HTML that docx.js renders like the default builders.
- */
 const toHtml = (node: mdast.RootContent, ctx: Context): string => {
   const children = () =>
     "children" in node ? node.children.map((c) => toHtml(c, ctx)).join("") : "";
@@ -1048,12 +986,63 @@ export const mdastToDocx = async (
         break;
     }
 
+    // In markdown, inline raw HTML is split into a node per tag, with markdown parsed between them.
+    // https://spec.commonmark.org/0.31.2/#raw-html
+    // So join nodes around it into one node, to let docx.js parse them as HTML like browsers.
     if (
       "children" in n &&
       !FLOW_PARENTS.has(n.type) &&
       n.children.some((c) => c.type === "html")
     ) {
-      joinedChildren.set(n.children, joinInlineHtml(n.children, inlineHtml));
+      const nodes = n.children;
+      const results: mdast.RootContent[] = [];
+      let run: mdast.RootContent[] = [];
+      const flush = () => {
+        // docx.js trims whitespaces at the edges and line breaks at the end of HTML like browsers, so keep them outside
+        let end = run.length;
+        while (end && run[end - 1]!.type === "break") end--;
+        const content = run.slice(0, end);
+        if (content.some((n) => n.type === "html")) {
+          const head = content[0]!;
+          const tail = content[content.length - 1]!;
+          if (head.type === "text" && /^\s/.test(head.value)) {
+            results.push({ type: "text", value: " " });
+          }
+          // Spans the joined nodes, to report warnings at them
+          const node: mdast.Html = {
+            type: "html",
+            value: "",
+            position: head.position &&
+              tail.position && {
+                start: head.position.start,
+                end: tail.position.end,
+              },
+          };
+          inlineHtml.set(node, content);
+          results.push(node);
+          if (tail.type === "text" && /\s$/.test(tail.value)) {
+            results.push({ type: "text", value: " " });
+          }
+          results.push(...run.slice(end));
+        } else {
+          results.push(...run);
+        }
+        run = [];
+      };
+      for (const n of nodes) {
+        if (isHtmlPhrasing(n)) {
+          run.push(
+            n.type === "html" && /^<br[\s/>]/i.test(n.value)
+              ? { type: "break" }
+              : n,
+          );
+        } else {
+          flush();
+          results.push(n);
+        }
+      }
+      flush();
+      joinedChildren.set(nodes, results);
     }
   });
 
