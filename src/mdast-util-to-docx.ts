@@ -381,7 +381,7 @@ const buildThematicBreak: NodeBuilder<"thematicBreak"> = (_, ctx) => {
 };
 
 const renderContainer = (
-  children: readonly mdast.RootContent[],
+  children: (mdast.Blockquote | mdast.ListItem)["children"],
   ctx: Context,
 ): DocxContent[] => {
   // Only the first content of list items has the numbering
