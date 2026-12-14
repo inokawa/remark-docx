@@ -474,8 +474,9 @@ const buildTable: NodeBuilder<"table"> = ({ children, align }, ctx) => {
       (row, rowIndex) =>
         new TableRow({
           tableHeader: rowIndex === 0 || undefined,
-          children: row.children.map(
-            (cell, i) =>
+          // Rows can be shorter or longer than the header row https://github.github.com/gfm/#example-204
+          children: children[0]!.children.map(
+            (_, i) =>
               new TableCell({
                 width: { size: columnWidth, type: "dxa" },
                 children: [
@@ -483,7 +484,7 @@ const buildTable: NodeBuilder<"table"> = ({ children, align }, ctx) => {
                     {
                       alignment: align?.[i] ?? undefined,
                       children: ctx.render(
-                        cell.children,
+                        row.children[i]?.children ?? [],
                         cellCtx,
                       ) as ParagraphChild[],
                     },
