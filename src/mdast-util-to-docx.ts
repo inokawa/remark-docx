@@ -454,13 +454,16 @@ const buildTable: NodeBuilder<"table"> = ({ children, align }, ctx) => {
               new TableCell({
                 width: { size: columnWidth, type: "dxa" },
                 children: [
-                  new Paragraph({
-                    alignment: align?.[i] ?? undefined,
-                    children: ctx.render(
-                      cell.children,
-                      cellCtx,
-                    ) as ParagraphChild[],
-                  }),
+                  docxParagraph(
+                    {
+                      alignment: align?.[i] ?? undefined,
+                      children: ctx.render(
+                        cell.children,
+                        cellCtx,
+                      ) as ParagraphChild[],
+                    },
+                    cellCtx,
+                  ),
                 ],
               }),
           ),
@@ -704,16 +707,25 @@ const buildFootnoteDefinition: NodeBuilder<"footnoteDefinition"> = (
   { children, identifier },
   ctx,
 ) => {
+  const noteCtx: Context = {
+    ...ctx,
+    inFootnote: true,
+    // A definition gives only the content of its note, which is not part of the blockquote or list the definition is written in
+    quote: undefined,
+    list: undefined,
+  };
   const contents = ctx
-    .render(children, {
-      ...ctx,
-      inFootnote: true,
-      // A definition gives only the content of its note, which is not part of the blockquote or list the definition is written in
-      quote: undefined,
-      list: undefined,
-    })
-    .filter((c) => c instanceof Paragraph);
-  ctx.footnote.set(ctx.footnote.id(identifier), contents);
+    .render(children, noteCtx)
+    .filter((c) => c instanceof Paragraph || c instanceof Table);
+  // Footnotes must start with a paragraph for the number, and end with a paragraph
+  if (!(contents.at(0) instanceof Paragraph)) {
+    contents.unshift(docxParagraph({}, noteCtx));
+  }
+  if (!(contents.at(-1) instanceof Paragraph)) {
+    contents.push(docxParagraph({}, noteCtx));
+  }
+  // docx.js writes tables though its type doesn't have them
+  ctx.footnote.set(ctx.footnote.id(identifier), contents as Paragraph[]);
   return null;
 };
 
