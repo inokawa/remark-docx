@@ -507,10 +507,10 @@ describe("e2e", () => {
   it("nodes not supported without plugins", async () => {
     // reported at each node
     const file = await processor().process(
-      "---\na: 1\n---\n\n```js\na\n```\n\n```js\nb\n```",
+      "+++\na = 1\n+++\n\n```js\na\n```\n\n```js\nb\n```",
     );
     expect(file.messages.map(String)).toEqual([
-      "1:1-3:4: yaml node is not supported without plugins.",
+      "1:1-3:4: toml node is not supported without plugins.",
       "5:1-7:4: code node is not supported without plugins, falling back to text.",
       "9:1-11:4: code node is not supported without plugins, falling back to text.",
     ]);
@@ -724,10 +724,34 @@ describe("e2e", () => {
 
   it("frontmatter", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "frontmatter.md"));
-    const file = await processor().process(md);
+    const file = await processor({
+      title: "title",
+      subject: "subject",
+      description: "description",
+    }).process(md);
+    expect(file.messages).toEqual([]);
+    const coreXml = readXml(file.value, "docProps/core.xml");
+    expect(coreXml).toContain("<dc:title>This is yaml</dc:title>");
+    expect(coreXml).toContain("<dc:creator>Alice</dc:creator>");
+    expect(coreXml).toContain("<cp:keywords>a, 1.10</cp:keywords>");
+    // falls back to options
+    expect(coreXml).toContain("<dc:subject>subject</dc:subject>");
+    expect(coreXml).toContain("<dc:description>description</dc:description>");
     for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
+  });
+
+  it("frontmatter with invalid yaml", async () => {
+    const file = await processor({ title: "title" }).process(
+      "---\ntitle: a: b\n---",
+    );
+    expect(readXml(file.value, "docProps/core.xml")).toContain(
+      "<dc:title>title</dc:title>",
+    );
+    expect(file.messages.map((m) => String(m).split("\n")[0])).toEqual([
+      "1:1-3:4: Failed to parse frontmatter: YAMLParseError: Nested mappings are not allowed in compact mappings at line 1, column 8:",
+    ]);
   });
 
   it("math", async () => {
