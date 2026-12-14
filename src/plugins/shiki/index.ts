@@ -8,7 +8,6 @@ import {
 } from "shiki";
 import { visit } from "unist-util-visit";
 import type { FontStyle } from "shiki/textmate";
-import { warn } from "../../shared.js";
 
 /**
  * Format to 6 disit hex. Alpha is blended onto base (6 digit hex) because docx doesn't support it.
@@ -52,7 +51,7 @@ export const shikiPlugin = ({
 }: ShikiPluginOptions): RemarkDocxPlugin => {
   let highlighter: Awaited<ReturnType<typeof createHighlighter>> | undefined;
 
-  return async ({ root, file }) => {
+  return async ({ root, warn }) => {
     const langs = new Map<string, mdast.Code>();
     const failedLangs = new Set<string>();
 
@@ -75,7 +74,7 @@ export const shikiPlugin = ({
         } catch (e) {
           // falling back to plain code
           failedLangs.add(lang);
-          warn(file, String(e), node);
+          warn(String(e), node);
         }
       }),
     );

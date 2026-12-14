@@ -34,7 +34,7 @@ import { latexToMath } from "docx/math";
 import { htmlToContent, htmlToRuns } from "docx/html";
 import type * as mdast from "mdast";
 import type { VFile } from "vfile";
-import { warn, type ToPngFn } from "./shared.js";
+import type { ToPngFn } from "./shared.js";
 import { imageSize } from "image-size";
 import { definitions } from "mdast-util-definitions";
 import { visit } from "unist-util-visit";
@@ -49,6 +49,7 @@ import type {
   NodeBuilders,
   RemarkDocxPlugin,
   ThematicBreakType,
+  WarnFn,
 } from "./types.js";
 
 const BULLET_LIST_REF = "bullet";
@@ -330,8 +331,7 @@ const docxMath = (
   try {
     return new DocxMath({ children: latexToMath(node.value) });
   } catch (e) {
-    warn(
-      ctx.file,
+    ctx.warn(
       `Failed to convert LaTeX to a Word equation, falling back to text.\n` +
         (e instanceof Error ? e.message : String(e)),
       node,
@@ -683,8 +683,7 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
       [`.${HTML_LINK_CLASS}`]: HYPERLINK_STYLE_ID,
     },
     onWarning: ({ message }) => {
-      warn(
-        ctx.file,
+      ctx.warn(
         `Failed to convert some HTML to Word as is, leaving it out or changing it.\n` +
           message,
         node,
@@ -711,8 +710,7 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
 };
 
 const buildCode: NodeBuilder<"code"> = (node, ctx) => {
-  warn(
-    ctx.file,
+  ctx.warn(
     `code node is not supported without plugins, falling back to text.`,
     node,
   );
@@ -982,6 +980,9 @@ export const mdastToDocx = async (
   }: DocxOptions = {},
   file: VFile,
 ): Promise<Uint8Array> => {
+  const warn: WarnFn = (reason, node) => {
+    file.message(reason, { place: node?.position, source: "remark-docx" });
+  };
   const definition = definitions(node);
 
   // Bookmark headings referenced by links. Word bookmark names are stricter
@@ -1090,7 +1091,7 @@ export const mdastToDocx = async (
     try {
       size = imageSize(new Uint8Array(data));
     } catch (e) {
-      warn(file, `Failed to detect image type: ${name} ${e}`, node);
+      warn(`Failed to detect image type: ${name} ${e}`, node);
       return;
     }
     const { width, height } = size;
@@ -1100,14 +1101,14 @@ export const mdastToDocx = async (
     }
     // Word can't show other images, and requires PNG as fallback of SVG
     if (!toPng) {
-      warn(file, `toPng option is required to embed ${type}: ${name}`, node);
+      warn(`toPng option is required to embed ${type}: ${name}`, node);
       return;
     }
     let png: ArrayBuffer;
     try {
       png = toArrayBuffer(await toPng({ buffer: data, width, height }));
     } catch (e) {
-      warn(file, `Failed to convert image to png: ${name} ${e}`, node);
+      warn(`Failed to convert image to png: ${name} ${e}`, node);
       return;
     }
     return type === "svg"
@@ -1119,6 +1120,7 @@ export const mdastToDocx = async (
       p({
         root: node,
         file,
+        warn,
         images,
         readImage: (data, name) => readImage(toArrayBuffer(data), name),
       }),
@@ -1135,7 +1137,7 @@ export const mdastToDocx = async (
         try {
           data = toArrayBuffer(await load(url, file));
         } catch (e) {
-          warn(file, `Failed to load image: ${url} ${e}`, n);
+          warn(`Failed to load image: ${url} ${e}`, n);
           return;
         }
         const loaded = await readImage(data, url, n);
@@ -1164,7 +1166,7 @@ export const mdastToDocx = async (
       }
     }
     if (!supported) {
-      warn(file, `${node.type} node is not supported without plugins.`, node);
+      warn(`${node.type} node is not supported without plugins.`, node);
     }
     return null;
   };
@@ -1248,7 +1250,7 @@ export const mdastToDocx = async (
     },
     bookmarks,
     inlineHtml,
-    file,
+    warn,
   };
 
   const sections: DocxContent[][] = [[]];

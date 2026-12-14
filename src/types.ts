@@ -61,6 +61,8 @@ export type FootnoteRegistry = {
 
 export type ThematicBreakType = "page" | "section" | "line";
 
+export type WarnFn = (reason: string, node?: mdast.Nodes) => void;
+
 export type Context = Readonly<{
   render: (node: readonly mdast.RootContent[], ctx?: Context) => DocxContent[];
   width: number;
@@ -77,7 +79,7 @@ export type Context = Readonly<{
   orderedId: (numbers: readonly number[], id?: string) => string;
   bookmarks: ReadonlyMap<mdast.Heading | string, string>;
   inlineHtml: ReadonlyMap<mdast.Html, readonly mdast.RootContent[]>;
-  file: VFile;
+  warn: WarnFn;
 }>;
 
 export type NodeBuilder<T extends KnownNodeType> = (
@@ -93,6 +95,7 @@ export type RemarkDocxPlugin = (
   ctx: Readonly<{
     root: mdast.Root;
     file: VFile;
+    warn: WarnFn;
     images: Map<string, DocxImageData | null>;
     readImage: (
       data: ArrayBuffer | Uint8Array,

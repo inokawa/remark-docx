@@ -1,13 +1,4 @@
 import { imageSize } from "image-size";
-import type { Node } from "unist";
-import type { VFile } from "vfile";
-
-/**
- * @internal
- */
-export const warn = (file: VFile, reason: string, node?: Node): void => {
-  file.message(reason, { place: node?.position, source: "remark-docx" });
-};
 
 export type ToPngFn = (options: {
   buffer: ArrayBuffer;
