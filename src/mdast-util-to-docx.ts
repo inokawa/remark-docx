@@ -380,35 +380,24 @@ const buildThematicBreak: NodeBuilder<"thematicBreak"> = (_, ctx) => {
   }
 };
 
-const renderItemContents = (
+const renderContainer = (
   children: readonly mdast.RootContent[],
   ctx: Context,
 ): DocxContent[] => {
-  const { list } = ctx;
-  if (!list || list.continuation) {
-    return ctx.render(children, ctx);
-  }
   // Only the first content of list items has the numbering
-  const restCtx: Context = { ...ctx, list: { ...list, continuation: true } };
-  const empty = () =>
-    buildParagraph({ type: "paragraph", children: [] }, ctx) as Paragraph;
+  const restCtx: Context = {
+    ...ctx,
+    list: ctx.list && { ...ctx.list, continuation: true },
+  };
   const results: DocxContent[] = [];
   for (const child of children) {
-    // Nested lists have their own numbering
-    if (child.type === "list" && !results.length) {
-      results.push(empty());
-    }
     results.push(...ctx.render([child], results.length ? restCtx : ctx));
-  }
-  // Only paragraphs can have numbering in Word
-  if (!(results.at(0) instanceof Paragraph)) {
-    results.unshift(empty());
   }
   return results;
 };
 
 const buildBlockquote: NodeBuilder<"blockquote"> = ({ children }, ctx) => {
-  return renderItemContents(children, {
+  return renderContainer(children, {
     ...ctx,
     quote: ctx.quote == null ? 0 : ctx.quote + 1,
     // Tight lists affect only paragraphs directly in their items
@@ -430,7 +419,7 @@ const buildList: NodeBuilder<"list"> = (
       ? parentMeta.reference
       : undefined;
 
-  return children.flatMap((child, i) => {
+  const items = children.flatMap((child, i) => {
     const numbers = [...parentNumbers, ordered ? (start ?? 1) + i : 1];
     let meta: ListContext["meta"] = { type: "bullet" };
     // Task items have a checkbox instead of the number
@@ -440,6 +429,13 @@ const buildList: NodeBuilder<"list"> = (
     }
     return ctx.render([child], { ...ctx, list: { numbers, meta, tight } });
   });
+  // Nested lists have their own numbering, so put an empty paragraph for the item they start
+  return ctx.list && !ctx.list.continuation
+    ? [
+        buildParagraph({ type: "paragraph", children: [] }, ctx) as Paragraph,
+        ...items,
+      ]
+    : items;
 };
 
 const buildListItem: NodeBuilder<"listItem"> = ({ children, checked }, ctx) => {
@@ -448,7 +444,15 @@ const buildListItem: NodeBuilder<"listItem"> = ({ children, checked }, ctx) => {
   if (list && checked != null) {
     list = { ...list, meta: { type: "task", checked } };
   }
-  return renderItemContents(children, { ...ctx, list });
+  const itemCtx: Context = { ...ctx, list };
+  const results = renderContainer(children, itemCtx);
+  // Only paragraphs can have numbering in Word
+  if (list && !(results.at(0) instanceof Paragraph)) {
+    results.unshift(
+      buildParagraph({ type: "paragraph", children: [] }, itemCtx) as Paragraph,
+    );
+  }
+  return results;
 };
 
 const buildTable: NodeBuilder<"table"> = ({ children, align }, ctx) => {
