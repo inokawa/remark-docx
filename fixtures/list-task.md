@@ -32,3 +32,10 @@ Another separate list:
 - [ ] Alpha
 - [x] Beta
 - [ ] Gamma
+
+Ordered list:
+
+1. [ ] Task
+2. Plain
+3. [x] Done
+4. Plain
