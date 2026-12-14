@@ -36,11 +36,12 @@ import type * as mdast from "mdast";
 import type { VFile } from "vfile";
 import {
   deepMerge,
-  readImage,
+  isSupportedType,
   toArrayBuffer,
   warn,
   type ToPngFn,
 } from "./utils.js";
+import { imageSize } from "image-size";
 import { definitions } from "mdast-util-definitions";
 import { visit } from "unist-util-visit";
 import GithubSlugger from "github-slugger";
@@ -1053,14 +1054,46 @@ export const mdastToDocx = async (
   const images = new Map<string, DocxImageData | null>();
   const { load = loadWithFetch, toPng }: Partial<ImageOptions> =
     typeof image === "object" ? image : {};
+  const readImage = async (
+    data: ArrayBuffer,
+    name: string,
+    node?: mdast.Nodes,
+  ): Promise<DocxImageData | undefined> => {
+    let size: ReturnType<typeof imageSize>;
+    try {
+      size = imageSize(new Uint8Array(data));
+    } catch (e) {
+      warn(file, `Failed to detect image type: ${name} ${e}`, node);
+      return;
+    }
+    const { width, height } = size;
+    const type = size.type!;
+    if (isSupportedType(type) && type !== "svg") {
+      return { type, width, height, data };
+    }
+    // Word can't show other images, and requires PNG as fallback of SVG
+    if (!toPng) {
+      warn(file, `toPng option is required to embed ${type}: ${name}`, node);
+      return;
+    }
+    let png: ArrayBuffer;
+    try {
+      png = toArrayBuffer(await toPng({ buffer: data, width, height }));
+    } catch (e) {
+      warn(file, `Failed to convert image to png: ${name} ${e}`, node);
+      return;
+    }
+    return type === "svg"
+      ? { type, width, height, data, fallback: png }
+      : { type: "png", width, height, data: png };
+  };
   const pluginBuilders = await Promise.all(
     plugins.map((p) =>
       p({
         root: node,
         file,
         images,
-        readImage: (data, name) =>
-          readImage(toArrayBuffer(data), toPng, name, file),
+        readImage: (data, name) => readImage(toArrayBuffer(data), name),
       }),
     ),
   );
@@ -1078,7 +1111,7 @@ export const mdastToDocx = async (
           warn(file, `Failed to load image: ${url} ${e}`, n);
           return;
         }
-        const loaded = await readImage(data, toPng, url, file, n);
+        const loaded = await readImage(data, url, n);
         if (loaded) {
           images.set(url, loaded);
         }

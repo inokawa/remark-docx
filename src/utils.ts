@@ -1,7 +1,6 @@
 import { imageSize } from "image-size";
 import type { Node } from "unist";
 import type { VFile } from "vfile";
-import type { DocxImageData } from "./types.js";
 
 /**
  * @internal
@@ -54,45 +53,6 @@ export type ToPngFn = (options: {
 export const toArrayBuffer = (data: ArrayBuffer | Uint8Array): ArrayBuffer =>
   // copies a view, as Node.js Buffer may be one of a shared pool
   new Uint8Array(data).buffer;
-
-/**
- * Reads image data to embed. Images Word can't show are converted with `toPng`, and SVG keeps the PNG as fallback.
- * @internal
- */
-export const readImage = async (
-  data: ArrayBuffer,
-  toPng: ToPngFn | undefined,
-  name: string,
-  file: VFile,
-  node?: Node,
-): Promise<DocxImageData | undefined> => {
-  let size: ReturnType<typeof imageSize>;
-  try {
-    size = imageSize(new Uint8Array(data));
-  } catch (e) {
-    warn(file, `Failed to detect image type: ${name} ${e}`, node);
-    return;
-  }
-  const { width, height } = size;
-  const type = size.type!;
-  if (isSupportedType(type) && type !== "svg") {
-    return { type, width, height, data };
-  }
-  if (!toPng) {
-    warn(file, `toPng option is required to embed ${type}: ${name}`, node);
-    return;
-  }
-  let png: ArrayBuffer;
-  try {
-    png = toArrayBuffer(await toPng({ buffer: data, width, height }));
-  } catch (e) {
-    warn(file, `Failed to convert image to png: ${name} ${e}`, node);
-    return;
-  }
-  return type === "svg"
-    ? { type, width, height, data, fallback: png }
-    : { type: "png", width, height, data: png };
-};
 
 /**
  * Converts images to PNG with canvas. Works only on browser.
