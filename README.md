@@ -32,6 +32,7 @@ Currently, some of the default styles may not be nice. If you have feature reque
 - [x] image / imageReference (requires [`image` option](#image))
 - [x] html (see [supported HTML](https://docx.js.org/#/usage/html))
 - [x] code ([plugin](#code))
+- [x] yaml (requires [remark-frontmatter](https://github.com/remarkjs/remark-frontmatter), see [Frontmatter](#frontmatter))
 - [x] math / inlineMath (requires [remark-math](https://github.com/remarkjs/remark-math), supports [LaTeX](https://docx.js.org/#/usage/math-latex) only)
 
 ## Demo
@@ -147,6 +148,10 @@ const processor = unified()
     },
   });
 ```
+
+## Frontmatter
+
+`title`, `subject`, `author`, `keywords` and `description` in YAML frontmatter are set to the document properties with [remark-frontmatter](https://github.com/remarkjs/remark-frontmatter). They take precedence over options.
 
 ## Plugins
 

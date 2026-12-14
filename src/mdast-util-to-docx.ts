@@ -39,6 +39,7 @@ import type { ToPngFn } from "./shared.js";
 import { imageSize } from "image-size";
 import { definitions } from "mdast-util-definitions";
 import { visit } from "unist-util-visit";
+import { parse as parseYaml } from "yaml";
 import GithubSlugger from "github-slugger";
 import { toString } from "mdast-util-to-string";
 import type {
@@ -847,6 +848,7 @@ const defaultBuilders: NodeBuilders = {
   html: buildHtml,
   code: buildCode,
   definition: noop,
+  yaml: noop,
   footnoteDefinition: buildFootnoteDefinition,
   text: buildText,
   emphasis: buildEmphasis,
@@ -942,6 +944,7 @@ export const mdastToDocx = async (
   const headings = new Map<string, mdast.Heading>();
   const fragments = new Map<string, string>();
   let hasBlockquote = false;
+  let frontmatter: Record<string, unknown> | null | undefined;
   const imageUrls = new Map<string, mdast.Nodes>();
   const inlineHtml = new Map<mdast.Html, readonly mdast.RootContent[]>();
   // Children with inline html joined, keyed by the original children
@@ -963,6 +966,14 @@ export const mdastToDocx = async (
         headings.set(slugger.slug(text), n);
         break;
       }
+      case "yaml":
+        try {
+          // Read scalars as strings as written, e.g. `title: 1.10`
+          frontmatter ??= parseYaml(n.value, { schema: "failsafe" });
+        } catch (e) {
+          warn(`Failed to parse frontmatter: ${e}`, n);
+        }
+        break;
       case "link":
       case "linkReference": {
         const url = n.type === "link" ? n.url : definition(n.identifier)?.url;
@@ -1314,14 +1325,21 @@ export const mdastToDocx = async (
     },
   };
 
+  const property = (key: string): string | undefined =>
+    [frontmatter?.[key]]
+      .flat()
+      .filter((v) => typeof v === "string")
+      .join(", ") || undefined;
+  const author = property("author") ?? creator ?? "";
+
   const doc = new Document({
-    title,
-    subject,
+    title: property("title") ?? title,
+    subject: property("subject") ?? subject,
     // docx.js names them "Un-named" if not set
-    creator: creator ?? "",
-    lastModifiedBy: creator ?? "",
-    keywords,
-    description,
+    creator: author,
+    lastModifiedBy: author,
+    keywords: property("keywords") ?? keywords,
+    description: property("description") ?? description,
     styles: deepMerge<IStylesOptions>(
       {
         default: {
