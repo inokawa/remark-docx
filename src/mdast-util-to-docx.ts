@@ -216,7 +216,13 @@ export interface DocxOptions extends Pick<
    */
   thematicBreak?: ThematicBreakType;
   /**
-   * Insert a table of contents generated from headings at the beginning of the document.
+   * Treat the contents before the first thematicBreak as a cover page.
+   * The next page starts after it, with the table of contents if `toc` is set. `pageNumbers`, `lineNumbers` and `columns` are not applied to it.
+   * Its h1 is in the Title style of Word, which is not listed in the table of contents.
+   */
+  cover?: boolean;
+  /**
+   * Insert a table of contents generated from headings at the beginning of the document, or after the cover page.
    * Its page numbers are written with `estimatePageNumbers` of `docx/layout`. See https://docx.js.org/#/usage/table-of-contents for details.
    */
   toc?: boolean | TocOptions;
@@ -399,7 +405,10 @@ const buildHeading: NodeBuilder<"heading"> = (node, ctx) => {
   const children = ctx.render(node.children) as ParagraphChild[];
   return docxParagraph(
     {
-      heading: HeadingLevel[`HEADING_${node.depth}`],
+      heading:
+        ctx.inCover && node.depth === 1
+          ? HeadingLevel.TITLE
+          : HeadingLevel[`HEADING_${node.depth}`],
       children: id ? [new Bookmark({ id, children })] : children,
     },
     ctx,
@@ -675,6 +684,7 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
   const results = (inline || paragraph ? htmlToRuns : htmlToContent)(value, {
     styleMap: {
       [`.${HTML_LINK_CLASS}`]: HYPERLINK_STYLE_ID,
+      ...(ctx.inCover && { h1: HeadingLevel.TITLE }),
     },
     onWarning: ({ message }) => {
       ctx.warn(
@@ -986,6 +996,7 @@ export const mdastToDocx = async (
     direction,
     background,
     thematicBreak = "page",
+    cover,
     toc,
     pageNumbers,
     lineNumbers,
@@ -1248,6 +1259,7 @@ export const mdastToDocx = async (
   // docx swaps width and height of landscape pages
   const bodyWidth = orientation === "landscape" ? pageHeight : pageWidth;
   const bodyHeight = orientation === "landscape" ? pageWidth : pageHeight;
+  const contentWidth = bodyWidth - marginLeft - marginRight - marginGutter;
   const columnCount = columns || 1;
 
   // Numbered in the order of rendering
@@ -1270,13 +1282,7 @@ export const mdastToDocx = async (
       }
       return results;
     },
-    width:
-      (bodyWidth -
-        marginLeft -
-        marginRight -
-        marginGutter -
-        COLUMN_SPACE * (columnCount - 1)) /
-      columnCount,
+    width: (contentWidth - COLUMN_SPACE * (columnCount - 1)) / columnCount,
     height: bodyHeight - marginTop - marginBottom,
     style: {},
     thematicBreak,
@@ -1319,7 +1325,22 @@ export const mdastToDocx = async (
   };
 
   const sections: DocxContent[][] = [[]];
-  for (const n of node.children) {
+  let coverSection: DocxContent[] | undefined;
+  let rest = node.children;
+  if (cover) {
+    const end = rest.findIndex((n) => n.type === "thematicBreak");
+    if (end === -1) {
+      warn("No cover page because there is no thematicBreak after it.");
+    } else {
+      coverSection = ctx.render(rest.slice(0, end), {
+        ...ctx,
+        width: contentWidth,
+        inCover: true,
+      });
+      rest = rest.slice(end + 1);
+    }
+  }
+  for (const n of rest) {
     const r = renderNode(n, ctx);
     if (!r) {
       continue;
@@ -1375,6 +1396,10 @@ export const mdastToDocx = async (
         });
       }
     }
+  }
+
+  if (coverSection) {
+    sections.unshift(coverSection);
   }
 
   if (hasBlockquote) {
@@ -1459,19 +1484,25 @@ export const mdastToDocx = async (
     sections: sections
       .filter((s) => s.length)
       .map((s) => ({
-        footers: pageNumbers
-          ? {
-              default: new Footer({
-                children: [
-                  new Paragraph({
-                    alignment: AlignmentType.CENTER,
-                    children: [new TextRun({ children: [PageNumber.CURRENT] })],
-                  }),
-                ],
-              }),
-            }
-          : undefined,
-        properties: sectionProperties,
+        footers:
+          pageNumbers && s !== coverSection
+            ? {
+                default: new Footer({
+                  children: [
+                    new Paragraph({
+                      alignment: AlignmentType.CENTER,
+                      children: [
+                        new TextRun({ children: [PageNumber.CURRENT] }),
+                      ],
+                    }),
+                  ],
+                }),
+              }
+            : undefined,
+        properties:
+          s === coverSection
+            ? { page: sectionProperties.page }
+            : sectionProperties,
         children: s as FileChild[],
       })),
     footnotes,

@@ -204,6 +204,12 @@ const Controls = ({
         <option>section</option>
         <option>line</option>
       </select>
+      <label>cover</label>
+      <input
+        type="checkbox"
+        checked={!!o.cover}
+        onChange={(e) => onChange({ ...o, cover: e.target.checked })}
+      />
       <label>toc</label>
       <input
         type="checkbox"
