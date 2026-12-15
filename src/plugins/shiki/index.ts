@@ -128,6 +128,8 @@ export const shikiPlugin = ({
                     ? { type: "single", color: fg }
                     : undefined,
                 strike: !!(style & (8 satisfies FontStyle.Strikethrough)),
+                // The value is source code, not natural language to check spelling
+                noProof: true,
               });
             }),
           });

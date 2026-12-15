@@ -326,6 +326,8 @@ const docxTextLines = (value: string): TextRun[] => {
       new TextRun({
         text: line,
         break: index === 0 ? undefined : 1,
+        // The value is source code, not natural language to check spelling
+        noProof: true,
       }),
   );
 };
@@ -716,6 +718,8 @@ const buildText: NodeBuilder<"text"> = ({ value }, { style, rtl }) => {
     // https://docx.js.org/#/usage/hyperlinks?id=styling-hyperlinks
     style: style.link ? HYPERLINK_STYLE_ID : undefined,
     rightToLeft: rtl || undefined,
+    // The value is source code, not natural language to check spelling
+    noProof: style.inlineCode,
   });
 };
 
