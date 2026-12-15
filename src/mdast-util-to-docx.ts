@@ -25,6 +25,7 @@ import {
   PageBreak,
   type ISectionPropertiesOptions,
   type IStylesOptions,
+  type IParagraphStylePropertiesOptions,
   ImageRun,
   type FileChild,
   type ParagraphChild,
@@ -330,7 +331,7 @@ export const docxParagraph = (
         (inFootnote && !options.heading ? FOOTNOTE_TEXT_STYLE_ID : undefined)),
     indent,
     numbering,
-    bidirectional: rtl || undefined,
+    bidirectional: rtl ? (options.bidirectional ?? true) : undefined,
   });
 };
 
@@ -502,8 +503,6 @@ const buildTable: NodeBuilder<"table"> = (node, ctx) => {
     width: columnWidth - TABLE_CELL_MARGIN * 2,
     quote: undefined,
     list: undefined,
-    // https://github.com/dolanmiu/docx/blob/master/demo/22-right-to-left-text.ts
-    rtl: undefined,
   };
 
   return new Table({
@@ -695,9 +694,12 @@ const buildCode: NodeBuilder<"code"> = (node, ctx) => {
     node,
   );
   return docxParagraph(
-    { children: docxTextLines(node.value) },
-    // Code is written from left to right in any language
-    { ...ctx, rtl: undefined },
+    {
+      children: docxTextLines(node.value),
+      // Code is written from left to right in any language
+      bidirectional: false,
+    },
+    ctx,
   );
 };
 
@@ -1322,7 +1324,17 @@ export const mdastToDocx = async (
     const first = sections[0]!;
     first.unshift(
       ...(tocTitle
-        ? [docxParagraph({ style: TOC_HEADING_STYLE_ID, text: tocTitle }, ctx)]
+        ? [
+            docxParagraph(
+              {
+                style: TOC_HEADING_STYLE_ID,
+                children: ctx.render([
+                  { type: "text", value: tocTitle },
+                ]) as ParagraphChild[],
+              },
+              ctx,
+            ),
+          ]
         : []),
       new TableOfContents(undefined, {
         headingStyleRange: `1-${depth}`,
@@ -1375,7 +1387,10 @@ export const mdastToDocx = async (
           document: {
             paragraph: {
               spacing: spacing ? { after: spacing } : undefined,
-            },
+              // For paragraphs not from Markdown, such as the table of contents
+              bidirectional: ctx.rtl || undefined,
+              // docx.js writes bidirectional though its type doesn't have it
+            } as IParagraphStylePropertiesOptions,
           },
           // Same as Word's built-in heading styles. Outline levels are for the navigation pane and the TOC
           heading1: { paragraph: { keepNext: true, outlineLevel: 0 } },
