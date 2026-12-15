@@ -885,6 +885,12 @@ const Controls = ({
         &lt;option&gt;section&lt;/option&gt;
         &lt;option&gt;line&lt;/option&gt;
       &lt;/select&gt;
+      &lt;label&gt;cover&lt;/label&gt;
+      &lt;input
+        type=&quot;checkbox&quot;
+        checked={!!o.cover}
+        onChange={(e) =&gt; onChange({ ...o, cover: e.target.checked })}
+      /&gt;
       &lt;label&gt;toc&lt;/label&gt;
       &lt;input
         type=&quot;checkbox&quot;
@@ -1394,6 +1400,12 @@ const Controls = ({
         &lt;option&gt;section&lt;/option&gt;
         &lt;option&gt;line&lt;/option&gt;
       &lt;/select&gt;
+      &lt;label&gt;cover&lt;/label&gt;
+      &lt;input
+        type=&quot;checkbox&quot;
+        checked={!!o.cover}
+        onChange={(e) =&gt; onChange({ ...o, cover: e.target.checked })}
+      /&gt;
       &lt;label&gt;toc&lt;/label&gt;
       &lt;input
         type=&quot;checkbox&quot;

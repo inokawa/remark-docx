@@ -121,7 +121,13 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
      */
     thematicBreak?: ThematicBreakType;
     /**
-     * Insert a table of contents generated from headings at the beginning of the document.
+     * Treat the contents before the first thematicBreak as a cover page.
+     * The next page starts after it, with the table of contents if `toc` is set. `pageNumbers`, `lineNumbers` and `columns` are not applied to it.
+     * Its h1 is in the Title style of Word, which is not listed in the table of contents.
+     */
+    cover?: boolean;
+    /**
+     * Insert a table of contents generated from headings at the beginning of the document, or after the cover page.
      * Its page numbers are written with `estimatePageNumbers` of `docx/layout`. See https://docx.js.org/#/usage/table-of-contents for details.
      */
     toc?: boolean | TocOptions;
@@ -154,5 +160,5 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
 export declare const docxParagraph: (options: IParagraphOptions, ctx: Context) => Paragraph;
 declare const supportedTypes: readonly ["png", "jpg", "gif", "bmp", "svg"];
 export type SupportedImageType = (typeof supportedTypes)[number];
-export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, columns, spacing, direction, background, thematicBreak, toc, pageNumbers, lineNumbers, protection, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
+export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, columns, spacing, direction, background, thematicBreak, cover, toc, pageNumbers, lineNumbers, protection, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
 export {};

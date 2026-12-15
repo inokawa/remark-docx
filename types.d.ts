@@ -53,6 +53,7 @@ export type Context = Readonly<{
     quote?: number;
     list?: ListContext;
     inFootnote?: boolean;
+    inCover?: boolean;
     thematicBreak: ThematicBreakType;
     rtl?: boolean;
     definition: GetDefinition;
