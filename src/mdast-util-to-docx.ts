@@ -206,6 +206,11 @@ export interface DocxOptions extends Pick<
    */
   lineNumbers?: boolean;
   /**
+   * Limit what people can change in Word.
+   * See https://docx.js.org/#/usage/document-protection for details.
+   */
+  protection?: IPropertiesOptions["protection"];
+  /**
    * Embed images of `image` / `imageReference` nodes and of html. `png`, `jpg`, `gif`, `bmp` and `svg` are supported.
    * Images are not embedded if not set.
    */
@@ -926,6 +931,7 @@ export const mdastToDocx = async (
     toc,
     pageNumbers,
     lineNumbers,
+    protection,
     orderedListFormat,
   }: DocxOptions = {},
   file: VFile,
@@ -1372,6 +1378,7 @@ export const mdastToDocx = async (
       styles || {},
     ),
     background,
+    protection,
     // Loaded only when used, because docx/layout is large
     pageNumbers: tocOptions
       ? (await import("docx/layout")).estimatePageNumbers
