@@ -30,3 +30,7 @@ Paragraph between blockquotes.
 - List item
 
   > Blockquote in a list item.
+
+> | Table | in a blockquote |
+> | ----- | --------------- |
+> | a     | b               |

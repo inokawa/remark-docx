@@ -64,9 +64,10 @@ const QUOTE_STYLE_ID = "Quote";
 const FOOTNOTE_TEXT_STYLE_ID = "FootnoteText";
 
 const COLUMN_SPACE = 720;
+/** Left and right margins of cells in the default table style of docx.js */
 const TABLE_CELL_MARGIN = 108;
 const INDENT_UNIT = 10 * 40;
-// Word has 9 levels of lists
+/** Word has 9 levels of lists */
 const LIST_LEVELS = 9;
 const QUOTE_INDENT = 720;
 
@@ -230,7 +231,7 @@ const listIndent = (i: number): { hanging: number; left: number } => {
   return { hanging: INDENT_UNIT, left: INDENT_UNIT * (i + 1) };
 };
 
-// Indents of texts in blockquotes and lists
+/** Indents of texts in blockquotes and lists */
 const textIndent = (
   quote: number | undefined,
   list: ListContext | undefined,
@@ -280,7 +281,10 @@ const numberingLevels = (
   });
 };
 
-const docxParagraph = (options: IParagraphOptions, ctx: Context): Paragraph => {
+export const docxParagraph = (
+  options: IParagraphOptions,
+  ctx: Context,
+): Paragraph => {
   const { quote, list, rtl, inFootnote } = ctx;
   const { left, right } = textIndent(quote, list);
   // Footnotes keep their text style in blockquotes, so indent them directly instead of the Quote style
@@ -404,6 +408,17 @@ const renderContainer = (
   };
   const results: DocxContent[] = [];
   for (const child of children) {
+    // Nested lists have their own numbering and code can have a background, so put an empty paragraph for the marker before them
+    if (
+      !results.length &&
+      ctx.list &&
+      !ctx.list.continuation &&
+      (child.type === "list" || child.type === "code")
+    ) {
+      results.push(
+        buildParagraph({ type: "paragraph", children: [] }, ctx) as Paragraph,
+      );
+    }
     results.push(...ctx.render([child], results.length ? restCtx : ctx));
   }
   return results;
@@ -432,7 +447,7 @@ const buildList: NodeBuilder<"list"> = (
       ? parentMeta.reference
       : undefined;
 
-  const items = children.flatMap((child, i) => {
+  return children.flatMap((child, i) => {
     const numbers = [...parentNumbers, ordered ? (start ?? 1) + i : 1];
     let meta: ListContext["meta"] = { type: "bullet" };
     // Task items have a checkbox instead of the number
@@ -442,13 +457,6 @@ const buildList: NodeBuilder<"list"> = (
     }
     return ctx.render([child], { ...ctx, list: { numbers, meta, tight } });
   });
-  // Nested lists have their own numbering, so put an empty paragraph for the item they start
-  return ctx.list && !ctx.list.continuation
-    ? [
-        buildParagraph({ type: "paragraph", children: [] }, ctx) as Paragraph,
-        ...items,
-      ]
-    : items;
 };
 
 const buildListItem: NodeBuilder<"listItem"> = ({ children, checked }, ctx) => {
@@ -470,7 +478,12 @@ const buildListItem: NodeBuilder<"listItem"> = ({ children, checked }, ctx) => {
 
 const buildTable: NodeBuilder<"table"> = ({ children, align }, ctx) => {
   const columnLength = children[0]!.children.length;
-  const columnWidth = ctx.width / columnLength;
+  const { left, right } = textIndent(ctx.quote, ctx.list);
+  const columnWidth = Math.max(
+    (ctx.width - left - right) / columnLength,
+    // Deep indents can leave no room for columns
+    Math.min(ctx.width / columnLength, TABLE_CELL_MARGIN * 3),
+  );
   const cellCtx: Context = {
     ...ctx,
     width: columnWidth - TABLE_CELL_MARGIN * 2,
@@ -481,6 +494,7 @@ const buildTable: NodeBuilder<"table"> = ({ children, align }, ctx) => {
   };
 
   return new Table({
+    indent: left ? { size: left, type: "dxa" } : undefined,
     columnWidths: Array.from({ length: columnLength }, () => columnWidth),
     rows: children.map(
       (row, rowIndex) =>
@@ -525,7 +539,7 @@ const escapeHtml = (value: string): string =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-// Nodes that toHtml can convert
+/** Nodes that toHtml can convert */
 const HTML_PHRASING = new Set<string>([
   "html",
   "text",
