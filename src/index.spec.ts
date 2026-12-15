@@ -87,6 +87,20 @@ describe("e2e", () => {
     );
   });
 
+  it("protection", async () => {
+    const settings = async (protection: DocxOptions["protection"]) => {
+      const file = await processor({ protection }).process("content");
+      return readXml(file.value, "word/settings.xml");
+    };
+    expect(await settings(undefined)).not.toContain("<w:documentProtection");
+    expect(await settings({ type: "comments" })).toMatch(
+      /<w:documentProtection w:edit="comments" w:enforcement="(true|1)"\/>/,
+    );
+    const xml = await settings({ type: "readOnly", password: "secret" });
+    expect(xml).toMatch(/<w:documentProtection w:edit="readOnly" [^>]*w:hash=/);
+    expect(xml).not.toContain("secret");
+  });
+
   it("author", async () => {
     const named = await processor({ creator: "Alice" }).process("content");
     const namedXml = readXml(named.value, "docProps/core.xml");

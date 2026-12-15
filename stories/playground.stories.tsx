@@ -67,7 +67,7 @@ export default {
   title: "Playground",
 };
 
-// Only page options which docx-preview can render, and document properties for download
+// Only page options which docx-preview can render, and document properties and settings for download
 const Controls = ({
   value: o,
   onChange,
@@ -222,6 +222,28 @@ const Controls = ({
           onChange({ ...o, background: { color: e.target.value.slice(1) } })
         }
       />
+      <label>protection</label>
+      <select
+        value={o.protection?.type ?? ""}
+        onChange={(e) =>
+          onChange({
+            ...o,
+            protection: e.target.value
+              ? {
+                  type: e.target.value as NonNullable<
+                    DocxOptions["protection"]
+                  >["type"],
+                }
+              : undefined,
+          })
+        }
+      >
+        <option value="">(none)</option>
+        <option>readOnly</option>
+        <option>comments</option>
+        <option>trackedChanges</option>
+        <option>forms</option>
+      </select>
     </div>
   );
 };
