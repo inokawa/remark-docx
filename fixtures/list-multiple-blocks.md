@@ -35,3 +35,9 @@
 6. ***
 7. [honeydew]: https://example.com
    Definition above
+
+---
+
+1. ```
+   code at the start of an item
+   ```

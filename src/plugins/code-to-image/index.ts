@@ -1,5 +1,4 @@
 import type * as mdast from "mdast";
-import { Paragraph, type ParagraphChild } from "docx";
 import { visit } from "unist-util-visit";
 import type { RemarkDocxPlugin } from "../../types.js";
 
@@ -67,11 +66,9 @@ export const codeToImagePlugin = ({
         if (!ctx.images.get(key)) {
           return null;
         }
-        return new Paragraph({
-          children: ctx.render([
-            { type: "image", url: key },
-          ]) as ParagraphChild[],
-        });
+        return ctx.render([
+          { type: "paragraph", children: [{ type: "image", url: key }] },
+        ]);
       },
     };
   };

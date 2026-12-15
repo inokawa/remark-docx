@@ -1,6 +1,7 @@
-import { Paragraph, TextRun } from "docx";
+import { TextRun } from "docx";
 import type * as mdast from "mdast";
 import type { RemarkDocxPlugin } from "../../types.js";
+import { docxParagraph } from "../../mdast-util-to-docx.js";
 import {
   createHighlighter,
   type BundledLanguage,
@@ -80,7 +81,7 @@ export const shikiPlugin = ({
     );
 
     return {
-      code: ({ value, lang }) => {
+      code: ({ value, lang }, ctx) => {
         if (!lang || failedLangs.has(lang)) {
           return null;
         }
@@ -97,42 +98,46 @@ export const shikiPlugin = ({
         }
 
         return res.tokens.map((r) => {
-          return new Paragraph({
-            shading: {
-              type: "clear",
-              color: "auto",
-              fill: bg,
-            },
-            children: r.map(({ content, bgColor, color, fontStyle }) => {
-              if (bgColor) {
-                bgColor = formatHex(bgColor, bg);
-              }
-              if (color) {
-                color = formatHex(color, bgColor ?? bg);
-              }
-              const style = fontStyle ?? 0;
-              return new TextRun({
-                text: content,
-                color: color ?? fg,
-                shading: bgColor
-                  ? {
-                      type: "clear",
-                      color: "auto",
-                      fill: bgColor,
-                    }
-                  : undefined,
-                bold: !!(style & (2 satisfies FontStyle.Bold)),
-                italics: !!(style & (1 satisfies FontStyle.Italic)),
-                underline:
-                  style & (4 satisfies FontStyle.Underline)
-                    ? { type: "single", color: fg }
+          return docxParagraph(
+            {
+              shading: {
+                type: "clear",
+                color: "auto",
+                fill: bg,
+              },
+              children: r.map(({ content, bgColor, color, fontStyle }) => {
+                if (bgColor) {
+                  bgColor = formatHex(bgColor, bg);
+                }
+                if (color) {
+                  color = formatHex(color, bgColor ?? bg);
+                }
+                const style = fontStyle ?? 0;
+                return new TextRun({
+                  text: content,
+                  color: color ?? fg,
+                  shading: bgColor
+                    ? {
+                        type: "clear",
+                        color: "auto",
+                        fill: bgColor,
+                      }
                     : undefined,
-                strike: !!(style & (8 satisfies FontStyle.Strikethrough)),
-                // The value is source code, not natural language to check spelling
-                noProof: true,
-              });
-            }),
-          });
+                  bold: !!(style & (2 satisfies FontStyle.Bold)),
+                  italics: !!(style & (1 satisfies FontStyle.Italic)),
+                  underline:
+                    style & (4 satisfies FontStyle.Underline)
+                      ? { type: "single", color: fg }
+                      : undefined,
+                  strike: !!(style & (8 satisfies FontStyle.Strikethrough)),
+                  // The value is source code, not natural language to check spelling
+                  noProof: true,
+                });
+              }),
+            },
+            // Code is written from left to right in any language
+            { ...ctx, rtl: undefined },
+          );
         });
       },
     };

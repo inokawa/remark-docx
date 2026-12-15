@@ -2770,7 +2770,47 @@ exports[`e2e > blockquote 1`] = `
           w:left="1120"
         /></w:pPr><w:r><w:t
           xml:space="preserve"
-        >Blockquote in a list item.</w:t></w:r></w:p><w:sectPr><w:pgSz
+        >Blockquote in a list item.</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
+          w:type="auto"
+          w:w="100"
+        /><w:tblInd w:type="dxa" w:w="720" /><w:tblBorders><w:top
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:insideV
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
+          w:w="3793"
+        /><w:gridCol w:w="3793" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
+          /></w:trPr><w:tc><w:tcPr><w:tcW
+              w:type="dxa"
+              w:w="3793"
+            /></w:tcPr><w:p><w:r><w:t
+                xml:space="preserve"
+              >Table</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
+              w:type="dxa"
+              w:w="3793"
+            /></w:tcPr><w:p><w:r><w:t
+                xml:space="preserve"
+              >in a blockquote</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc
+        ><w:tcPr><w:tcW w:type="dxa" w:w="3793" /></w:tcPr><w:p><w:r><w:t
+                xml:space="preserve"
+              >a</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
+              w:type="dxa"
+              w:w="3793"
+            /></w:tcPr><w:p><w:r><w:t
+                xml:space="preserve"
+              >b</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:sectPr><w:pgSz
         w:w="11906"
         w:h="16838"
         w:orient="portrait"
@@ -6332,13 +6372,173 @@ exports[`e2e > code 1`] = `
           /><w:noProof /><w:color w:val="6A9955" /></w:rPr><w:t
           xml:space="preserve"
         >// fat arrow syntax</w:t></w:r></w:p><w:p><w:r><w:rPr><w:noProof
-          /></w:rPr><w:t
+          /></w:rPr><w:t xml:space="preserve">unknown lang</w:t></w:r></w:p><w:p
+    ><w:pPr><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl
+            w:val="0"
+          /><w:numId w:val="2" /></w:numPr></w:pPr></w:p><w:p><w:pPr><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /><w:ind w:left="400" /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        >unknown lang</w:t></w:r></w:p><w:sectPr><w:pgSz
-        w:w="11906"
-        w:h="16838"
-        w:orient="portrait"
-      /><w:pgMar
+        >const</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="4FC1FF" /></w:rPr><w:t
+          xml:space="preserve"
+        >first</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > = </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
+          xml:space="preserve"
+        >&quot;in a list item&quot;</w:t></w:r><w:r><w:rPr><w:b
+            w:val="false"
+          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
+            w:val="false"
+          /><w:strike w:val="false" /><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="2"
+          /></w:numPr></w:pPr><w:r><w:t
+          xml:space="preserve"
+        >Text</w:t></w:r></w:p><w:p><w:pPr><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /><w:ind w:left="400" /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+          xml:space="preserve"
+        >const</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="4FC1FF" /></w:rPr><w:t
+          xml:space="preserve"
+        >second</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > = </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
+          xml:space="preserve"
+        >&quot;in a list item&quot;</w:t></w:r><w:r><w:rPr><w:b
+            w:val="false"
+          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
+            w:val="false"
+          /><w:strike w:val="false" /><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /><w:ind
+          w:left="400"
+        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
+            w:val="false"
+          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
+          /><w:color w:val="569CD6" /></w:rPr><w:t
+          xml:space="preserve"
+        >const</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="4FC1FF" /></w:rPr><w:t
+          xml:space="preserve"
+        >lines</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > = </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
+          xml:space="preserve"
+        >2</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Quote" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
+            w:val="false"
+          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
+          /><w:color w:val="569CD6" /></w:rPr><w:t
+          xml:space="preserve"
+        >const</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="4FC1FF" /></w:rPr><w:t
+          xml:space="preserve"
+        >quoted</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > = </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
+            w:val="false"
+          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
+            w:val="false"
+          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
+          xml:space="preserve"
+        >&quot;in a blockquote&quot;</w:t></w:r><w:r><w:rPr><w:b
+            w:val="false"
+          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
+            w:val="false"
+          /><w:strike w:val="false" /><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:sectPr
+    ><w:pgSz w:w="11906" w:h="16838" w:orient="portrait" /><w:pgMar
         w:top="1440"
         w:right="1440"
         w:bottom="1440"
@@ -6564,7 +6764,10 @@ exports[`e2e > code 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style></w:styles>
+    /></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
+      w:val="Quote"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
+    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
 "
 `;
 
@@ -7047,6 +7250,65 @@ exports[`e2e > code 8`] = `
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
       w:ilvl="0"
       w:tentative="1"
+    ><w:start w:val="1" /><w:numFmt w:val="decimal" /><w:lvlText
+        w:val="%1."
+      /><w:lvlJc w:val="left" /><w:pPr><w:ind
+          w:left="400"
+          w:hanging="400"
+        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="decimal" /><w:lvlText w:val="%2." /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="800" w:hanging="400" /></w:pPr></w:lvl><w:lvl
+      w:ilvl="2"
+      w:tentative="1"
+    ><w:start w:val="1" /><w:numFmt w:val="decimal" /><w:lvlText
+        w:val="%3."
+      /><w:lvlJc w:val="left" /><w:pPr><w:ind
+          w:left="1200"
+          w:hanging="400"
+        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="decimal" /><w:lvlText w:val="%4." /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="1600" w:hanging="400" /></w:pPr></w:lvl><w:lvl
+      w:ilvl="4"
+      w:tentative="1"
+    ><w:start w:val="1" /><w:numFmt w:val="decimal" /><w:lvlText
+        w:val="%5."
+      /><w:lvlJc w:val="left" /><w:pPr><w:ind
+          w:left="2000"
+          w:hanging="400"
+        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="decimal" /><w:lvlText w:val="%6." /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="2400" w:hanging="400" /></w:pPr></w:lvl><w:lvl
+      w:ilvl="6"
+      w:tentative="1"
+    ><w:start w:val="1" /><w:numFmt w:val="decimal" /><w:lvlText
+        w:val="%7."
+      /><w:lvlJc w:val="left" /><w:pPr><w:ind
+          w:left="2800"
+          w:hanging="400"
+        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="decimal" /><w:lvlText w:val="%8." /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="3200" w:hanging="400" /></w:pPr></w:lvl><w:lvl
+      w:ilvl="8"
+      w:tentative="1"
+    ><w:start w:val="1" /><w:numFmt w:val="decimal" /><w:lvlText
+        w:val="%9."
+      /><w:lvlJc w:val="left" /><w:pPr><w:ind
+          w:left="3600"
+          w:hanging="400"
+        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+    w:abstractNumId="4"
+    w15:restartNumberingAfterBreak="0"
+  ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
+      w:ilvl="0"
+      w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
         w:val="☑"
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
@@ -7101,7 +7363,7 @@ exports[`e2e > code 8`] = `
           w:left="3600"
           w:hanging="400"
         /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
-    w:abstractNumId="4"
+    w:abstractNumId="5"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
       w:ilvl="0"
@@ -7159,7 +7421,27 @@ exports[`e2e > code 8`] = `
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="3600"
           w:hanging="400"
-        /></w:pPr></w:lvl></w:abstractNum></w:numbering>
+        /></w:pPr></w:lvl></w:abstractNum><w:num w:numId="2"><w:abstractNumId
+      w:val="3"
+    /><w:lvlOverride w:ilvl="0"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="1"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="2"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="3"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="4"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="5"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="6"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="7"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="8"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride></w:num></w:numbering>
 "
 `;
 
@@ -19569,32 +19851,31 @@ exports[`e2e > list multiple blocks 1`] = `
       ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="0" /><w:numId
             w:val="5"
           /></w:numPr><w:contextualSpacing /></w:pPr></w:p><w:tbl><w:tblPr
-      ><w:tblW w:type="auto" w:w="100" /><w:tblBorders><w:top
+      ><w:tblW w:type="auto" w:w="100" /><w:tblInd
+          w:type="dxa"
+          w:w="400"
+        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
             w:val="single"
             w:color="auto"
             w:sz="4"
-          /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
+          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
             w:val="single"
             w:color="auto"
             w:sz="4"
-          /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideV
+          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
             w:val="single"
             w:color="auto"
             w:sz="4"
           /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
-          w:w="9026"
+          w:w="8626"
         /></w:tblGrid><w:tr><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
-              w:w="9026"
+              w:w="8626"
             /></w:tcPr><w:p><w:r><w:t
                 xml:space="preserve"
               >Table</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
-              w:w="9026"
+              w:w="8626"
             /></w:tcPr><w:p><w:r><w:t
                 xml:space="preserve"
               >Egg</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:pPr><w:pStyle
@@ -19637,7 +19918,14 @@ exports[`e2e > list multiple blocks 1`] = `
             w:val="5"
           /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:t
           xml:space="preserve"
-        >Definition above</w:t></w:r></w:p><w:sectPr><w:pgSz
+        >Definition above</w:t></w:r></w:p><w:p><w:r><w:br
+          w:type="page"
+        /></w:r></w:p><w:p><w:pPr><w:pStyle w:val="ListParagraph" /><w:numPr
+        ><w:ilvl w:val="0" /><w:numId w:val="6" /></w:numPr><w:contextualSpacing
+        /></w:pPr></w:p><w:p><w:pPr><w:ind w:left="400" /></w:pPr><w:r><w:rPr
+        ><w:noProof /></w:rPr><w:t
+          xml:space="preserve"
+        >code at the start of an item</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"
         w:h="16838"
         w:orient="portrait"
@@ -20471,6 +20759,65 @@ exports[`e2e > list multiple blocks 8`] = `
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
       w:ilvl="0"
       w:tentative="1"
+    ><w:start w:val="1" /><w:numFmt w:val="decimal" /><w:lvlText
+        w:val="%1."
+      /><w:lvlJc w:val="left" /><w:pPr><w:ind
+          w:left="400"
+          w:hanging="400"
+        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="decimal" /><w:lvlText w:val="%2." /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="800" w:hanging="400" /></w:pPr></w:lvl><w:lvl
+      w:ilvl="2"
+      w:tentative="1"
+    ><w:start w:val="1" /><w:numFmt w:val="decimal" /><w:lvlText
+        w:val="%3."
+      /><w:lvlJc w:val="left" /><w:pPr><w:ind
+          w:left="1200"
+          w:hanging="400"
+        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="decimal" /><w:lvlText w:val="%4." /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="1600" w:hanging="400" /></w:pPr></w:lvl><w:lvl
+      w:ilvl="4"
+      w:tentative="1"
+    ><w:start w:val="1" /><w:numFmt w:val="decimal" /><w:lvlText
+        w:val="%5."
+      /><w:lvlJc w:val="left" /><w:pPr><w:ind
+          w:left="2000"
+          w:hanging="400"
+        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="decimal" /><w:lvlText w:val="%6." /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="2400" w:hanging="400" /></w:pPr></w:lvl><w:lvl
+      w:ilvl="6"
+      w:tentative="1"
+    ><w:start w:val="1" /><w:numFmt w:val="decimal" /><w:lvlText
+        w:val="%7."
+      /><w:lvlJc w:val="left" /><w:pPr><w:ind
+          w:left="2800"
+          w:hanging="400"
+        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="decimal" /><w:lvlText w:val="%8." /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="3200" w:hanging="400" /></w:pPr></w:lvl><w:lvl
+      w:ilvl="8"
+      w:tentative="1"
+    ><w:start w:val="1" /><w:numFmt w:val="decimal" /><w:lvlText
+        w:val="%9."
+      /><w:lvlJc w:val="left" /><w:pPr><w:ind
+          w:left="3600"
+          w:hanging="400"
+        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+    w:abstractNumId="6"
+    w15:restartNumberingAfterBreak="0"
+  ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
+      w:ilvl="0"
+      w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
         w:val="☑"
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
@@ -20525,7 +20872,7 @@ exports[`e2e > list multiple blocks 8`] = `
           w:left="3600"
           w:hanging="400"
         /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
-    w:abstractNumId="6"
+    w:abstractNumId="7"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
       w:ilvl="0"
@@ -20624,7 +20971,7 @@ exports[`e2e > list multiple blocks 8`] = `
       /></w:lvlOverride><w:lvlOverride w:ilvl="8"><w:startOverride
         w:val="1"
       /></w:lvlOverride></w:num><w:num w:numId="4"><w:abstractNumId
-      w:val="6"
+      w:val="7"
     /><w:lvlOverride w:ilvl="0"><w:startOverride
         w:val="1"
       /></w:lvlOverride><w:lvlOverride w:ilvl="1"><w:startOverride
@@ -20645,6 +20992,26 @@ exports[`e2e > list multiple blocks 8`] = `
         w:val="1"
       /></w:lvlOverride></w:num><w:num w:numId="5"><w:abstractNumId
       w:val="4"
+    /><w:lvlOverride w:ilvl="0"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="1"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="2"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="3"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="4"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="5"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="6"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="7"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="8"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride></w:num><w:num w:numId="6"><w:abstractNumId
+      w:val="5"
     /><w:lvlOverride w:ilvl="0"><w:startOverride
         w:val="1"
       /></w:lvlOverride><w:lvlOverride w:ilvl="1"><w:startOverride
@@ -28146,6 +28513,90 @@ exports[`e2e > mermaid 1`] = `
                         cx="1000125"
                         cy="381000"
                       /></a:xfrm><a:prstGeom prst="rect"><a:avLst
+                      /></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p><w:p
+    ><w:pPr><w:pStyle w:val="Heading2" /></w:pPr><w:r><w:t
+          xml:space="preserve"
+        >In a list and a blockquote</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="ListParagraph"
+        /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="2"
+          /></w:numPr></w:pPr><w:r><w:t
+          xml:space="preserve"
+        >Text</w:t></w:r></w:p><w:p><w:pPr><w:ind w:left="400" /></w:pPr><w:r
+      ><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent
+              cx="1000125"
+              cy="381000"
+            /><wp:effectExtent t="0" r="0" b="0" l="0" /><wp:docPr
+              id="34"
+              name=""
+            /><wp:cNvGraphicFramePr><a:graphicFrameLocks
+                xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+                noChangeAspect="1"
+              /></wp:cNvGraphicFramePr><a:graphic
+              xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            ><a:graphicData
+                uri="http://schemas.openxmlformats.org/drawingml/2006/picture"
+              ><pic:pic
+                  xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"
+                ><pic:nvPicPr><pic:cNvPr id="0" name="" descr="" /><pic:cNvPicPr
+                    ><a:picLocks
+                        noChangeAspect="1"
+                        noChangeArrowheads="1"
+                      /></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip
+                      r:embed="rId8"
+                      cstate="none"
+                    ><a:extLst><a:ext
+                          uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}"
+                        ><asvg:svgBlip
+                            xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main"
+                            r:embed="rId40"
+                          /></a:ext></a:extLst></a:blip><a:srcRect /><a:stretch
+                    ><a:fillRect /></a:stretch></pic:blipFill><pic:spPr
+                    bwMode="auto"
+                  ><a:xfrm><a:off x="0" y="0" /><a:ext
+                        cx="1000125"
+                        cy="381000"
+                      /></a:xfrm><a:prstGeom prst="rect"><a:avLst
+                      /></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p><w:p
+    ><w:pPr><w:pStyle w:val="Quote" /></w:pPr><w:r><w:drawing><wp:inline
+            distT="0"
+            distB="0"
+            distL="0"
+            distR="0"
+          ><wp:extent cx="1000125" cy="381000" /><wp:effectExtent
+              t="0"
+              r="0"
+              b="0"
+              l="0"
+            /><wp:docPr id="35" name="" /><wp:cNvGraphicFramePr
+            ><a:graphicFrameLocks
+                xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+                noChangeAspect="1"
+              /></wp:cNvGraphicFramePr><a:graphic
+              xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            ><a:graphicData
+                uri="http://schemas.openxmlformats.org/drawingml/2006/picture"
+              ><pic:pic
+                  xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"
+                ><pic:nvPicPr><pic:cNvPr id="0" name="" descr="" /><pic:cNvPicPr
+                    ><a:picLocks
+                        noChangeAspect="1"
+                        noChangeArrowheads="1"
+                      /></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip
+                      r:embed="rId8"
+                      cstate="none"
+                    ><a:extLst><a:ext
+                          uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}"
+                        ><asvg:svgBlip
+                            xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main"
+                            r:embed="rId40"
+                          /></a:ext></a:extLst></a:blip><a:srcRect /><a:stretch
+                    ><a:fillRect /></a:stretch></pic:blipFill><pic:spPr
+                    bwMode="auto"
+                  ><a:xfrm><a:off x="0" y="0" /><a:ext
+                        cx="1000125"
+                        cy="381000"
+                      /></a:xfrm><a:prstGeom prst="rect"><a:avLst
                       /></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p><w:sectPr
     ><w:pgSz w:w="11906" w:h="16838" w:orient="portrait" /><w:pgMar
         w:top="1440"
@@ -28373,7 +28824,10 @@ exports[`e2e > mermaid 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style></w:styles>
+    /></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
+      w:val="Quote"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
+    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
 "
 `;
 
@@ -28968,7 +29422,27 @@ exports[`e2e > mermaid 8`] = `
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="3600"
           w:hanging="400"
-        /></w:pPr></w:lvl></w:abstractNum></w:numbering>
+        /></w:pPr></w:lvl></w:abstractNum><w:num w:numId="2"><w:abstractNumId
+      w:val="2"
+    /><w:lvlOverride w:ilvl="0"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="1"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="2"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="3"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="4"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="5"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="6"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="7"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride><w:lvlOverride w:ilvl="8"><w:startOverride
+        w:val="1"
+      /></w:lvlOverride></w:num></w:numbering>
 "
 `;
 

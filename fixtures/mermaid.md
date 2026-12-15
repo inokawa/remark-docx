@@ -479,3 +479,15 @@ tf 03 evt ItemAdded
 ```mermaid
 info
 ```
+
+## In a list and a blockquote
+
+- Text
+
+  ```mermaid
+  info
+  ```
+
+> ```mermaid
+> info
+> ```

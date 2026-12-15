@@ -64,3 +64,17 @@ myArray.forEach(() => { }); // fat arrow syntax
 ```unknown
 unknown lang
 ```
+
+1. ```js
+   const first = "in a list item";
+   ```
+2. Text
+
+   ```js
+   const second = "in a list item";
+   const lines = 2;
+   ```
+
+> ```js
+> const quoted = "in a blockquote";
+> ```
