@@ -129,6 +129,18 @@ describe("e2e", () => {
     }
   });
 
+  it("rtl", async () => {
+    const md = await fs.readFile(path.join(fixturesDir, "rtl.md"));
+    const file = await processor({
+      direction: "rtl",
+      toc: { title: "المحتويات" },
+      plugins: [shikiPlugin({ theme: "github-light" })],
+    }).process(md);
+    for await (const xml of readDocx(file.value)) {
+      expect(xml).toMatchSnapshot();
+    }
+  });
+
   it("blockquote", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "blockquote.md"));
     const file = await processor().process(md);

@@ -134,9 +134,10 @@ export const shikiPlugin = ({
                   noProof: true,
                 });
               }),
+              // Code is written from left to right in any language
+              bidirectional: false,
             },
-            // Code is written from left to right in any language
-            { ...ctx, rtl: undefined },
+            ctx,
           );
         });
       },
