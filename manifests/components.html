@@ -674,8 +674,8 @@
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/playground.stories.tsx: (66:0)
-&gt; 66 | export default {
+stories/playground.stories.tsx: (70:0)
+&gt; 70 | export default {
      | ^
 
 ./stories/playground.stories.tsx:
@@ -685,7 +685,11 @@ import { unified } from &quot;unified&quot;;
 import markdown from &quot;remark-parse&quot;;
 import gfm from &quot;remark-gfm&quot;;
 import math from &quot;remark-math&quot;;
-import { sectionMarginDefaults, sectionPageSizeDefaults } from &quot;docx&quot;;
+import {
+  sectionMarginDefaults,
+  sectionPageSizeDefaults,
+  universalMeasureToTwips,
+} from &quot;docx&quot;;
 import docx, { browserToPng, type DocxOptions } from &quot;../src&quot;;
 import { shikiPlugin } from &quot;../src/plugins/shiki&quot;;
 import { mermaidPlugin } from &quot;../src/plugins/mermaid&quot;;
@@ -818,13 +822,16 @@ const Controls = ({
           &lt;input
             type=&quot;number&quot;
             min={0}
-            value={Math.round((o.margin?.[k] ?? MARGINS[k]) / TWIP_PER_MM)}
+            value={Math.round(
+              universalMeasureToTwips(o.margin?.[k] ?? MARGINS[k]) /
+                TWIP_PER_MM,
+            )}
             onChange={(e) =&gt;
               onChange({
                 ...o,
                 margin: {
                   ...o.margin,
-                  [k]: Math.round(e.target.valueAsNumber * TWIP_PER_MM) || 0,
+                  [k]: `${e.target.valueAsNumber || 0}mm`,
                 },
               })
             }
@@ -844,9 +851,9 @@ const Controls = ({
       &lt;input
         type=&quot;number&quot;
         min={0}
-        value={(o.spacing ?? 0) / 20}
+        value={universalMeasureToTwips(o.spacing ?? 0) / 20}
         onChange={(e) =&gt;
-          onChange({ ...o, spacing: e.target.valueAsNumber * 20 || 0 })
+          onChange({ ...o, spacing: `${e.target.valueAsNumber || 0}pt` })
         }
       /&gt;
       &lt;label&gt;direction&lt;/label&gt;
@@ -1232,8 +1239,8 @@ ${html}`}
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/playground.stories.tsx: (66:0)
-&gt; 66 | export default {
+stories/playground.stories.tsx: (70:0)
+&gt; 70 | export default {
      | ^
 
 ./stories/playground.stories.tsx:
@@ -1243,7 +1250,11 @@ import { unified } from &quot;unified&quot;;
 import markdown from &quot;remark-parse&quot;;
 import gfm from &quot;remark-gfm&quot;;
 import math from &quot;remark-math&quot;;
-import { sectionMarginDefaults, sectionPageSizeDefaults } from &quot;docx&quot;;
+import {
+  sectionMarginDefaults,
+  sectionPageSizeDefaults,
+  universalMeasureToTwips,
+} from &quot;docx&quot;;
 import docx, { browserToPng, type DocxOptions } from &quot;../src&quot;;
 import { shikiPlugin } from &quot;../src/plugins/shiki&quot;;
 import { mermaidPlugin } from &quot;../src/plugins/mermaid&quot;;
@@ -1376,13 +1387,16 @@ const Controls = ({
           &lt;input
             type=&quot;number&quot;
             min={0}
-            value={Math.round((o.margin?.[k] ?? MARGINS[k]) / TWIP_PER_MM)}
+            value={Math.round(
+              universalMeasureToTwips(o.margin?.[k] ?? MARGINS[k]) /
+                TWIP_PER_MM,
+            )}
             onChange={(e) =&gt;
               onChange({
                 ...o,
                 margin: {
                   ...o.margin,
-                  [k]: Math.round(e.target.valueAsNumber * TWIP_PER_MM) || 0,
+                  [k]: `${e.target.valueAsNumber || 0}mm`,
                 },
               })
             }
@@ -1402,9 +1416,9 @@ const Controls = ({
       &lt;input
         type=&quot;number&quot;
         min={0}
-        value={(o.spacing ?? 0) / 20}
+        value={universalMeasureToTwips(o.spacing ?? 0) / 20}
         onChange={(e) =&gt;
-          onChange({ ...o, spacing: e.target.valueAsNumber * 20 || 0 })
+          onChange({ ...o, spacing: `${e.target.valueAsNumber || 0}pt` })
         }
       /&gt;
       &lt;label&gt;direction&lt;/label&gt;

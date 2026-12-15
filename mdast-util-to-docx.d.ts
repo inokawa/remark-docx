@@ -1,4 +1,4 @@
-import { Paragraph, LevelFormat, IPropertiesOptions, DocumentProtectionType, IParagraphOptions } from 'docx';
+import { Paragraph, LevelFormat, IPropertiesOptions, DocumentProtectionType, UniversalMeasure, IParagraphOptions } from 'docx';
 import { VFile } from 'vfile';
 import { ToPngFn } from './shared.js';
 import { Context, RemarkDocxPlugin, ThematicBreakType } from './types.js';
@@ -32,17 +32,21 @@ type ListFormat = {
     format: keyof typeof LevelFormat;
     text: string;
 };
+/**
+ * A number in twip (1 twip == 1/1440 inch), or a string with a unit such as `"25mm"`, `"2.5cm"`, `"1in"` and `"10pt"`.
+ */
+type Length = number | UniversalMeasure;
 export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject" | "creator" | "keywords" | "description" | "styles" | "background"> {
     /**
-     * Page size defined in twip (1 twip == 1/1440 inch).
+     * Page size defined in twip (1 twip == 1/1440 inch) or with a unit.
      * @default A4 ({@link sectionPageSizeDefaults})
      */
     size?: {
-        width?: number;
-        height?: number;
+        width?: Length;
+        height?: Length;
     };
     /**
-     * Page margin defined in twip (1 twip == 1/1440 inch).
+     * Page margin defined in twip (1 twip == 1/1440 inch) or with a unit.
      * @default {@link sectionMarginDefaults}
      */
     margin?: {
@@ -50,37 +54,37 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
          * Top margin.
          * @default 1440
          */
-        top?: number;
+        top?: Length;
         /**
          * Left margin.
          * @default 1440
          */
-        left?: number;
+        left?: Length;
         /**
          * Bottom margin.
          * @default 1440
          */
-        bottom?: number;
+        bottom?: Length;
         /**
          * Right margin.
          * @default 1440
          */
-        right?: number;
+        right?: Length;
         /**
          * Distance from the top edge to the header.
          * @default 708
          */
-        header?: number;
+        header?: Length;
         /**
          * Distance from the bottom edge to the footer.
          * @default 708
          */
-        footer?: number;
+        footer?: Length;
         /**
          * Binding space added to the left margin.
          * @default 0
          */
-        gutter?: number;
+        gutter?: Length;
     };
     /**
      * Page orientation.
@@ -93,10 +97,10 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
      */
     columns?: number;
     /**
-     * Spacing after Paragraphs in twip (1 twip == 1/1440 inch).
+     * Spacing after Paragraphs in twip (1 twip == 1/1440 inch) or with a unit.
      * @default 0
      */
-    spacing?: number;
+    spacing?: Length;
     /**
      * Direction of texts.
      * @default "ltr"
