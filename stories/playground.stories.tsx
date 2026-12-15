@@ -15,6 +15,8 @@ import { mermaidPlugin } from "../src/plugins/mermaid";
 // @ts-expect-error no type definition
 import readmeMd from "../README.md?raw";
 // @ts-expect-error no type definition
+import coverMd from "../fixtures/cover.md?raw";
+// @ts-expect-error no type definition
 import footnotesMd from "../fixtures/footnotes.md?raw";
 // @ts-expect-error no type definition
 import codeTs from "../src/mdast-util-to-docx.ts?raw";
@@ -338,6 +340,10 @@ export const Readme: StoryObj = {
   render: () => <Component text={readmeMd} />,
 };
 
+export const Cover: StoryObj = {
+  render: () => <Component text={coverMd} />,
+};
+
 export const Footnotes: StoryObj = {
   render: () => <Component text={footnotesMd} />,
 };
@@ -352,37 +358,4 @@ export const Latex: StoryObj = {
 
 export const Mermaid: StoryObj = {
   render: () => <Component text={mermaidMd} />,
-};
-
-export const Html: StoryObj = {
-  render: () => {
-    const url = "https://en.wikipedia.org/w/rest.php/v1/page/HTML/html";
-    const [html, setHtml] = useState("");
-    useEffect(() => {
-      (async () => {
-        const res = await fetch(url);
-        if (res.ok) {
-          const h = await res.text();
-          const dom = new DOMParser().parseFromString(h, "text/html");
-          const serializer = new XMLSerializer();
-          setHtml(
-            [...dom.body.childNodes]
-              .map((t) => serializer.serializeToString(t))
-              .join("\n"),
-          );
-        } else {
-          setHtml(`${res.status}: ${res.statusText}`);
-        }
-      })();
-    }, []);
-    return html ? (
-      <Component
-        text={`${url}
-
-${html}`}
-      />
-    ) : (
-      <div>loading...</div>
-    );
-  },
 };

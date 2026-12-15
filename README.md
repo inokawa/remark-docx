@@ -148,6 +148,24 @@ const processor = unified()
   });
 ```
 
+## Cover page
+
+Write the cover page in HTML to set its layout, and place `---` after it, which is rendered as a page break by default.
+
+```markdown
+<p style="margin-top: 180pt; font-size: 32pt; font-weight: bold; color: #1f3864">Annual Report 2026</p>
+
+<p style="font-size: 16pt; color: #595959; border-bottom: 2pt solid #1f3864; padding-bottom: 12pt">Growth, Resilience and Innovation</p>
+
+<p style="margin-top: 200pt">Example Inc.<br>Corporate Planning Division<br>January 1, 2027</p>
+
+---
+
+# Introduction
+
+The body starts on the second page.
+```
+
 ## Plugins
 
 ### Code
