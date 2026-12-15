@@ -18,6 +18,7 @@ import {
   type ILevelsOptions,
   FootnoteReferenceRun,
   type IPropertiesOptions,
+  type DocumentProtectionType,
   sectionPageSizeDefaults,
   sectionMarginDefaults,
   type IParagraphOptions,
@@ -209,7 +210,11 @@ export interface DocxOptions extends Pick<
    * Limit what people can change in Word.
    * See https://docx.js.org/#/usage/document-protection for details.
    */
-  protection?: IPropertiesOptions["protection"];
+  protection?: {
+    type: (typeof DocumentProtectionType)[
+      "READ_ONLY" | "COMMENTS" | "TRACKED_CHANGES"];
+    password?: string;
+  };
   /**
    * Embed images of `image` / `imageReference` nodes and of html. `png`, `jpg`, `gif`, `bmp` and `svg` are supported.
    * Images are not embedded if not set.

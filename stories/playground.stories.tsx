@@ -242,7 +242,6 @@ const Controls = ({
         <option>readOnly</option>
         <option>comments</option>
         <option>trackedChanges</option>
-        <option>forms</option>
       </select>
     </div>
   );
