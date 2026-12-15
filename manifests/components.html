@@ -748,7 +748,7 @@ export default {
   title: &quot;Playground&quot;,
 };
 
-// Only page options which docx-preview can render, and document properties for download
+// Only page options which docx-preview can render, and document properties and settings for download
 const Controls = ({
   value: o,
   onChange,
@@ -903,6 +903,28 @@ const Controls = ({
           onChange({ ...o, background: { color: e.target.value.slice(1) } })
         }
       /&gt;
+      &lt;label&gt;protection&lt;/label&gt;
+      &lt;select
+        value={o.protection?.type ?? &quot;&quot;}
+        onChange={(e) =&gt;
+          onChange({
+            ...o,
+            protection: e.target.value
+              ? {
+                  type: e.target.value as NonNullable&lt;
+                    DocxOptions[&quot;protection&quot;]
+                  &gt;[&quot;type&quot;],
+                }
+              : undefined,
+          })
+        }
+      &gt;
+        &lt;option value=&quot;&quot;&gt;(none)&lt;/option&gt;
+        &lt;option&gt;readOnly&lt;/option&gt;
+        &lt;option&gt;comments&lt;/option&gt;
+        &lt;option&gt;trackedChanges&lt;/option&gt;
+        &lt;option&gt;forms&lt;/option&gt;
+      &lt;/select&gt;
     &lt;/div&gt;
   );
 };
@@ -1285,7 +1307,7 @@ export default {
   title: &quot;Playground&quot;,
 };
 
-// Only page options which docx-preview can render, and document properties for download
+// Only page options which docx-preview can render, and document properties and settings for download
 const Controls = ({
   value: o,
   onChange,
@@ -1440,6 +1462,28 @@ const Controls = ({
           onChange({ ...o, background: { color: e.target.value.slice(1) } })
         }
       /&gt;
+      &lt;label&gt;protection&lt;/label&gt;
+      &lt;select
+        value={o.protection?.type ?? &quot;&quot;}
+        onChange={(e) =&gt;
+          onChange({
+            ...o,
+            protection: e.target.value
+              ? {
+                  type: e.target.value as NonNullable&lt;
+                    DocxOptions[&quot;protection&quot;]
+                  &gt;[&quot;type&quot;],
+                }
+              : undefined,
+          })
+        }
+      &gt;
+        &lt;option value=&quot;&quot;&gt;(none)&lt;/option&gt;
+        &lt;option&gt;readOnly&lt;/option&gt;
+        &lt;option&gt;comments&lt;/option&gt;
+        &lt;option&gt;trackedChanges&lt;/option&gt;
+        &lt;option&gt;forms&lt;/option&gt;
+      &lt;/select&gt;
     &lt;/div&gt;
   );
 };

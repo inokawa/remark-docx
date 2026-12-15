@@ -130,6 +130,11 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
      */
     lineNumbers?: boolean;
     /**
+     * Limit what people can change in Word.
+     * See https://docx.js.org/#/usage/document-protection for details.
+     */
+    protection?: IPropertiesOptions["protection"];
+    /**
      * Embed images of `image` / `imageReference` nodes and of html. `png`, `jpg`, `gif`, `bmp` and `svg` are supported.
      * Images are not embedded if not set.
      */
@@ -141,5 +146,5 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
 }
 declare const supportedTypes: readonly ["png", "jpg", "gif", "bmp", "svg"];
 export type SupportedImageType = (typeof supportedTypes)[number];
-export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, columns, spacing, direction, background, thematicBreak, toc, pageNumbers, lineNumbers, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
+export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, columns, spacing, direction, background, thematicBreak, toc, pageNumbers, lineNumbers, protection, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
 export {};
