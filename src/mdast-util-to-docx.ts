@@ -666,7 +666,11 @@ const buildCode: NodeBuilder<"code"> = (node, ctx) => {
     `code node is not supported without plugins, falling back to text.`,
     node,
   );
-  return docxParagraph({ children: docxTextLines(node.value) }, ctx);
+  return docxParagraph(
+    { children: docxTextLines(node.value) },
+    // Code is written from left to right in any language
+    { ...ctx, rtl: undefined },
+  );
 };
 
 const buildMath: NodeBuilder<"math"> = (node, ctx) => {

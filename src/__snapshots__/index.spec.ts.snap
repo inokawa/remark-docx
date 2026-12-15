@@ -1633,8 +1633,8 @@ quote</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Quote" /><w:bidi
                 xml:space="preserve"
               >aligned</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:pPr
       ><w:bidi /></w:pPr><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:pPr
-      ><w:bidi /></w:pPr><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:pPr
-      ><w:bidi /></w:pPr><w:r><w:rPr><w:noProof /></w:rPr><w:t
+      ><w:bidi /></w:pPr><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:r><w:rPr
+        ><w:noProof /></w:rPr><w:t
           xml:space="preserve"
         >function $initHighlight(block, cls) {</w:t></w:r><w:r><w:rPr><w:noProof
           /></w:rPr><w:br /><w:t xml:space="preserve">  try {</w:t></w:r><w:r
