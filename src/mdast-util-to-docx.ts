@@ -6,6 +6,7 @@ import {
   TableRow,
   TableCell,
   TextRun,
+  SoftHyphen,
   Footer,
   PageNumber,
   ExternalHyperlink,
@@ -811,18 +812,27 @@ const buildFootnote = (
 };
 
 const buildText: NodeBuilder<"text"> = ({ value }, { style, direction }) => {
-  return new TextRun({
-    text: value,
-    bold: style.bold,
-    italics: style.italic,
-    strike: style.strike,
-    highlight: style.inlineCode ? "lightGray" : undefined,
-    // https://docx.js.org/#/usage/hyperlinks?id=styling-hyperlinks
-    style: style.link ? HYPERLINK_STYLE_ID : undefined,
-    rightToLeft: direction === "rtl" || undefined,
-    // The value is source code, not natural language to check spelling
-    noProof: style.inlineCode,
-  });
+  const texts = value.split(/(\u00ad)/);
+  // Splitting at the ends gives empty texts, which aren't in the value
+  return texts
+    .filter((text) => text || texts.length === 1)
+    .map(
+      (text) =>
+        new TextRun({
+          text,
+          // Word shows the character itself as a hyphen in the middle of lines
+          children: text === "\u00ad" ? [new SoftHyphen()] : undefined,
+          bold: style.bold,
+          italics: style.italic,
+          strike: style.strike,
+          highlight: style.inlineCode ? "lightGray" : undefined,
+          // https://docx.js.org/#/usage/hyperlinks?id=styling-hyperlinks
+          style: style.link ? HYPERLINK_STYLE_ID : undefined,
+          rightToLeft: direction === "rtl" || undefined,
+          // The value is source code, not natural language to check spelling
+          noProof: style.inlineCode,
+        }),
+    );
 };
 
 const buildEmphasis: NodeBuilder<"emphasis"> = ({ children }, ctx) => {
