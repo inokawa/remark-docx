@@ -153,7 +153,7 @@ const processor = unified()
 Write the cover page in HTML to set its layout, and place `---` after it, which is rendered as a page break by default.
 
 ```markdown
-<p style="margin-top: 180pt; font-size: 32pt; font-weight: bold; color: #1f3864">Annual Report 2026</p>
+<h1 style="margin-top: 180pt; font-size: 32pt; font-weight: bold; color: #1f3864">Annual Report 2026</h1>
 
 <p style="font-size: 16pt; color: #595959; border-bottom: 2pt solid #1f3864; padding-bottom: 12pt">Growth, Resilience and Innovation</p>
 
@@ -164,6 +164,14 @@ Write the cover page in HTML to set its layout, and place `---` after it, which 
 # Introduction
 
 The body starts on the second page.
+```
+
+Set `cover` option to place the table of contents after the cover page, and to omit the page number from it. Its h1 is in the Title style of Word, so it is not listed in the table of contents.
+
+```javascript
+const processor = unified()
+  .use(markdown)
+  .use(docx, { cover: true, toc: true, pageNumbers: true });
 ```
 
 ## Plugins

@@ -157,6 +157,21 @@ describe("e2e", () => {
     }
   });
 
+  it("break with cover", async () => {
+    const md = await fs.readFile(path.join(fixturesDir, "break.md"));
+    const file = await processor({
+      cover: true,
+      toc: { title: "Contents" },
+      pageNumbers: true,
+      lineNumbers: true,
+      columns: 2,
+      thematicBreak: "line",
+    }).process(md);
+    for await (const xml of readDocx(file.value)) {
+      expect(xml).toMatchSnapshot();
+    }
+  });
+
   it("footnotes", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "footnotes.md"));
     const file = await processor().process(md);

@@ -1,3 +1,7 @@
+# title
+
+<h1>html title</h1>
+
 a
 
 hard  
@@ -12,3 +16,5 @@ thematic break
 ---
 
 c
+
+# d
