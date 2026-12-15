@@ -4,7 +4,11 @@ import { unified } from "unified";
 import markdown from "remark-parse";
 import gfm from "remark-gfm";
 import math from "remark-math";
-import { sectionMarginDefaults, sectionPageSizeDefaults } from "docx";
+import {
+  sectionMarginDefaults,
+  sectionPageSizeDefaults,
+  universalMeasureToTwips,
+} from "docx";
 import docx, { browserToPng, type DocxOptions } from "../src";
 import { shikiPlugin } from "../src/plugins/shiki";
 import { mermaidPlugin } from "../src/plugins/mermaid";
@@ -137,13 +141,16 @@ const Controls = ({
           <input
             type="number"
             min={0}
-            value={Math.round((o.margin?.[k] ?? MARGINS[k]) / TWIP_PER_MM)}
+            value={Math.round(
+              universalMeasureToTwips(o.margin?.[k] ?? MARGINS[k]) /
+                TWIP_PER_MM,
+            )}
             onChange={(e) =>
               onChange({
                 ...o,
                 margin: {
                   ...o.margin,
-                  [k]: Math.round(e.target.valueAsNumber * TWIP_PER_MM) || 0,
+                  [k]: `${e.target.valueAsNumber || 0}mm`,
                 },
               })
             }
@@ -163,9 +170,9 @@ const Controls = ({
       <input
         type="number"
         min={0}
-        value={(o.spacing ?? 0) / 20}
+        value={universalMeasureToTwips(o.spacing ?? 0) / 20}
         onChange={(e) =>
-          onChange({ ...o, spacing: e.target.valueAsNumber * 20 || 0 })
+          onChange({ ...o, spacing: `${e.target.valueAsNumber || 0}pt` })
         }
       />
       <label>direction</label>

@@ -291,6 +291,39 @@ describe("e2e", () => {
     expect(xml).toContain("<a:blip ");
   });
 
+  it("lengths with units", async () => {
+    const md = "a\n\n|a|b|\n|-|-|\n|c|d|";
+    const file = await processor({
+      size: { width: "148mm", height: "21cm" },
+      margin: {
+        top: "25mm",
+        left: "1in",
+        bottom: "36pt",
+        right: "0.5in",
+        header: "10mm",
+        footer: "10mm",
+        gutter: "5mm",
+      },
+      spacing: "8pt",
+    }).process(md);
+    const expected = await processor({
+      size: { width: 8391, height: 11906 },
+      margin: {
+        top: 1417,
+        left: 1440,
+        bottom: 720,
+        right: 720,
+        header: 567,
+        footer: 567,
+        gutter: 283,
+      },
+      spacing: 160,
+    }).process(md);
+    for (const name of ["word/document.xml", "word/styles.xml"]) {
+      expect(readXml(file.value, name)).toBe(readXml(expected.value, name));
+    }
+  });
+
   describe("image size limited by the area", () => {
     const svg = (width: number, height: number) =>
       new TextEncoder().encode(
