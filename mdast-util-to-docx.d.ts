@@ -1,4 +1,4 @@
-import { LevelFormat, IPropertiesOptions } from 'docx';
+import { LevelFormat, IPropertiesOptions, DocumentProtectionType } from 'docx';
 import { VFile } from 'vfile';
 import { ToPngFn } from './shared.js';
 import { RemarkDocxPlugin, ThematicBreakType } from './types.js';
@@ -133,7 +133,10 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
      * Limit what people can change in Word.
      * See https://docx.js.org/#/usage/document-protection for details.
      */
-    protection?: IPropertiesOptions["protection"];
+    protection?: {
+        type: (typeof DocumentProtectionType)["READ_ONLY" | "COMMENTS" | "TRACKED_CHANGES"];
+        password?: string;
+    };
     /**
      * Embed images of `image` / `imageReference` nodes and of html. `png`, `jpg`, `gif`, `bmp` and `svg` are supported.
      * Images are not embedded if not set.
