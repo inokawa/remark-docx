@@ -21,6 +21,8 @@ import {
   type DocumentProtectionType,
   sectionPageSizeDefaults,
   sectionMarginDefaults,
+  universalMeasureToTwips,
+  type UniversalMeasure,
   type IParagraphOptions,
   PageBreak,
   type ISectionPropertiesOptions,
@@ -110,6 +112,18 @@ type ListFormat = {
   text: string;
 };
 
+/**
+ * A number in twip (1 twip == 1/1440 inch), or a string with a unit such as `"25mm"`, `"2.5cm"`, `"1in"` and `"10pt"`.
+ */
+type Length = number | UniversalMeasure;
+
+const toTwip = (value: Length): number => {
+  // Word requires integers
+  return typeof value === "number"
+    ? value
+    : Math.round(universalMeasureToTwips(value));
+};
+
 export interface DocxOptions extends Pick<
   IPropertiesOptions,
   | "title"
@@ -121,12 +135,12 @@ export interface DocxOptions extends Pick<
   | "background"
 > {
   /**
-   * Page size defined in twip (1 twip == 1/1440 inch).
+   * Page size defined in twip (1 twip == 1/1440 inch) or with a unit.
    * @default A4 ({@link sectionPageSizeDefaults})
    */
-  size?: { width?: number; height?: number };
+  size?: { width?: Length; height?: Length };
   /**
-   * Page margin defined in twip (1 twip == 1/1440 inch).
+   * Page margin defined in twip (1 twip == 1/1440 inch) or with a unit.
    * @default {@link sectionMarginDefaults}
    */
   margin?: {
@@ -134,37 +148,37 @@ export interface DocxOptions extends Pick<
      * Top margin.
      * @default 1440
      */
-    top?: number;
+    top?: Length;
     /**
      * Left margin.
      * @default 1440
      */
-    left?: number;
+    left?: Length;
     /**
      * Bottom margin.
      * @default 1440
      */
-    bottom?: number;
+    bottom?: Length;
     /**
      * Right margin.
      * @default 1440
      */
-    right?: number;
+    right?: Length;
     /**
      * Distance from the top edge to the header.
      * @default 708
      */
-    header?: number;
+    header?: Length;
     /**
      * Distance from the bottom edge to the footer.
      * @default 708
      */
-    footer?: number;
+    footer?: Length;
     /**
      * Binding space added to the left margin.
      * @default 0
      */
-    gutter?: number;
+    gutter?: Length;
   };
   /**
    * Page orientation.
@@ -177,10 +191,10 @@ export interface DocxOptions extends Pick<
    */
   columns?: number;
   /**
-   * Spacing after Paragraphs in twip (1 twip == 1/1440 inch).
+   * Spacing after Paragraphs in twip (1 twip == 1/1440 inch) or with a unit.
    * @default 0
    */
-  spacing?: number;
+  spacing?: Length;
   /**
    * Direction of texts.
    * @default "ltr"
@@ -1221,15 +1235,15 @@ export const mdastToDocx = async (
     return null;
   };
 
-  const pageWidth = size?.width ?? sectionPageSizeDefaults.WIDTH;
-  const pageHeight = size?.height ?? sectionPageSizeDefaults.HEIGHT;
-  const marginTop = margin?.top ?? sectionMarginDefaults.TOP;
-  const marginLeft = margin?.left ?? sectionMarginDefaults.LEFT;
-  const marginBottom = margin?.bottom ?? sectionMarginDefaults.BOTTOM;
-  const marginRight = margin?.right ?? sectionMarginDefaults.RIGHT;
-  const marginHeader = margin?.header ?? sectionMarginDefaults.HEADER;
-  const marginFooter = margin?.footer ?? sectionMarginDefaults.FOOTER;
-  const marginGutter = margin?.gutter ?? sectionMarginDefaults.GUTTER;
+  const pageWidth = toTwip(size?.width ?? sectionPageSizeDefaults.WIDTH);
+  const pageHeight = toTwip(size?.height ?? sectionPageSizeDefaults.HEIGHT);
+  const marginTop = toTwip(margin?.top ?? sectionMarginDefaults.TOP);
+  const marginLeft = toTwip(margin?.left ?? sectionMarginDefaults.LEFT);
+  const marginBottom = toTwip(margin?.bottom ?? sectionMarginDefaults.BOTTOM);
+  const marginRight = toTwip(margin?.right ?? sectionMarginDefaults.RIGHT);
+  const marginHeader = toTwip(margin?.header ?? sectionMarginDefaults.HEADER);
+  const marginFooter = toTwip(margin?.footer ?? sectionMarginDefaults.FOOTER);
+  const marginGutter = toTwip(margin?.gutter ?? sectionMarginDefaults.GUTTER);
   // docx swaps width and height of landscape pages
   const bodyWidth = orientation === "landscape" ? pageHeight : pageWidth;
   const bodyHeight = orientation === "landscape" ? pageWidth : pageHeight;
@@ -1386,7 +1400,7 @@ export const mdastToDocx = async (
         default: {
           document: {
             paragraph: {
-              spacing: spacing ? { after: spacing } : undefined,
+              spacing: spacing ? { after: toTwip(spacing) } : undefined,
               // For paragraphs not from Markdown, such as the table of contents
               bidirectional: ctx.rtl || undefined,
               // docx.js writes bidirectional though its type doesn't have it
