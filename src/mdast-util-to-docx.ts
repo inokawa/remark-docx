@@ -67,6 +67,11 @@ const COLUMN_SPACE = 720;
 /** Left and right margins of cells in the default table style of docx.js */
 const TABLE_CELL_MARGIN = 108;
 const INDENT_UNIT = 10 * 40;
+/**
+ * Word can't open documents with more columns in a table
+ * https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/cc8ad504-f84b-4d8b-ac1d-808e6f7b2a31
+ */
+const TABLE_COLUMNS = 63;
 /** Word has 9 levels of lists */
 const LIST_LEVELS = 9;
 const QUOTE_INDENT = 720;
@@ -476,8 +481,16 @@ const buildListItem: NodeBuilder<"listItem"> = ({ children, checked }, ctx) => {
   return results;
 };
 
-const buildTable: NodeBuilder<"table"> = ({ children, align }, ctx) => {
-  const columnLength = children[0]!.children.length;
+const buildTable: NodeBuilder<"table"> = (node, ctx) => {
+  const { children, align } = node;
+  const headerLength = children[0]!.children.length;
+  if (headerLength > TABLE_COLUMNS) {
+    ctx.warn(
+      `Word supports up to ${TABLE_COLUMNS} columns in a table. The rest are omitted.`,
+      node,
+    );
+  }
+  const columnLength = Math.min(headerLength, TABLE_COLUMNS);
   const { left, right } = textIndent(ctx.quote, ctx.list);
   const columnWidth = Math.max(
     (ctx.width - left - right) / columnLength,
@@ -501,7 +514,8 @@ const buildTable: NodeBuilder<"table"> = ({ children, align }, ctx) => {
         new TableRow({
           tableHeader: rowIndex === 0 || undefined,
           // Rows can be shorter or longer than the header row https://github.github.com/gfm/#example-204
-          children: children[0]!.children.map(
+          children: Array.from(
+            { length: columnLength },
             (_, i) =>
               new TableCell({
                 width: { size: columnWidth, type: "dxa" },
