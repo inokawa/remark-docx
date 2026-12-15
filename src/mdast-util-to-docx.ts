@@ -27,6 +27,7 @@ import {
   PageBreak,
   type ISectionPropertiesOptions,
   type IStylesOptions,
+  type IParagraphStyleOptions,
   type IParagraphStylePropertiesOptions,
   ImageRun,
   type FileChild,
@@ -1331,32 +1332,63 @@ export const mdastToDocx = async (
     sections[sections.length - 1]!.push(...r);
   }
 
+  const paragraphStyles: IParagraphStyleOptions[] = [];
+
   const tocOptions: TocOptions | undefined =
     toc === true ? {} : toc || undefined;
   if (tocOptions) {
     const { title: tocTitle, depth = 3 } = tocOptions;
     const first = sections[0]!;
+    // Prepend from the last to the first
+    if (first.length) {
+      // The next section break already starts a new page
+      first.unshift(new Paragraph({ children: [new PageBreak()] }));
+    }
     first.unshift(
-      ...(tocTitle
-        ? [
-            docxParagraph(
-              {
-                style: TOC_HEADING_STYLE_ID,
-                children: ctx.render([
-                  { type: "text", value: tocTitle },
-                ]) as ParagraphChild[],
-              },
-              ctx,
-            ),
-          ]
-        : []),
       new TableOfContents(undefined, {
         headingStyleRange: `1-${depth}`,
         hyperlink: true,
       }),
-      // The next section break already starts a new page
-      ...(first.length ? [new Paragraph({ children: [new PageBreak()] })] : []),
     );
+    if (tocTitle) {
+      first.unshift(
+        docxParagraph(
+          {
+            style: TOC_HEADING_STYLE_ID,
+            children: ctx.render([
+              { type: "text", value: tocTitle },
+            ]) as ParagraphChild[],
+          },
+          ctx,
+        ),
+      );
+      if (
+        !styles?.paragraphStyles?.some((s) => s.id === TOC_HEADING_STYLE_ID)
+      ) {
+        // Word's built-in "TOC Heading" style.
+        // Outline level 9 (body text) keeps it out of the navigation pane.
+        paragraphStyles.push({
+          id: TOC_HEADING_STYLE_ID,
+          name: "TOC Heading",
+          basedOn: "Heading1",
+          paragraph: { outlineLevel: 9 },
+        });
+      }
+    }
+  }
+
+  if (hasBlockquote) {
+    // Word's built-in "Quote" style.
+    paragraphStyles.push({
+      id: QUOTE_STYLE_ID,
+      name: "Quote",
+      basedOn: "Normal",
+      next: "Normal",
+      quickFormat: true,
+      paragraph: {
+        indent: { left: QUOTE_INDENT, right: QUOTE_INDENT },
+      },
+    });
   }
 
   const orderedLevels = numberingLevels(
@@ -1414,36 +1446,7 @@ export const mdastToDocx = async (
           heading5: { paragraph: { keepNext: true, outlineLevel: 4 } },
           heading6: { paragraph: { keepNext: true, outlineLevel: 5 } },
         },
-        paragraphStyles: [
-          // Word's built-in "TOC Heading" style.
-          // Outline level 9 (body text) keeps it out of the navigation pane.
-          ...(tocOptions?.title &&
-          !styles?.paragraphStyles?.some((s) => s.id === TOC_HEADING_STYLE_ID)
-            ? [
-                {
-                  id: TOC_HEADING_STYLE_ID,
-                  name: "TOC Heading",
-                  basedOn: "Heading1",
-                  paragraph: { outlineLevel: 9 },
-                },
-              ]
-            : []),
-          // Word's built-in "Quote" style.
-          ...(hasBlockquote
-            ? [
-                {
-                  id: QUOTE_STYLE_ID,
-                  name: "Quote",
-                  basedOn: "Normal",
-                  next: "Normal",
-                  quickFormat: true,
-                  paragraph: {
-                    indent: { left: QUOTE_INDENT, right: QUOTE_INDENT },
-                  },
-                },
-              ]
-            : []),
-        ],
+        paragraphStyles,
       },
       styles || {},
     ),
