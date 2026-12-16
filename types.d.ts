@@ -40,8 +40,8 @@ export type ListContext = Readonly<{
     }>;
 }>;
 export type FootnoteRegistry = {
-    id: (id: string) => number;
-    set: (id: number, children: (Paragraph | Table)[]) => void;
+    number: (identifier: string) => number | undefined;
+    add: (identifier: string) => number[];
 };
 export type ThematicBreakType = "page" | "section" | "line";
 export type WarnFn = (reason: string, node?: mdast.Nodes) => void;
