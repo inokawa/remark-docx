@@ -4735,7 +4735,7 @@ exports[`e2e > break with cover 1`] = `
                 xml:space="preserve"
               >PAGEREF _Toc1 \\h</w:instrText><w:fldChar
                 w:fldCharType="separate"
-              /><w:t xml:space="preserve">3</w:t><w:fldChar
+              /><w:t xml:space="preserve">2</w:t><w:fldChar
                 w:fldCharType="end"
               /></w:r></w:hyperlink></w:p><w:p><w:r><w:fldChar
               w:fldCharType="end"
@@ -4770,6 +4770,7 @@ exports[`e2e > break with cover 1`] = `
         w:footer="708"
         w:gutter="0"
       /><w:lnNumType w:countBy="1" w:restart="continuous" /><w:pgNumType
+        w:start="1"
       /><w:cols w:num="2" /><w:docGrid
         w:linePitch="360"
       /></w:sectPr></w:body></w:document>
