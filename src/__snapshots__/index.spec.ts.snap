@@ -17960,7 +17960,51 @@ exports[`e2e > link 1`] = `
             xml:space="preserve"
           >mailto:foobarbaz</w:t></w:r></w:hyperlink><w:r><w:t
           xml:space="preserve"
-        >.</w:t></w:r></w:p><w:sectPr><w:pgSz
+        >.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >This is </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >link with </w:t></w:r><w:r><w:rPr><w:rStyle
+              w:val="Hyperlink"
+            /></w:rPr><w:t
+            xml:space="preserve"
+          >https://example.com</w:t></w:r><w:r><w:rPr><w:rStyle
+              w:val="Hyperlink"
+            /></w:rPr><w:t
+            xml:space="preserve"
+          > in it</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        >.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >This is </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >link with https://example.com and </w:t></w:r><w:r><w:rPr><w:rStyle
+              w:val="Hyperlink"
+            /><w:u w:val="single" /></w:rPr><w:t
+            xml:space="preserve"
+          >HTML</w:t></w:r><w:r><w:rPr><w:rStyle
+              w:val="Hyperlink"
+            /></w:rPr><w:t
+            xml:space="preserve"
+          > in it</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        > and </w:t></w:r><w:r><w:rPr><w:u w:val="single" /></w:rPr><w:t
+          xml:space="preserve"
+        >HTML</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > with </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >link with https://example.com in it</w:t></w:r></w:hyperlink><w:r
+      ><w:t xml:space="preserve">.</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"
         w:h="16838"
         w:orient="portrait"

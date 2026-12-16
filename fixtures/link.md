@@ -14,5 +14,9 @@ Titles with <u>HTML</u> of [link](https://example.com "A & \"B\""), [header](#he
 
 This is autolink <https://github.com/> and <mailto:foobarbaz>.
 
+This is [link with <https://example.com> in it](https://github.com/).
+
+This is [link with <https://example.com> and <u>HTML</u> in it](https://github.com/) and <u>HTML</u> with [link with <https://example.com> in it](https://github.com/).
+
 [test-link]: https://example.com
 [titled-link]: https://example.com "reference-title"
