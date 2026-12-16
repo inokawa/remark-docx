@@ -4,7 +4,7 @@
 
 # Interface: DocxOptions
 
-Defined in: [src/mdast-util-to-docx.ts:127](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L127)
+Defined in: [src/mdast-util-to-docx.ts:127](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L127)
 
 ## Extends
 
@@ -16,7 +16,7 @@ Defined in: [src/mdast-util-to-docx.ts:127](https://github.com/inokawa/remark-do
 
 > `optional` **size?**: `object`
 
-Defined in: [src/mdast-util-to-docx.ts:141](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L141)
+Defined in: [src/mdast-util-to-docx.ts:141](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L141)
 
 Page size defined in twip (1 twip == 1/1440 inch) or with a unit.
 
@@ -38,7 +38,7 @@ A4 (sectionPageSizeDefaults)
 
 > `optional` **margin?**: `object`
 
-Defined in: [src/mdast-util-to-docx.ts:146](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L146)
+Defined in: [src/mdast-util-to-docx.ts:146](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L146)
 
 Page margin defined in twip (1 twip == 1/1440 inch) or with a unit.
 
@@ -136,7 +136,7 @@ sectionMarginDefaults
 
 > `optional` **orientation?**: `"portrait"` \| `"landscape"`
 
-Defined in: [src/mdast-util-to-docx.ts:187](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L187)
+Defined in: [src/mdast-util-to-docx.ts:187](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L187)
 
 Page orientation.
 
@@ -152,7 +152,7 @@ Page orientation.
 
 > `optional` **columns?**: `number`
 
-Defined in: [src/mdast-util-to-docx.ts:192](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L192)
+Defined in: [src/mdast-util-to-docx.ts:192](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L192)
 
 Number of page columns.
 
@@ -168,7 +168,7 @@ Number of page columns.
 
 > `optional` **spacing?**: `Length`
 
-Defined in: [src/mdast-util-to-docx.ts:197](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L197)
+Defined in: [src/mdast-util-to-docx.ts:197](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L197)
 
 Spacing after Paragraphs in twip (1 twip == 1/1440 inch) or with a unit.
 
@@ -184,7 +184,7 @@ Spacing after Paragraphs in twip (1 twip == 1/1440 inch) or with a unit.
 
 > `optional` **direction?**: `"ltr"` \| `"rtl"` \| `"vertical"`
 
-Defined in: [src/mdast-util-to-docx.ts:202](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L202)
+Defined in: [src/mdast-util-to-docx.ts:202](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L202)
 
 Direction of texts.
 
@@ -200,7 +200,7 @@ Direction of texts.
 
 > `optional` **orderedListFormat?**: `ListFormat`[]
 
-Defined in: [src/mdast-util-to-docx.ts:207](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L207)
+Defined in: [src/mdast-util-to-docx.ts:207](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L207)
 
 An option to override the text format of ordered list.
 See https://docx.js.org/#/usage/numbering?id=level-options for more details.
@@ -211,7 +211,7 @@ See https://docx.js.org/#/usage/numbering?id=level-options for more details.
 
 > `optional` **thematicBreak?**: `ThematicBreakType`
 
-Defined in: [src/mdast-util-to-docx.ts:216](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L216)
+Defined in: [src/mdast-util-to-docx.ts:216](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L216)
 
 An option to select how thematicBreak works.
 
@@ -227,13 +227,25 @@ An option to select how thematicBreak works.
 
 ***
 
+### cover?
+
+> `optional` **cover?**: `boolean`
+
+Defined in: [src/mdast-util-to-docx.ts:222](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L222)
+
+Treat the contents before the first thematicBreak as a cover page.
+The next page starts after it, with the table of contents if `toc` is set. `pageNumbers`, `lineNumbers` and `columns` are not applied to it.
+Its h1 is in the Title style of Word, which is not listed in the table of contents.
+
+***
+
 ### toc?
 
 > `optional` **toc?**: `boolean` \| `TocOptions`
 
-Defined in: [src/mdast-util-to-docx.ts:221](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L221)
+Defined in: [src/mdast-util-to-docx.ts:227](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L227)
 
-Insert a table of contents generated from headings at the beginning of the document.
+Insert a table of contents generated from headings at the beginning of the document, or after the cover page.
 Its page numbers are written with `estimatePageNumbers` of `docx/layout`. See https://docx.js.org/#/usage/table-of-contents for details.
 
 ***
@@ -242,7 +254,7 @@ Its page numbers are written with `estimatePageNumbers` of `docx/layout`. See ht
 
 > `optional` **pageNumbers?**: `boolean`
 
-Defined in: [src/mdast-util-to-docx.ts:225](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L225)
+Defined in: [src/mdast-util-to-docx.ts:231](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L231)
 
 Show the current page number in a centered footer.
 
@@ -252,7 +264,7 @@ Show the current page number in a centered footer.
 
 > `optional` **lineNumbers?**: `boolean`
 
-Defined in: [src/mdast-util-to-docx.ts:229](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L229)
+Defined in: [src/mdast-util-to-docx.ts:235](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L235)
 
 Show line numbers in the margin, continuously through the document.
 
@@ -262,7 +274,7 @@ Show line numbers in the margin, continuously through the document.
 
 > `optional` **protection?**: `object`
 
-Defined in: [src/mdast-util-to-docx.ts:234](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L234)
+Defined in: [src/mdast-util-to-docx.ts:240](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L240)
 
 Limit what people can change in Word.
 See https://docx.js.org/#/usage/document-protection for details.
@@ -281,7 +293,7 @@ See https://docx.js.org/#/usage/document-protection for details.
 
 > `optional` **image?**: `boolean` \| [`ImageOptions`](ImageOptions.md)
 
-Defined in: [src/mdast-util-to-docx.ts:243](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L243)
+Defined in: [src/mdast-util-to-docx.ts:249](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L249)
 
 Embed images of `image` / `imageReference` nodes and of html. `png`, `jpg`, `gif`, `bmp` and `svg` are supported.
 Images are not embedded if not set.
@@ -292,7 +304,7 @@ Images are not embedded if not set.
 
 > `optional` **plugins?**: [`RemarkDocxPlugin`](../type-aliases/RemarkDocxPlugin.md)[]
 
-Defined in: [src/mdast-util-to-docx.ts:247](https://github.com/inokawa/remark-docx/blob/c6456214624f7d3caa218a81a2a50eda58b65cec/src/mdast-util-to-docx.ts#L247)
+Defined in: [src/mdast-util-to-docx.ts:253](https://github.com/inokawa/remark-docx/blob/02356e269ba944d55122d8316bd000e5659cdab5/src/mdast-util-to-docx.ts#L253)
 
 Plugins to customize how mdast nodes are compiled.
 
@@ -302,7 +314,7 @@ Plugins to customize how mdast nodes are compiled.
 
 > `readonly` `optional` **title?**: `string`
 
-Defined in: node\_modules/docx/dist/index.d.ts:7575
+Defined in: node\_modules/docx/dist/index.d.ts:7584
 
 #### Inherited from
 
@@ -314,7 +326,7 @@ Defined in: node\_modules/docx/dist/index.d.ts:7575
 
 > `readonly` `optional` **subject?**: `string`
 
-Defined in: node\_modules/docx/dist/index.d.ts:7576
+Defined in: node\_modules/docx/dist/index.d.ts:7585
 
 #### Inherited from
 
@@ -326,7 +338,7 @@ Defined in: node\_modules/docx/dist/index.d.ts:7576
 
 > `readonly` `optional` **creator?**: `string`
 
-Defined in: node\_modules/docx/dist/index.d.ts:7577
+Defined in: node\_modules/docx/dist/index.d.ts:7586
 
 #### Inherited from
 
@@ -338,7 +350,7 @@ Defined in: node\_modules/docx/dist/index.d.ts:7577
 
 > `readonly` `optional` **keywords?**: `string`
 
-Defined in: node\_modules/docx/dist/index.d.ts:7578
+Defined in: node\_modules/docx/dist/index.d.ts:7587
 
 #### Inherited from
 
@@ -350,7 +362,7 @@ Defined in: node\_modules/docx/dist/index.d.ts:7578
 
 > `readonly` `optional` **description?**: `string`
 
-Defined in: node\_modules/docx/dist/index.d.ts:7579
+Defined in: node\_modules/docx/dist/index.d.ts:7588
 
 #### Inherited from
 
@@ -362,7 +374,7 @@ Defined in: node\_modules/docx/dist/index.d.ts:7579
 
 > `readonly` `optional` **styles?**: `IStylesOptions`
 
-Defined in: node\_modules/docx/dist/index.d.ts:7583
+Defined in: node\_modules/docx/dist/index.d.ts:7592
 
 #### Inherited from
 
@@ -374,7 +386,7 @@ Defined in: node\_modules/docx/dist/index.d.ts:7583
 
 > `readonly` `optional` **background?**: `IDocumentBackgroundOptions`
 
-Defined in: node\_modules/docx/dist/index.d.ts:7592
+Defined in: node\_modules/docx/dist/index.d.ts:7597
 
 #### Inherited from
 
