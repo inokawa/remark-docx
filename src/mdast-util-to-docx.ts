@@ -798,7 +798,8 @@ const buildBreak: NodeBuilder<"break"> = () => {
 
 const buildLink: NodeBuilder<"link"> = ({ children, url, title }, ctx) => {
   if (ctx.style.link) {
-    // remark-parse nests autolinks in links, but hyperlinks can't be nested
+    // remark-parse nests autolinks in links
+    // https://spec.commonmark.org/0.31.2/#links
     return ctx.render(children);
   }
   const linkCtx: Context = { ...ctx, style: { ...ctx.style, link: true } };
@@ -996,8 +997,8 @@ export const mdastToDocx = async (
   };
   const definition = definitions(node);
 
-  // Bookmark headings referenced by links. Word bookmark names are stricter
-  // than GitHub-style slugs, so generate them.
+  // Slugs can't always be bookmark names in Word, so generate them
+  // https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/da8b8f59-2af1-49d9-8553-f0c1ff2fb18d
   const slugger = new GithubSlugger();
   // Slugs are unique, so headings can be keyed by them
   const headings = new Map<string, mdast.Heading>();
@@ -1147,8 +1148,8 @@ export const mdastToDocx = async (
     }
   }
   for (const [url, fragment] of fragments) {
-    // Like HTML, `#` and `#top` go to the top unless a heading has that slug.
-    // `_top` is Word's reserved bookmark for the beginning of the document.
+    // https://html.spec.whatwg.org/multipage/browsing-the-web.html#select-the-indicated-part
+    // `_top` is Word's reserved bookmark for the top of the document
     const heading = headings.get(fragment);
     const anchor = heading
       ? bookmarks.get(heading)
@@ -1429,7 +1430,7 @@ export const mdastToDocx = async (
     column: columns ? { count: columns } : undefined,
     lineNumbers: lineNumbers
       ? {
-          // Word shows no line numbers with countBy 0
+          // https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/c4252e13-48d2-4ac9-9fb5-3b276d02be30
           countBy: 1,
           restart: LineNumberRestartFormat.CONTINUOUS,
         }
