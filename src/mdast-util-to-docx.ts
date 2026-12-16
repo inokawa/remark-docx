@@ -32,6 +32,7 @@ import {
   ImageRun,
   type FileChild,
   type ParagraphChild,
+  SimpleField,
   Math as DocxMath,
   TableOfContents,
 } from "docx";
@@ -42,7 +43,7 @@ import type { VFile } from "vfile";
 import type { ToPngFn } from "./shared.js";
 import { imageSize } from "image-size";
 import { definitions } from "mdast-util-definitions";
-import { visit } from "unist-util-visit";
+import { SKIP, visit } from "unist-util-visit";
 import GithubSlugger from "github-slugger";
 import { toString } from "mdast-util-to-string";
 import type {
@@ -65,6 +66,7 @@ const HYPERLINK_STYLE_ID = "Hyperlink";
 const TOC_HEADING_STYLE_ID = "TOCHeading";
 const QUOTE_STYLE_ID = "Quote";
 const FOOTNOTE_TEXT_STYLE_ID = "FootnoteText";
+const FOOTNOTE_REFERENCE_STYLE_ID = "FootnoteReference";
 
 const COLUMN_SPACE = 720;
 /** Left and right margins of cells in the default table style of docx.js */
@@ -724,10 +726,10 @@ const buildMath: NodeBuilder<"math"> = (node, ctx) => {
   );
 };
 
-const buildFootnoteDefinition: NodeBuilder<"footnoteDefinition"> = (
-  { children, identifier },
-  ctx,
-) => {
+const buildFootnote = (
+  { children }: mdast.FootnoteDefinition,
+  ctx: Context,
+): (Paragraph | Table)[] => {
   const noteCtx: Context = {
     ...ctx,
     inFootnote: true,
@@ -745,8 +747,7 @@ const buildFootnoteDefinition: NodeBuilder<"footnoteDefinition"> = (
   if (!(contents.at(-1) instanceof Paragraph)) {
     contents.push(docxParagraph({}, noteCtx));
   }
-  ctx.footnote.set(ctx.footnote.id(identifier), contents);
-  return null;
+  return contents;
 };
 
 const buildText: NodeBuilder<"text"> = ({ value }, { style, rtl }) => {
@@ -885,7 +886,31 @@ const buildFootnoteReference: NodeBuilder<"footnoteReference"> = (
   { identifier },
   ctx,
 ) => {
-  return new FootnoteReferenceRun(ctx.footnote.id(identifier));
+  const number = ctx.footnote.number(identifier);
+  if (number != null) {
+    // For multiple references to the same footnote
+    // https://support.microsoft.com/en-us/word/field-codes-noteref-field
+    return new SimpleField(
+      // \h makes it a link, which can't be nested
+      `NOTEREF _md_footnote_${number} \\f${ctx.style.link ? "" : " \\h"}`,
+      // HACK: docx.js passes this to TextRun, so it accepts the style at runtime
+      {
+        text: String(number),
+        style: FOOTNOTE_REFERENCE_STYLE_ID,
+      } as unknown as string,
+    );
+  }
+  if (ctx.inFootnote) {
+    // Word can't have footnotes in footnotes
+    return null;
+  }
+  return ctx.footnote.add(identifier).map(
+    (n) =>
+      new Bookmark({
+        id: `_md_footnote_${n}`,
+        children: [new FootnoteReferenceRun(n)],
+      }),
+  );
 };
 
 const buildInlineMath: NodeBuilder<"inlineMath"> = (node, ctx) => {
@@ -907,7 +932,7 @@ const defaultBuilders: NodeBuilders = {
   html: buildHtml,
   code: buildCode,
   definition: noop,
-  footnoteDefinition: buildFootnoteDefinition,
+  footnoteDefinition: noop,
   text: buildText,
   emphasis: buildEmphasis,
   strong: buildStrong,
@@ -1005,6 +1030,7 @@ export const mdastToDocx = async (
   const fragments = new Map<string, string>();
   let hasBlockquote = false;
   const imageUrls = new Map<string, mdast.Nodes>();
+  const footnoteDefinitions = new Map<string, mdast.FootnoteDefinition>();
   const inlineHtml = new Map<mdast.Html, readonly mdast.RootContent[]>();
   // Children with inline html joined, keyed by the original children
   const joinedChildren = new WeakMap<
@@ -1015,6 +1041,12 @@ export const mdastToDocx = async (
     switch (n.type) {
       case "blockquote":
         hasBlockquote = true;
+        break;
+      case "footnoteDefinition":
+        // The first definition takes precedence, like in HTML
+        if (!footnoteDefinitions.has(n.identifier)) {
+          footnoteDefinitions.set(n.identifier, n);
+        }
         break;
       case "heading": {
         // Like GitHub, slug the rendered text
@@ -1137,6 +1169,14 @@ export const mdastToDocx = async (
       flush();
       joinedChildren.set(n.children, results);
     }
+  });
+
+  const footnotesInBody = new Set<string>();
+  visit(node, (n) => {
+    if (n.type === "footnoteReference") {
+      footnotesInBody.add(n.identifier);
+    }
+    return n.type === "footnoteDefinition" ? SKIP : undefined;
   });
 
   const referenced = new Set(fragments.values());
@@ -1269,8 +1309,7 @@ export const mdastToDocx = async (
   const columnCount = columns || 1;
 
   // Numbered in the order of rendering
-  const footnoteIds = new Map<string, number>();
-  const footnotes: { [id: number]: { children: (Paragraph | Table)[] } } = {};
+  const footnoteNumbers = new Map<string, number>();
   // Start numbers and the numbers of the last item by level, keyed by ordered list references
   const numberings = new Map<
     string,
@@ -1296,15 +1335,21 @@ export const mdastToDocx = async (
     definition,
     images,
     footnote: {
-      id: (identifier) => {
-        let id = footnoteIds.get(identifier);
-        if (id == null) {
-          footnoteIds.set(identifier, (id = footnoteIds.size + 1));
+      number: (identifier) => footnoteNumbers.get(identifier),
+      add(identifier) {
+        const definition = footnoteDefinitions.get(identifier);
+        if (!definition || footnoteNumbers.has(identifier)) {
+          return [];
         }
-        return id;
-      },
-      set: (id, children) => {
-        footnotes[id] = { children };
+        const numbers = [footnoteNumbers.size + 1];
+        footnoteNumbers.set(identifier, numbers[0]!);
+        visit(definition, "footnoteReference", (n) => {
+          // Footnotes referenced only from footnotes have no other place in the body
+          if (!footnotesInBody.has(n.identifier)) {
+            numbers.push(...this.add(n.identifier));
+          }
+        });
+        return numbers;
       },
     },
     orderedId: (numbers, id) => {
@@ -1357,6 +1402,14 @@ export const mdastToDocx = async (
       continue;
     }
     sections[sections.length - 1]!.push(...r);
+  }
+
+  // Rendered after the body, as they may refer to any footnote in it
+  const footnotes: { [id: number]: { children: (Paragraph | Table)[] } } = {};
+  for (const [identifier, number] of footnoteNumbers) {
+    footnotes[number] = {
+      children: buildFootnote(footnoteDefinitions.get(identifier)!, ctx),
+    };
   }
 
   const paragraphStyles: IParagraphStyleOptions[] = [];

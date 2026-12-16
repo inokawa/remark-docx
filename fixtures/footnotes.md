@@ -35,6 +35,10 @@ Table between paragraphs[^table], only a table[^table-only] and HTML table[^tabl
 
 No content[^empty].
 
+### Repeated and Nested References
+
+Again[^1], again in a [link[^1]](https://example.com) and from a footnote[^refer].
+
 [^1]: Footnote definition.
 
 [^note-2]: String identifier with dashes.
@@ -89,3 +93,9 @@ No content[^empty].
     <table><tr><td>a</td></tr></table>
 
 [^empty]:
+
+[^refer]: Refers to a footnote in the body[^1], itself[^refer] and one only in footnotes[^nested].
+
+[^nested]: Referenced only from a footnote.
+
+[^1]: Duplicate definition, which is ignored.

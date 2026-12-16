@@ -9470,26 +9470,44 @@ exports[`e2e > footnotes 1`] = `
           xml:space="preserve"
         >Footnotes</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >This is footnote</w:t></w:r><w:r><w:rPr><w:rStyle
+        >This is footnote</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_1"
+        w:id="1"
+      /><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="1" /></w:r><w:r><w:t
-          xml:space="preserve"
-        >.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          /></w:rPr><w:footnoteReference w:id="1" /></w:r><w:bookmarkEnd
+        w:id="1"
+      /><w:r><w:t xml:space="preserve">.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading2"
-        /></w:pPr><w:r><w:t xml:space="preserve">Footnotes</w:t></w:r><w:r
-      ><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:footnoteReference
-          w:id="2"
-        /></w:r></w:p><w:p><w:r><w:t
+        /></w:pPr><w:r><w:t
           xml:space="preserve"
-        >Here is footnotes</w:t></w:r><w:r><w:rPr><w:rStyle
+        >Footnotes</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_2"
+        w:id="2"
+      /><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="3" /></w:r><w:r><w:rPr><w:rStyle
-            w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="4" /></w:r><w:r><w:rPr><w:rStyle
-            w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="5" /></w:r><w:r><w:t
+          /></w:rPr><w:footnoteReference w:id="2" /></w:r><w:bookmarkEnd
+        w:id="2"
+      /></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+        >Here is footnotes</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_3"
+        w:id="3"
+      /><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteReference w:id="3" /></w:r><w:bookmarkEnd
+        w:id="3"
+      /><w:bookmarkStart w:name="_md_footnote_4" w:id="4" /><w:r><w:rPr
+        ><w:rStyle w:val="FootnoteReference" /></w:rPr><w:footnoteReference
+          w:id="4"
+        /></w:r><w:bookmarkEnd w:id="4" /><w:bookmarkStart
+        w:name="_md_footnote_5"
+        w:id="5"
+      /><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteReference w:id="5" /></w:r><w:bookmarkEnd
+        w:id="5"
+      /><w:r><w:t xml:space="preserve">.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading3"
         /></w:pPr><w:r><w:t
           xml:space="preserve"
@@ -9499,32 +9517,49 @@ exports[`e2e > footnotes 1`] = `
             w:val="2"
           /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:t
           xml:space="preserve"
-        >List item</w:t></w:r><w:r><w:rPr><w:rStyle
+        >List item</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_6"
+        w:id="6"
+      /><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="6" /></w:r></w:p><w:p><w:pPr
-      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="1" /><w:numId
-            w:val="2"
-          /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:t
-          xml:space="preserve"
-        >Nested item</w:t></w:r><w:r><w:rPr><w:rStyle
+          /></w:rPr><w:footnoteReference w:id="6" /></w:r><w:bookmarkEnd
+        w:id="6"
+      /></w:p><w:p><w:pPr><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl
+            w:val="1"
+          /><w:numId w:val="2" /></w:numPr><w:contextualSpacing /></w:pPr><w:r
+      ><w:t xml:space="preserve">Nested item</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_7"
+        w:id="7"
+      /><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="7" /></w:r></w:p><w:p><w:pPr
-      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="0" /><w:numId
-            w:val="3"
-          /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:t
-          xml:space="preserve"
-        >Ordered list</w:t></w:r><w:r><w:rPr><w:rStyle
+          /></w:rPr><w:footnoteReference w:id="7" /></w:r><w:bookmarkEnd
+        w:id="7"
+      /></w:p><w:p><w:pPr><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl
+            w:val="0"
+          /><w:numId w:val="3" /></w:numPr><w:contextualSpacing /></w:pPr><w:r
+      ><w:t xml:space="preserve">Ordered list</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_8"
+        w:id="8"
+      /><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="8" /></w:r></w:p><w:p><w:pPr
-      ><w:pStyle w:val="Heading3" /></w:pPr><w:r><w:t
+          /></w:rPr><w:footnoteReference w:id="8" /></w:r><w:bookmarkEnd
+        w:id="8"
+      /></w:p><w:p><w:pPr><w:pStyle w:val="Heading3" /></w:pPr><w:r><w:t
           xml:space="preserve"
         >Footnotes in Blockquotes</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="Quote"
-        /></w:pPr><w:r><w:t xml:space="preserve">Blockquote</w:t></w:r><w:r
-      ><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:footnoteReference
-          w:id="9"
-        /></w:r><w:r><w:t xml:space="preserve">.</w:t></w:r></w:p><w:p><w:pPr
-      ><w:pStyle w:val="Heading3" /></w:pPr><w:r><w:t
+        /></w:pPr><w:r><w:t
+          xml:space="preserve"
+        >Blockquote</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_9"
+        w:id="9"
+      /><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteReference w:id="9" /></w:r><w:bookmarkEnd
+        w:id="9"
+      /><w:r><w:t xml:space="preserve">.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="Heading3"
+        /></w:pPr><w:r><w:t
           xml:space="preserve"
         >Footnotes in Links</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
@@ -9533,53 +9568,117 @@ exports[`e2e > footnotes 1`] = `
         r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
-          >link</w:t></w:r><w:r><w:rPr><w:rStyle
+          >link</w:t></w:r><w:bookmarkStart
+          w:name="_md_footnote_10"
+          w:id="10"
+        /><w:r><w:rPr><w:rStyle
               w:val="FootnoteReference"
-            /></w:rPr><w:footnoteReference w:id="10" /></w:r></w:hyperlink><w:r
-      ><w:t xml:space="preserve"> in the text.</w:t></w:r></w:p><w:p><w:pPr
-      ><w:pStyle w:val="Heading3" /></w:pPr><w:r><w:t
+            /></w:rPr><w:footnoteReference w:id="10" /></w:r><w:bookmarkEnd
+          w:id="10"
+        /></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        > in the text.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="Heading3"
+        /></w:pPr><w:r><w:t
           xml:space="preserve"
         >Complex Nested Footnotes</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
         >This is a </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
           xml:space="preserve"
-        >bold text</w:t></w:r><w:r><w:rPr><w:rStyle
+        >bold text</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_11"
+        w:id="11"
+      /><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="11" /></w:r><w:r><w:t
+          /></w:rPr><w:footnoteReference w:id="11" /></w:r><w:bookmarkEnd
+        w:id="11"
+      /><w:r><w:t xml:space="preserve"> and </w:t></w:r><w:r><w:rPr><w:i
+          /><w:iCs /></w:rPr><w:t
           xml:space="preserve"
-        > and </w:t></w:r><w:r><w:rPr><w:i /><w:iCs /></w:rPr><w:t
-          xml:space="preserve"
-        >italic</w:t></w:r><w:r><w:rPr><w:rStyle
+        >italic</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_12"
+        w:id="12"
+      /><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="12" /></w:r><w:r><w:t
-          xml:space="preserve"
-        >.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          /></w:rPr><w:footnoteReference w:id="12" /></w:r><w:bookmarkEnd
+        w:id="12"
+      /><w:r><w:t xml:space="preserve">.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading3"
         /></w:pPr><w:r><w:t
           xml:space="preserve"
         >Tables in Footnotes</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >Table between paragraphs</w:t></w:r><w:r><w:rPr><w:rStyle
+        >Table between paragraphs</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_13"
+        w:id="13"
+      /><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="13" /></w:r><w:r><w:t
+          /></w:rPr><w:footnoteReference w:id="13" /></w:r><w:bookmarkEnd
+        w:id="13"
+      /><w:r><w:t
           xml:space="preserve"
-        >, only a table</w:t></w:r><w:r><w:rPr><w:rStyle
+        >, only a table</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_14"
+        w:id="14"
+      /><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="14" /></w:r><w:r><w:t
+          /></w:rPr><w:footnoteReference w:id="14" /></w:r><w:bookmarkEnd
+        w:id="14"
+      /><w:r><w:t
           xml:space="preserve"
-        > and HTML table</w:t></w:r><w:r><w:rPr><w:rStyle
+        > and HTML table</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_15"
+        w:id="15"
+      /><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="15" /></w:r><w:r><w:t
-          xml:space="preserve"
-        >.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          /></w:rPr><w:footnoteReference w:id="15" /></w:r><w:bookmarkEnd
+        w:id="15"
+      /><w:r><w:t xml:space="preserve">.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading3"
         /></w:pPr><w:r><w:t
           xml:space="preserve"
         >Empty Footnotes</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >No content</w:t></w:r><w:r><w:rPr><w:rStyle
+        >No content</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_16"
+        w:id="16"
+      /><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="16" /></w:r><w:r><w:t
+          /></w:rPr><w:footnoteReference w:id="16" /></w:r><w:bookmarkEnd
+        w:id="16"
+      /><w:r><w:t xml:space="preserve">.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="Heading3"
+        /></w:pPr><w:r><w:t
+          xml:space="preserve"
+        >Repeated and Nested References</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >Again</w:t></w:r><w:fldSimple
+        w:instr="NOTEREF _md_footnote_3 \\f \\h"
+      ><w:r><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:t
+            xml:space="preserve"
+          >3</w:t></w:r></w:fldSimple><w:r><w:t
+          xml:space="preserve"
+        >, again in a </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >link</w:t></w:r><w:fldSimple w:instr="NOTEREF _md_footnote_3 \\f"><w:r
+          ><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:t
+              xml:space="preserve"
+            >3</w:t></w:r></w:fldSimple></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        > and from a footnote</w:t></w:r><w:bookmarkStart
+        w:name="_md_footnote_17"
+        w:id="17"
+      /><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteReference w:id="17" /></w:r><w:bookmarkEnd
+        w:id="17"
+      /><w:bookmarkStart w:name="_md_footnote_18" w:id="18" /><w:r><w:rPr
+        ><w:rStyle w:val="FootnoteReference" /></w:rPr><w:footnoteReference
+          w:id="18"
+        /></w:r><w:bookmarkEnd w:id="18" /><w:r><w:t
           xml:space="preserve"
         >.</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"
@@ -10061,7 +10160,36 @@ exports[`e2e > footnotes 3`] = `
           w:val="FootnoteText"
         /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteRef /></w:r></w:p></w:footnote></w:footnotes>
+          /></w:rPr><w:footnoteRef /></w:r></w:p></w:footnote><w:footnote
+    w:id="17"
+  ><w:p><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        >Refers to a footnote in the body</w:t></w:r><w:fldSimple
+        w:instr="NOTEREF _md_footnote_3 \\f \\h"
+      ><w:r><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:t
+            xml:space="preserve"
+          >3</w:t></w:r></w:fldSimple><w:r><w:t
+          xml:space="preserve"
+        >, itself</w:t></w:r><w:fldSimple
+        w:instr="NOTEREF _md_footnote_17 \\f \\h"
+      ><w:r><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:t
+            xml:space="preserve"
+          >17</w:t></w:r></w:fldSimple><w:r><w:t
+          xml:space="preserve"
+        > and one only in footnotes</w:t></w:r><w:fldSimple
+        w:instr="NOTEREF _md_footnote_18 \\f \\h"
+      ><w:r><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:t
+            xml:space="preserve"
+          >18</w:t></w:r></w:fldSimple><w:r><w:t
+          xml:space="preserve"
+        >.</w:t></w:r></w:p></w:footnote><w:footnote w:id="18"><w:p><w:pPr
+      ><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        >Referenced only from a footnote.</w:t></w:r></w:p></w:footnote></w:footnotes>
 "
 `;
 
@@ -15090,18 +15218,22 @@ exports[`e2e > html 1`] = `
         r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
-          >link with footnote</w:t></w:r></w:hyperlink><w:r><w:rPr><w:rStyle
+          >link with footnote</w:t></w:r></w:hyperlink><w:bookmarkStart
+        w:name="_md_footnote_1"
+        w:id="2"
+      /><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="1" /></w:r><w:r><w:t
+          /></w:rPr><w:footnoteReference w:id="1" /></w:r><w:bookmarkEnd
+        w:id="2"
+      /><w:r><w:t xml:space="preserve"> in </w:t></w:r><w:r><w:t
           xml:space="preserve"
-        > in </w:t></w:r><w:r><w:t xml:space="preserve">it and</w:t></w:r><w:r
-      ><w:t xml:space="preserve"> “</w:t></w:r><w:r><w:br /><w:t
-          xml:space="preserve"
-        >quote with footnote</w:t></w:r><w:r><w:br /><w:t
-          xml:space="preserve"
-        >”</w:t></w:r><w:r><w:rPr><w:rStyle
-            w:val="FootnoteReference"
-          /></w:rPr><w:footnoteReference w:id="1" /></w:r><w:r><w:t
+        >it and</w:t></w:r><w:r><w:t xml:space="preserve"> “</w:t></w:r><w:r
+      ><w:br /><w:t xml:space="preserve">quote with footnote</w:t></w:r><w:r
+      ><w:br /><w:t xml:space="preserve">”</w:t></w:r><w:fldSimple
+        w:instr="NOTEREF _md_footnote_1 \\f \\h"
+      ><w:r><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:t
+            xml:space="preserve"
+          >1</w:t></w:r></w:fldSimple><w:r><w:t
           xml:space="preserve"
         >.</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
