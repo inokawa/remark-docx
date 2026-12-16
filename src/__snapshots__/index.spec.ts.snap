@@ -14777,26 +14777,26 @@ exports[`e2e > html 1`] = `
                 xml:space="preserve"
               >b</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t
           xml:space="preserve"
-        >Inline </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
-          xml:space="preserve"
-        >bold</w:t></w:r><w:r><w:t xml:space="preserve">, </w:t></w:r><w:r
+        >Inline</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r
       ><w:rPr><w:b /><w:bCs /></w:rPr><w:t
           xml:space="preserve"
-        >nested</w:t></w:r><w:r><w:t
+        >bold</w:t></w:r><w:r><w:t xml:space="preserve">,</w:t></w:r><w:r><w:t
           xml:space="preserve"
-        > span, x</w:t></w:r><w:r><w:rPr><w:vertAlign
+        > </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+          xml:space="preserve"
+        >nested</w:t></w:r><w:r><w:t xml:space="preserve"> span</w:t></w:r><w:r
+      ><w:t xml:space="preserve">, x</w:t></w:r><w:r><w:rPr><w:vertAlign
             w:val="superscript"
           /></w:rPr><w:t xml:space="preserve">2</w:t></w:r><w:r><w:t
           xml:space="preserve"
-        > and H</w:t></w:r><w:r><w:rPr><w:vertAlign
-            w:val="subscript"
-          /></w:rPr><w:t xml:space="preserve">2</w:t></w:r><w:r><w:t
+        > </w:t></w:r><w:r><w:t xml:space="preserve">and H</w:t></w:r><w:r
+      ><w:rPr><w:vertAlign w:val="subscript" /></w:rPr><w:t
           xml:space="preserve"
-        >O.</w:t></w:r></w:p><w:p><w:r><w:t
+        >2</w:t></w:r><w:r><w:t xml:space="preserve">O.</w:t></w:r></w:p><w:p
+    ><w:r><w:t xml:space="preserve">Break</w:t></w:r><w:r><w:br /></w:r><w:r
+      ><w:t xml:space="preserve">line and</w:t></w:r><w:r><w:t
           xml:space="preserve"
-        >Break</w:t></w:r><w:r><w:br /><w:t
-          xml:space="preserve"
-        >line and </w:t></w:r><w:hyperlink
+        > </w:t></w:r><w:hyperlink
         w:history="1"
         r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
@@ -14811,13 +14811,18 @@ exports[`e2e > html 1`] = `
           xml:space="preserve"
         >tags and</w:t></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
           xml:space="preserve"
-        >​ after</w:t></w:r><w:r><w:t
+        >​ after</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r
+      ><w:t xml:space="preserve">void.</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        > void.</w:t></w:r></w:p><w:p><w:r><w:t
+        >Self-closing</w:t></w:r><w:r><w:t
           xml:space="preserve"
-        >Self-closing non-void tag.</w:t></w:r></w:p><w:p><w:r><w:rPr><w:b
-          /><w:bCs /></w:rPr><w:t xml:space="preserve">Strong </w:t></w:r><w:r
-      ><w:rPr><w:b /><w:bCs /><w:i /><w:iCs /></w:rPr><w:t
+        > non-void </w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        >tag.</w:t></w:r></w:p><w:p><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+          xml:space="preserve"
+        >Strong</w:t></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /><w:i /><w:iCs /></w:rPr><w:t
           xml:space="preserve"
         >italic</w:t></w:r><w:r><w:t
           xml:space="preserve"
@@ -14826,22 +14831,71 @@ exports[`e2e > html 1`] = `
         r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
-          >link </w:t></w:r><w:r><w:rPr><w:rStyle w:val="Hyperlink" /><w:b
-            /><w:bCs /></w:rPr><w:t
+          >link</w:t></w:r><w:r><w:rPr><w:rStyle
+              w:val="Hyperlink"
+            /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+          ><w:rStyle w:val="Hyperlink" /><w:b /><w:bCs /></w:rPr><w:t
             xml:space="preserve"
           >bold</w:t></w:r></w:hyperlink><w:r><w:t
           xml:space="preserve"
         >.</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >Unclosed </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+        >Unclosed</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r
+      ><w:rPr><w:b /><w:bCs /></w:rPr><w:t
           xml:space="preserve"
         >tag and stray tag.</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >Mixed </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+        >Mixed</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r
+      ><w:rPr><w:b /><w:bCs /></w:rPr><w:t
           xml:space="preserve"
         >with markdown</w:t></w:r><w:r><w:t
           xml:space="preserve"
-        > content.</w:t></w:r></w:p><w:p><w:r><w:rPr><w:color
+        > </w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        >content.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >Overlapped</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r
+      ><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+          xml:space="preserve"
+        >bold </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /><w:i /><w:iCs
+          /></w:rPr><w:t xml:space="preserve">both</w:t></w:r><w:r><w:rPr><w:i
+          /><w:iCs /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:b /><w:bCs /><w:i /><w:iCs /></w:rPr><w:t
+          xml:space="preserve"
+        >italic</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r
+      ><w:rPr><w:b /><w:bCs /><w:u w:val="single" /></w:rPr><w:t
+          xml:space="preserve"
+        >strong</w:t></w:r><w:r><w:rPr><w:u w:val="single" /></w:rPr><w:t
+          xml:space="preserve"
+        > underline</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r
+      ><w:t xml:space="preserve">and</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:u w:val="single" /></w:rPr><w:t
+          xml:space="preserve"
+        >underline </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /><w:u
+            w:val="single"
+          /></w:rPr><w:t xml:space="preserve">strong</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        >.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >Spaces</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r
+      ><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+          xml:space="preserve"
+        >around </w:t></w:r><w:r><w:t xml:space="preserve">HTML</w:t></w:r><w:r
+      ><w:t xml:space="preserve"> </w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        >are collapsed,</w:t></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:br
+        /><w:t xml:space="preserve">also</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        >after line breaks</w:t></w:r><w:r><w:br /><w:t
+          xml:space="preserve"
+        /></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+          xml:space="preserve"
+        >like</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        >this</w:t></w:r><w:r><w:br /></w:r></w:p><w:p><w:r><w:rPr><w:color
             w:val="FF0000"
           /></w:rPr><w:t xml:space="preserve">Colored </w:t></w:r><w:r><w:rPr
         ><w:b /><w:bCs /><w:color w:val="FF0000" /></w:rPr><w:t
@@ -14852,29 +14906,215 @@ exports[`e2e > html 1`] = `
             w:val="lightGray"
           /></w:rPr><w:t xml:space="preserve">code</w:t></w:r><w:r><w:t
           xml:space="preserve"
-        >, </w:t></w:r><w:r><w:rPr><w:i /><w:iCs /><w:u
-            w:val="single"
-          /></w:rPr><w:t xml:space="preserve">underlined</w:t></w:r><w:r><w:rPr
-        ><w:u w:val="single" /></w:rPr><w:t
+        >,</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:i /><w:iCs /><w:u w:val="single" /></w:rPr><w:t
+          xml:space="preserve"
+        >underlined</w:t></w:r><w:r><w:rPr><w:u w:val="single" /></w:rPr><w:t
           xml:space="preserve"
         > </w:t></w:r><w:hyperlink w:history="1" w:anchor="md_heading_1"><w:r
         ><w:rPr><w:rStyle w:val="Hyperlink" /><w:u w:val="single" /></w:rPr><w:t
             xml:space="preserve"
           >link</w:t></w:r></w:hyperlink><w:r><w:t
           xml:space="preserve"
-        > and x</w:t></w:r><w:hyperlink
+        > </w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        >and x</w:t></w:r><w:hyperlink
         w:history="1"
         w:anchor="md_heading_1"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /><w:vertAlign
               w:val="superscript"
             /></w:rPr><w:t xml:space="preserve">1</w:t></w:r></w:hyperlink><w:r
-      ><w:t xml:space="preserve">.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="Quote"
-        /></w:pPr><w:r><w:t
+      ><w:t xml:space="preserve">.</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >quoted html</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="0" /><w:numId
+        >Images next to</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:u w:val="single" /></w:rPr><w:t
+          xml:space="preserve"
+        >HTML</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        >are the same as others </w:t></w:r><w:r><w:drawing><wp:inline
+            distT="0"
+            distB="0"
+            distL="0"
+            distR="0"
+          ><wp:extent cx="1143000" cy="952500" /><wp:effectExtent
+              t="0"
+              r="0"
+              b="0"
+              l="0"
+            /><wp:docPr id="1" name="" /><wp:cNvGraphicFramePr
+            ><a:graphicFrameLocks
+                xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+                noChangeAspect="1"
+              /></wp:cNvGraphicFramePr><a:graphic
+              xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            ><a:graphicData
+                uri="http://schemas.openxmlformats.org/drawingml/2006/picture"
+              ><pic:pic
+                  xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"
+                ><pic:nvPicPr><pic:cNvPr id="0" name="" descr="" /><pic:cNvPicPr
+                    ><a:picLocks
+                        noChangeAspect="1"
+                        noChangeArrowheads="1"
+                      /></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip
+                      r:embed="rId14"
+                      cstate="none"
+                    /><a:srcRect /><a:stretch><a:fillRect
+                      /></a:stretch></pic:blipFill><pic:spPr
+                    bwMode="auto"
+                  ><a:xfrm><a:off x="0" y="0" /><a:ext
+                        cx="1143000"
+                        cy="952500"
+                      /></a:xfrm><a:prstGeom prst="rect"><a:avLst
+                      /></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r><w:r
+      ><w:t xml:space="preserve">, and in</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:u w:val="single" /></w:rPr><w:t
+          xml:space="preserve"
+        >HTML </w:t></w:r><w:r><w:drawing><wp:inline
+            distT="0"
+            distB="0"
+            distL="0"
+            distR="0"
+          ><wp:extent cx="1143000" cy="952500" /><wp:effectExtent
+              t="0"
+              r="0"
+              b="0"
+              l="0"
+            /><wp:docPr
+              id="2"
+              name="image"
+              descr="image"
+            /><wp:cNvGraphicFramePr><a:graphicFrameLocks
+                xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+                noChangeAspect="1"
+              /></wp:cNvGraphicFramePr><a:graphic
+              xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            ><a:graphicData
+                uri="http://schemas.openxmlformats.org/drawingml/2006/picture"
+              ><pic:pic
+                  xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"
+                ><pic:nvPicPr><pic:cNvPr id="0" name="" descr="" /><pic:cNvPicPr
+                    ><a:picLocks
+                        noChangeAspect="1"
+                        noChangeArrowheads="1"
+                      /></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip
+                      r:embed="rId14"
+                      cstate="none"
+                    /><a:srcRect /><a:stretch><a:fillRect
+                      /></a:stretch></pic:blipFill><pic:spPr
+                    bwMode="auto"
+                  ><a:xfrm><a:off x="0" y="0" /><a:ext
+                        cx="1143000"
+                        cy="952500"
+                      /></a:xfrm><a:prstGeom prst="rect"><a:avLst
+                      /></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r><w:r
+      ><w:t xml:space="preserve"> </w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        >too.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >This is </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >link with </w:t></w:r><w:r><w:rPr><w:rStyle
+              w:val="Hyperlink"
+            /></w:rPr><w:t
+            xml:space="preserve"
+          >https://example.com</w:t></w:r><w:r><w:rPr><w:rStyle
+              w:val="Hyperlink"
+            /></w:rPr><w:t xml:space="preserve"> and</w:t></w:r><w:r><w:rPr
+          ><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          > </w:t></w:r><w:r><w:rPr><w:rStyle w:val="Hyperlink" /><w:u
+              w:val="single"
+            /></w:rPr><w:t xml:space="preserve">HTML</w:t></w:r><w:r><w:rPr
+          ><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          > </w:t></w:r><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >in it</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        > and</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:u w:val="single" /></w:rPr><w:t
+          xml:space="preserve"
+        >HTML</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        >with </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >link with </w:t></w:r><w:r><w:rPr><w:rStyle
+              w:val="Hyperlink"
+            /></w:rPr><w:t
+            xml:space="preserve"
+          >https://example.com</w:t></w:r><w:r><w:rPr><w:rStyle
+              w:val="Hyperlink"
+            /></w:rPr><w:t
+            xml:space="preserve"
+          > in it</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        >.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >This is</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /><w:u
+              w:val="single"
+            /></w:rPr><w:t
+            xml:space="preserve"
+          >link with https://example.com in HTML</w:t></w:r></w:hyperlink><w:r
+      ><w:t xml:space="preserve"> </w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        >and </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >link with</w:t></w:r><w:r><w:rPr><w:rStyle
+              w:val="Hyperlink"
+            /></w:rPr><w:t
+            xml:space="preserve"
+          > HTML link</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        >.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >This is</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >link with footnote</w:t></w:r></w:hyperlink><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteReference w:id="1" /></w:r><w:r><w:t
+          xml:space="preserve"
+        > in </w:t></w:r><w:r><w:t xml:space="preserve">it and</w:t></w:r><w:r
+      ><w:t xml:space="preserve"> “</w:t></w:r><w:r><w:br /><w:t
+          xml:space="preserve"
+        >quote with footnote</w:t></w:r><w:r><w:br /><w:t
+          xml:space="preserve"
+        >”</w:t></w:r><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteReference w:id="1" /></w:r><w:r><w:t
+          xml:space="preserve"
+        >.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >Blocks</w:t></w:r><w:r><w:br /><w:t
+          xml:space="preserve"
+        >in paragraph</w:t></w:r><w:r><w:br /></w:r><w:r><w:t
+          xml:space="preserve"
+        >and</w:t></w:r><w:r><w:t xml:space="preserve"> “</w:t></w:r><w:r><w:br
+        /><w:t xml:space="preserve">unclosed</w:t></w:r><w:r><w:br /><w:t
+          xml:space="preserve"
+        >”</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Quote" /></w:pPr><w:r
+      ><w:t xml:space="preserve">quoted html</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="0" /><w:numId
             w:val="2"
           /></w:numPr></w:pPr><w:r><w:t
           xml:space="preserve"
@@ -14884,7 +15124,8 @@ exports[`e2e > html 1`] = `
             w:val="2"
           /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:t
           xml:space="preserve"
-        >item </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+        >item</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:b /><w:bCs /></w:rPr><w:t
           xml:space="preserve"
         >bold</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
           w:type="auto"
@@ -14924,7 +15165,21 @@ exports[`e2e > html 1`] = `
               w:w="4513"
             /></w:tcPr><w:p><w:r><w:rPr><w:i /><w:iCs /></w:rPr><w:t
                 xml:space="preserve"
-              >d</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:sectPr><w:pgSz
+              >d</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:tcPr><w:tcW
+              w:type="dxa"
+              w:w="4513"
+            /></w:tcPr><w:p><w:r><w:t
+                xml:space="preserve"
+              >e</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
+              w:type="dxa"
+              w:w="4513"
+            /></w:tcPr><w:p><w:r><w:t
+                xml:space="preserve"
+              >Items:</w:t></w:r><w:r><w:br /><w:t
+                xml:space="preserve"
+              >f</w:t></w:r><w:r><w:br /><w:t
+                xml:space="preserve"
+              >g</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:sectPr><w:pgSz
         w:w="11906"
         w:h="16838"
         w:orient="portrait"
@@ -15198,7 +15453,13 @@ exports[`e2e > html 3`] = `
         /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:continuationSeparator
-        /></w:r></w:p></w:footnote></w:footnotes>
+        /></w:r></w:p></w:footnote><w:footnote w:id="1"><w:p><w:pPr><w:pStyle
+          w:val="FootnoteText"
+        /></w:pPr><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        >footnote</w:t></w:r></w:p></w:footnote></w:footnotes>
 "
 `;
 
@@ -17916,11 +18177,12 @@ exports[`e2e > link 1`] = `
           xml:space="preserve"
         >.</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >Titles with </w:t></w:r><w:r><w:rPr><w:u w:val="single" /></w:rPr><w:t
+        >Titles with</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r
+      ><w:rPr><w:u w:val="single" /></w:rPr><w:t
           xml:space="preserve"
-        >HTML</w:t></w:r><w:r><w:t
+        >HTML</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:t
           xml:space="preserve"
-        > of </w:t></w:r><w:hyperlink
+        >of </w:t></w:r><w:hyperlink
         w:history="1"
         r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
         w:tooltip="A &amp; &quot;B&quot;"
@@ -17977,34 +18239,7 @@ exports[`e2e > link 1`] = `
             xml:space="preserve"
           > in it</w:t></w:r></w:hyperlink><w:r><w:t
           xml:space="preserve"
-        >.</w:t></w:r></w:p><w:p><w:r><w:t
-          xml:space="preserve"
-        >This is </w:t></w:r><w:hyperlink
-        w:history="1"
-        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
-      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
-            xml:space="preserve"
-          >link with https://example.com and </w:t></w:r><w:r><w:rPr><w:rStyle
-              w:val="Hyperlink"
-            /><w:u w:val="single" /></w:rPr><w:t
-            xml:space="preserve"
-          >HTML</w:t></w:r><w:r><w:rPr><w:rStyle
-              w:val="Hyperlink"
-            /></w:rPr><w:t
-            xml:space="preserve"
-          > in it</w:t></w:r></w:hyperlink><w:r><w:t
-          xml:space="preserve"
-        > and </w:t></w:r><w:r><w:rPr><w:u w:val="single" /></w:rPr><w:t
-          xml:space="preserve"
-        >HTML</w:t></w:r><w:r><w:t
-          xml:space="preserve"
-        > with </w:t></w:r><w:hyperlink
-        w:history="1"
-        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
-      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
-            xml:space="preserve"
-          >link with https://example.com in it</w:t></w:r></w:hyperlink><w:r
-      ><w:t xml:space="preserve">.</w:t></w:r></w:p><w:sectPr><w:pgSz
+        >.</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"
         w:h="16838"
         w:orient="portrait"
