@@ -575,123 +575,104 @@ const escapeHtml = (value: string): string =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-/** Nodes that toHtml can convert */
-const HTML_PHRASING = new Set<string>([
-  "html",
-  "text",
-  "break",
-  "strong",
-  "emphasis",
-  "delete",
-  "inlineCode",
-  "link",
-  "linkReference",
-  "image",
-  "imageReference",
-  "inlineMath",
-]);
+/**
+ * Start and end tags, except void elements which have no end tag
+ * https://html.spec.whatwg.org/multipage/syntax.html#void-elements
+ */
+const HTML_TAG =
+  /<(\/?)(?!(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)[\s/>])([a-z][^\s/>]*)/gi;
+
+/** Stands for markdown next to HTML, because docx.js trims whitespaces and line breaks at the edges */
+const HTML_NEIGHBOR: mdast.Html = {
+  type: "html",
+  value: "<math><mi>x</mi></math>",
+};
+
+const linkToHtml = (
+  node: mdast.Link | mdast.LinkReference,
+  ctx: Context,
+): string => {
+  const link = node.type === "link" ? node : ctx.definition(node.identifier);
+  let href = link?.url;
+  if (href?.startsWith("#")) {
+    const anchor = ctx.bookmarks.get(href);
+    href = anchor && (anchor === "_top" ? "#" : `#${anchor}`);
+  }
+  // Hyperlinks can't be nested
+  return href && !ctx.style.link
+    ? `<a href="${escapeHtml(href)}" title="${escapeHtml(link?.title ?? "")}">${toHtml(node.children, { ...ctx, style: { ...ctx.style, link: true } })}</a>`
+    : toHtml(node.children, ctx);
+};
+
+const imageToHtml = (
+  node: mdast.Image | mdast.ImageReference,
+  ctx: Context,
+): string => {
+  const def = node.type === "image" ? node : ctx.definition(node.identifier);
+  if (!def) {
+    return "";
+  }
+  const alt = escapeHtml(node.alt ?? "");
+  const image = ctx.images.get(def.url);
+  if (!image) {
+    return alt;
+  }
+  const { width, height } = imageTransformation(image, ctx);
+  return `<img src="${escapeHtml(def.url)}" width="${width}" height="${height}" alt="${alt}" title="${escapeHtml(def.title ?? "")}">`;
+};
+
+/** Nodes that can be in HTML */
+const htmlSerializers: {
+  [K in mdast.RootContent["type"]]?: (
+    node: Extract<mdast.RootContent, { type: K }>,
+    ctx: Context,
+  ) => string;
+} = {
+  html: ({ value }, { style }) =>
+    // Hyperlinks can't be nested
+    style.link ? value.replace(/^<(\/?)a(?=[\s/>])/i, "<$1span") : value,
+  text: ({ value }) => escapeHtml(value),
+  break: () => "<br>",
+  strong: ({ children }, ctx) => `<b>${toHtml(children, ctx)}</b>`,
+  emphasis: ({ children }, ctx) => `<i>${toHtml(children, ctx)}</i>`,
+  delete: ({ children }, ctx) => `<s>${toHtml(children, ctx)}</s>`,
+  inlineCode: ({ value }) =>
+    // Converted to lightGray highlight by docx.js
+    `<span style="background-color:#c0c0c0">${escapeHtml(value)}</span>`,
+  link: linkToHtml,
+  linkReference: linkToHtml,
+  image: imageToHtml,
+  imageReference: imageToHtml,
+  inlineMath: (node, ctx) =>
+    // docx.js reads LaTeX in MathML annotation like KaTeX's output
+    docxMath(node, ctx)
+      ? `<math><annotation encoding="application/x-tex">${escapeHtml(node.value)}</annotation></math>`
+      : escapeHtml(node.value),
+};
 
 const isHtmlPhrasing = (node: mdast.RootContent): boolean =>
-  HTML_PHRASING.has(node.type) &&
+  node.type in htmlSerializers &&
   (!("children" in node) || node.children.every(isHtmlPhrasing));
 
-const HTML_LINK_CLASS = "remark-docx-link";
-
-const toHtml = (node: mdast.RootContent, ctx: Context): string => {
-  const children = (c = ctx) =>
-    "children" in node ? node.children.map((n) => toHtml(n, c)).join("") : "";
-  switch (node.type) {
-    case "html":
-      // Hyperlinks can't be nested
-      return ctx.style.link
-        ? node.value.replace(/^<(\/?)a(?=[\s/>])/i, "<$1span")
-        : node.value;
-    case "text":
-      return escapeHtml(node.value);
-    case "break":
-      return "<br>";
-    case "strong":
-      return `<b>${children()}</b>`;
-    case "emphasis":
-      return `<i>${children()}</i>`;
-    case "delete":
-      return `<s>${children()}</s>`;
-    case "inlineCode":
-      // Converted to lightGray highlight by docx.js
-      return `<span style="background-color:#c0c0c0">${escapeHtml(node.value)}</span>`;
-    case "link": {
-      let href: string | undefined = node.url;
-      if (href.startsWith("#")) {
-        const anchor = ctx.bookmarks.get(href);
-        href = anchor && (anchor === "_top" ? "#" : `#${anchor}`);
-      }
-      // Hyperlinks can't be nested
-      return href && !ctx.style.link
-        ? `<a href="${escapeHtml(href)}" title="${escapeHtml(node.title ?? "")}">${children({ ...ctx, style: { ...ctx.style, link: true } })}</a>`
-        : children();
-    }
-    case "linkReference": {
-      const def = ctx.definition(node.identifier);
-      return def
-        ? toHtml(
-            {
-              type: "link",
-              url: def.url,
-              title: def.title,
-              children: node.children,
-            },
-            ctx,
-          )
-        : children();
-    }
-    case "image": {
-      const image = ctx.images.get(node.url);
-      if (!image) {
-        return escapeHtml(node.alt ?? "");
-      }
-      const { width, height } = imageTransformation(image, ctx);
-      return (
-        `<img src="${escapeHtml(node.url)}" width="${width}" height="${height}"` +
-        ` alt="${escapeHtml(node.alt ?? "")}" title="${escapeHtml(node.title ?? "")}">`
-      );
-    }
-    case "imageReference": {
-      const def = ctx.definition(node.identifier);
-      return def
-        ? toHtml(
-            { type: "image", url: def.url, alt: node.alt, title: def.title },
-            ctx,
-          )
-        : "";
-    }
-    case "inlineMath":
-      // docx.js reads LaTeX in MathML annotation like KaTeX's output
-      return docxMath(node, ctx)
-        ? `<math><annotation encoding="application/x-tex">${escapeHtml(node.value)}</annotation></math>`
-        : escapeHtml(node.value);
-  }
-  return "";
-};
+const toHtml = (nodes: readonly mdast.RootContent[], ctx: Context): string =>
+  nodes.map((n) => htmlSerializers[n.type]!(n as never, ctx)).join("");
 
 const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
   const element = ctx.inlineHtml.get(node);
-  const inline = !!element;
   // Apply the context of markdown to HTML
   const { style, rtl } = ctx;
-  let value = element
-    ? element.map((n) => toHtml(n, ctx)).join("")
-    : node.value;
+  let value = element ? toHtml(element, ctx) : node.value;
   if (style.bold) value = `<b>${value}</b>`;
   if (style.italic) value = `<i>${value}</i>`;
   if (style.strike) value = `<s>${value}</s>`;
-  if (style.link) value = `<span class="${HTML_LINK_CLASS}">${value}</span>`;
+  if (style.link) value = `<span>${value}</span>`;
   if (rtl) value = `<div dir="rtl">${value}</div>`;
 
   // Paragraphs from docx.js can't be indented or numbered afterwards, so wrap runs with a paragraph instead.
-  const paragraph = !inline && (ctx.quote != null || !!ctx.list);
-  const results = (inline || paragraph ? htmlToRuns : htmlToContent)(value, {
+  const paragraph = !element && (ctx.quote != null || !!ctx.list);
+  const results = (element || paragraph ? htmlToRuns : htmlToContent)(value, {
     styleMap: {
-      [`.${HTML_LINK_CLASS}`]: HYPERLINK_STYLE_ID,
+      ...(style.link && { span: HYPERLINK_STYLE_ID }),
       ...(ctx.inCover && { h1: HeadingLevel.TITLE }),
     },
     onWarning: ({ message }) => {
@@ -701,17 +682,12 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
         node,
       );
     },
-    images: (source) => {
-      const image = ctx.images.get(source);
-      if (!image) {
-        return;
-      }
-      return image.type === "svg"
-        ? { data: image.data, fallback: image.fallback }
-        : image.data;
-    },
+    images: (source) => ctx.images.get(source) ?? undefined,
     maxImageWidth: maxImageSize(ctx).width,
-  });
+  }).slice(
+    element?.[0] === HTML_NEIGHBOR ? 1 : 0,
+    element?.at(-1) === HTML_NEIGHBOR ? -1 : undefined,
+  );
   if (!results.length) {
     // Returning an empty array at root means a section break, so return null instead.
     return null;
@@ -1085,61 +1061,80 @@ export const mdastToDocx = async (
 
     // In markdown, inline raw HTML is split into a node per tag, with markdown parsed between them.
     // https://spec.commonmark.org/0.31.2/#raw-html
-    // So join nodes around it into one node, to let docx.js parse them as HTML like browsers.
+    // So join nodes from the start tag to the end tag into one node, to let docx.js parse them as HTML like browsers.
     if (
       "children" in n &&
       !FLOW_PARENTS.has(n.type) &&
       n.children.some((c) => c.type === "html")
     ) {
-      const nodes = n.children;
       const results: mdast.RootContent[] = [];
+      // From the innermost
+      const openTags: string[] = [];
       let run: mdast.RootContent[] = [];
-      const flush = () => {
-        // docx.js trims whitespaces at the edges and line breaks at the end of HTML like browsers, so keep them outside
-        let end = run.length;
-        while (end && run[end - 1]!.type === "break") end--;
-        const content = run.slice(0, end);
-        if (content.some((n) => n.type === "html")) {
-          const head = content[0]!;
-          const tail = content[content.length - 1]!;
-          if (head.type === "text" && /^\s/.test(head.value)) {
-            results.push({ type: "text", value: " " });
+      const flush = (next?: mdast.RootContent) => {
+        if (!run.length) return;
+        // Spans the joined nodes, to report warnings at them
+        const start = run[0]!.position?.start;
+        const end = run.findLast((n) => n.position)?.position!.end;
+        const node: mdast.Html = {
+          type: "html",
+          value: "",
+          position: start && end && { start, end },
+        };
+        const last = run.at(-1)!;
+        const prev = results.at(-1);
+        if (prev && prev.type !== "break") {
+          if (prev.type === "text") {
+            // Whitespaces next to HTML are collapsed with the ones in it
+            const [, value = "", spaces] = /^(.*[^ \t\n])?([ \t\n]*)$/s.exec(
+              prev.value,
+            )!;
+            results[results.length - 1] = { ...prev, value };
+            run.unshift({ type: "text", value: spaces! });
           }
-          // Spans the joined nodes, to report warnings at them
-          const node: mdast.Html = {
-            type: "html",
-            value: "",
-            position: head.position &&
-              tail.position && {
-                start: head.position.start,
-                end: tail.position.end,
-              },
-          };
-          inlineHtml.set(node, content);
-          results.push(node);
-          if (tail.type === "text" && /\s$/.test(tail.value)) {
-            results.push({ type: "text", value: " " });
-          }
-          results.push(...run.slice(end));
-        } else {
-          results.push(...run);
+          run.unshift(HTML_NEIGHBOR);
         }
+        if (next || (last.type === "html" && /^<br[\s/>]/i.test(last.value))) {
+          run.push(
+            // Keep the neighbor out of tags not closed yet
+            { type: "html", value: openTags.map((t) => `</${t}>`).join("") },
+            HTML_NEIGHBOR,
+          );
+        }
+        inlineHtml.set(node, run);
+        results.push(node);
         run = [];
       };
-      for (const n of nodes) {
-        if (isHtmlPhrasing(n)) {
-          run.push(
-            n.type === "html" && /^<br[\s/>]/i.test(n.value)
-              ? { type: "break" }
-              : n,
-          );
-        } else {
-          flush();
-          results.push(n);
+      for (let c of n.children) {
+        if (isHtmlPhrasing(c)) {
+          const opened = openTags.length;
+          visit(c, "html", ({ value }) => {
+            for (const [, close, name] of value.matchAll(HTML_TAG)) {
+              const tag = name!.toLowerCase();
+              const i = openTags.indexOf(tag);
+              if (!close) {
+                openTags.unshift(tag);
+              } else if (i !== -1) {
+                openTags.splice(i, 1);
+              }
+            }
+          });
+          if (c.type === "html" || opened || openTags.length) {
+            run.push(c);
+            continue;
+          }
+          if (run.length && c.type === "text") {
+            const [, spaces, value] = /^([ \t\n]*)(.*)$/s.exec(c.value)!;
+            run.push({ type: "text", value: spaces! });
+            if (!value) continue;
+            c = { ...c, value };
+          }
         }
+        flush(c);
+        results.push(c);
       }
       flush();
-      joinedChildren.set(nodes, results);
+      joinedChildren.set(n.children, results);
     }
   });
 

@@ -594,14 +594,14 @@ describe("e2e", () => {
   });
 
   it("html not converted as is", async () => {
-    // reported at the html joined with the phrasing around it
+    // reported at the html, without the markdown around it
     const file = await processor().process(
       "a <b>x</b> <table><tr><td>y</td></tr></table> b",
     );
     expect(file.messages.map((m) => m.place)).toEqual([
       {
-        start: { line: 1, column: 1, offset: 0 },
-        end: { line: 1, column: 48, offset: 47 },
+        start: { line: 1, column: 3, offset: 2 },
+        end: { line: 1, column: 46, offset: 45 },
       },
     ]);
   });
@@ -870,7 +870,9 @@ describe("e2e", () => {
 
   it("html", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "html.md"));
-    const file = await processor().process(md);
+    const file = await processor({
+      image: { load: dummyImage },
+    }).process(md);
     for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
