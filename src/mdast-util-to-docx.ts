@@ -598,8 +598,8 @@ const isHtmlPhrasing = (node: mdast.RootContent): boolean =>
 const HTML_LINK_CLASS = "remark-docx-link";
 
 const toHtml = (node: mdast.RootContent, ctx: Context): string => {
-  const children = () =>
-    "children" in node ? node.children.map((c) => toHtml(c, ctx)).join("") : "";
+  const children = (c = ctx) =>
+    "children" in node ? node.children.map((n) => toHtml(n, c)).join("") : "";
   switch (node.type) {
     case "html":
       // Hyperlinks can't be nested
@@ -625,8 +625,9 @@ const toHtml = (node: mdast.RootContent, ctx: Context): string => {
         const anchor = ctx.bookmarks.get(href);
         href = anchor && (anchor === "_top" ? "#" : `#${anchor}`);
       }
-      return href
-        ? `<a href="${escapeHtml(href)}" title="${escapeHtml(node.title ?? "")}">${children()}</a>`
+      // Hyperlinks can't be nested
+      return href && !ctx.style.link
+        ? `<a href="${escapeHtml(href)}" title="${escapeHtml(node.title ?? "")}">${children({ ...ctx, style: { ...ctx.style, link: true } })}</a>`
         : children();
     }
     case "linkReference": {
@@ -820,6 +821,10 @@ const buildBreak: NodeBuilder<"break"> = () => {
 };
 
 const buildLink: NodeBuilder<"link"> = ({ children, url, title }, ctx) => {
+  if (ctx.style.link) {
+    // remark-parse nests autolinks in links, but hyperlinks can't be nested
+    return ctx.render(children);
+  }
   const linkCtx: Context = { ...ctx, style: { ...ctx.style, link: true } };
   if (!url.startsWith("#")) {
     return new ExternalHyperlink({
