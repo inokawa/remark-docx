@@ -17864,6 +17864,7 @@ exports[`e2e > link 1`] = `
       /></w:p><w:p><w:hyperlink
         w:history="1"
         r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+        w:tooltip="link-title"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /><w:b /><w:bCs /></w:rPr><w:t
             xml:space="preserve"
           >link to GitHub.com</w:t></w:r></w:hyperlink></w:p><w:p><w:pPr
@@ -17886,6 +17887,61 @@ exports[`e2e > link 1`] = `
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           >link reference</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        >.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >Titles of </w:t></w:r><w:hyperlink
+        w:history="1"
+        w:anchor="md_heading_1"
+        w:tooltip="Go to &quot;Header&quot;"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >header</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        >, </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+        w:tooltip="reference-title"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >reference</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        > and </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >empty</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        >.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >Titles with </w:t></w:r><w:r><w:rPr><w:u w:val="single" /></w:rPr><w:t
+          xml:space="preserve"
+        >HTML</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > of </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+        w:tooltip="A &amp; &quot;B&quot;"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >link</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        >, </w:t></w:r><w:hyperlink
+        w:history="1"
+        w:anchor="md_heading_1"
+        w:tooltip="Go to Header"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >header</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        > and </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+        w:tooltip="reference-title"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >reference</w:t></w:r></w:hyperlink><w:r><w:t
           xml:space="preserve"
         >.</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"

@@ -626,13 +626,21 @@ const toHtml = (node: mdast.RootContent, ctx: Context): string => {
         href = anchor && (anchor === "_top" ? "#" : `#${anchor}`);
       }
       return href
-        ? `<a href="${escapeHtml(href)}">${children()}</a>`
+        ? `<a href="${escapeHtml(href)}" title="${escapeHtml(node.title ?? "")}">${children()}</a>`
         : children();
     }
     case "linkReference": {
       const def = ctx.definition(node.identifier);
       return def
-        ? toHtml({ type: "link", url: def.url, children: node.children }, ctx)
+        ? toHtml(
+            {
+              type: "link",
+              url: def.url,
+              title: def.title,
+              children: node.children,
+            },
+            ctx,
+          )
         : children();
     }
     case "image": {
@@ -811,11 +819,12 @@ const buildBreak: NodeBuilder<"break"> = () => {
   return new TextRun({ text: "", break: 1 });
 };
 
-const buildLink: NodeBuilder<"link"> = ({ children, url }, ctx) => {
+const buildLink: NodeBuilder<"link"> = ({ children, url, title }, ctx) => {
   const linkCtx: Context = { ...ctx, style: { ...ctx.style, link: true } };
   if (!url.startsWith("#")) {
     return new ExternalHyperlink({
       link: url,
+      tooltip: title || undefined,
       children: ctx.render(children, linkCtx) as ParagraphChild[],
     });
   }
@@ -825,6 +834,7 @@ const buildLink: NodeBuilder<"link"> = ({ children, url }, ctx) => {
   }
   return new InternalHyperlink({
     anchor,
+    tooltip: title || undefined,
     children: ctx.render(children, linkCtx) as ParagraphChild[],
   });
 };
@@ -837,7 +847,10 @@ const buildLinkReference: NodeBuilder<"linkReference"> = (
   if (def == null) {
     return ctx.render(children);
   }
-  return buildLink({ type: "link", children, url: def.url }, ctx);
+  return buildLink(
+    { type: "link", children, url: def.url, title: def.title },
+    ctx,
+  );
 };
 
 const buildImage: NodeBuilder<"image"> = (node, ctx) => {
