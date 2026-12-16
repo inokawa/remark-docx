@@ -4,11 +4,11 @@
 
 > [remark](https://github.com/remarkjs/remark) plugin to compile markdown to docx (Microsoft Word, Office Open XML).
 
-- Uses [docx](https://github.com/dolanmiu/docx) for compilation.
+- Uses [docx](https://github.com/dolanmiu/docx) for compilation, without the need for Microsoft Word, LibreOffice or pandoc.
 - Works in any environment (e.g. browser, Node.js, CLI).
-- Provides reasonable default style and also tunable enough.
-- Supports advanced layouts (TOC, RTL, vertical, 2 columns).
-- Has its own [plugin system](#plugins). You can fully customize markdown to Word transformation.
+- Renders standard [CommonMark](https://commonmark.org/), styled with options or [HTML and CSS](https://docx.js.org/#/usage/html), and extensible with [plugins](#plugins).
+- Has options for what a finished document needs, such as a [cover page](#cover-page), table of contents, page numbers, and layouts like columns and vertical writing.
+- Takes care of easy-to-miss details of Word, such as list numbering, footnotes, anchor links, table and image sizes, and RTL layout.
 
 ### Supported [mdast](https://github.com/syntax-tree/mdast) nodes
 
