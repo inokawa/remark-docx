@@ -6,13 +6,11 @@
 
 - Uses [docx](https://github.com/dolanmiu/docx) for compilation.
 - Works in any environment (e.g. browser, Node.js, CLI).
-- Provides reasonable default style and also tunable enough (WIP).
+- Provides reasonable default style and also tunable enough.
 - Supports advanced layouts (TOC, RTL, vertical, 2 columns).
 - Has its own [plugin system](#plugins). You can fully customize markdown to Word transformation.
 
 ### Supported [mdast](https://github.com/syntax-tree/mdast) nodes
-
-Currently, some of the default styles may not be nice. If you have feature requests or improvements, please create an [issue](https://github.com/inokawa/remark-docx/issues) or [PR](https://github.com/inokawa/remark-docx/pulls).
 
 - [x] paragraph
 - [x] heading
