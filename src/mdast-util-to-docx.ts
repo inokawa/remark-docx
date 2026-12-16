@@ -33,10 +33,9 @@ import {
   type FileChild,
   type ParagraphChild,
   Math as DocxMath,
-  BuilderElement,
   TableOfContents,
 } from "docx";
-import { latexToMath } from "docx/math";
+import { latexToMath, MathParagraph } from "docx/math";
 import { htmlToContent, htmlToRuns } from "docx/html";
 import type * as mdast from "mdast";
 import type { VFile } from "vfile";
@@ -733,13 +732,7 @@ const buildMath: NodeBuilder<"math"> = (node, ctx) => {
   return docxParagraph(
     {
       children: math
-        ? [
-            // https://github.com/dolanmiu/docx/issues/3964
-            new BuilderElement({
-              name: "m:oMathPara",
-              children: [math],
-            }) as ParagraphChild,
-          ]
+        ? [new MathParagraph({ children: [math] })]
         : docxTextLines(node.value),
     },
     ctx,
@@ -767,8 +760,7 @@ const buildFootnoteDefinition: NodeBuilder<"footnoteDefinition"> = (
   if (!(contents.at(-1) instanceof Paragraph)) {
     contents.push(docxParagraph({}, noteCtx));
   }
-  // docx.js writes tables though its type doesn't have them
-  ctx.footnote.set(ctx.footnote.id(identifier), contents as Paragraph[]);
+  ctx.footnote.set(ctx.footnote.id(identifier), contents);
   return null;
 };
 
@@ -1264,7 +1256,7 @@ export const mdastToDocx = async (
 
   // Numbered in the order of rendering
   const footnoteIds = new Map<string, number>();
-  const footnotes: { [id: number]: { children: Paragraph[] } } = {};
+  const footnotes: { [id: number]: { children: (Paragraph | Table)[] } } = {};
   // Start numbers and the numbers of the last item by level, keyed by ordered list references
   const numberings = new Map<
     string,
