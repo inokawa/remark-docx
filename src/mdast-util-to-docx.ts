@@ -216,7 +216,7 @@ export interface DocxOptions extends Pick<
   thematicBreak?: ThematicBreakType;
   /**
    * Treat the contents before the first thematicBreak as a cover page.
-   * The next page starts after it, with the table of contents if `toc` is set. `pageNumbers`, `lineNumbers` and `columns` are not applied to it.
+   * The next page starts after it as page 1, with the table of contents if `toc` is set. `pageNumbers`, `lineNumbers` and `columns` are not applied to it.
    * Its h1 is in the Title style of Word, which is not listed in the table of contents.
    */
   cover?: boolean;
@@ -1488,7 +1488,7 @@ export const mdastToDocx = async (
       : undefined,
     sections: sections
       .filter((s) => s.length)
-      .map((s) => ({
+      .map((s, i, all) => ({
         footers:
           pageNumbers && s !== coverSection
             ? {
@@ -1507,7 +1507,15 @@ export const mdastToDocx = async (
         properties:
           s === coverSection
             ? { page: sectionProperties.page }
-            : sectionProperties,
+            : i > 0 && all[i - 1] === coverSection
+              ? {
+                  ...sectionProperties,
+                  page: {
+                    ...sectionProperties.page,
+                    pageNumbers: { start: 1 },
+                  },
+                }
+              : sectionProperties,
         children: s as FileChild[],
       })),
     footnotes,
