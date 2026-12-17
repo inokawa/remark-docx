@@ -539,25 +539,23 @@ const buildTable: NodeBuilder<"table"> = (node, ctx) => {
         new TableRow({
           tableHeader: rowIndex === 0 || undefined,
           // Rows can be shorter or longer than the header row https://github.github.com/gfm/#example-204
-          children: Array.from(
-            { length: columnLength },
-            (_, i) =>
-              new TableCell({
-                width: { size: columnWidth, type: "dxa" },
-                children: [
-                  docxParagraph(
-                    {
-                      alignment: align?.[i] ?? undefined,
-                      children: ctx.render(
-                        row.children.slice(i, i + 1),
-                        cellCtx,
-                      ) as ParagraphChild[],
-                    },
-                    cellCtx,
-                  ),
-                ],
-              }),
-          ),
+          children: Array.from({ length: columnLength }, (_, i) => {
+            const cell = row.children[i];
+            return new TableCell({
+              width: { size: columnWidth, type: "dxa" },
+              children: [
+                docxParagraph(
+                  {
+                    alignment: align?.[i] ?? undefined,
+                    children: (cell
+                      ? ctx.render([cell], cellCtx)
+                      : []) as ParagraphChild[],
+                  },
+                  cellCtx,
+                ),
+              ],
+            });
+          }),
         }),
     ),
     visuallyRightToLeft: ctx.rtl || undefined,
