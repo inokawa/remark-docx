@@ -1,6 +1,6 @@
 # Alpha
 
-aaaa
+aaaa ⇒ bbbb
 
 ## Bravo
 
