@@ -422,7 +422,7 @@ const buildThematicBreak: NodeBuilder<"thematicBreak"> = (_, ctx) => {
     case "page":
       return docxParagraph({ children: [new PageBreak()] }, ctx);
     case "section":
-      // Returning empty array at toplevel means section insertion.
+      // Sections are split when rendering the root
       return [];
     case "line":
       return docxParagraph({ thematicBreak: true }, ctx);
@@ -693,11 +693,7 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
     element?.[0] === HTML_NEIGHBOR ? 1 : 0,
     element?.at(-1) === HTML_NEIGHBOR ? -1 : undefined,
   );
-  if (!results.length) {
-    // Returning an empty array at root means a section break, so return null instead.
-    return null;
-  }
-  return paragraph
+  return paragraph && results.length
     ? docxParagraph({ children: results as readonly ParagraphChild[] }, ctx)
     : (results as DocxContent[]);
 };
@@ -1283,28 +1279,6 @@ export const mdastToDocx = async (
   }
   const layers: NodeBuilders[] = [...pluginBuilders, defaultBuilders];
 
-  const renderNode = (
-    node: mdast.RootContent,
-    c: Context,
-  ): DocxContent[] | null => {
-    let supported = false;
-    for (const layer of layers) {
-      const builder = layer[node.type] as
-        NodeBuilder<mdast.RootContent["type"]> | undefined;
-      if (builder) {
-        supported = true;
-        const r = builder(node, c);
-        if (r) {
-          return Array.isArray(r) ? r : [r];
-        }
-      }
-    }
-    if (!supported) {
-      warn(`${node.type} node is not supported without plugins.`, node);
-    }
-    return null;
-  };
-
   const pageWidth = toTwip(size?.width ?? sectionPageSizeDefaults.WIDTH);
   const pageHeight = toTwip(size?.height ?? sectionPageSizeDefaults.HEIGHT);
   const marginTop = toTwip(margin?.top ?? sectionMarginDefaults.TOP);
@@ -1331,10 +1305,22 @@ export const mdastToDocx = async (
   const ctx: Context = {
     render(nodes, c) {
       const results: DocxContent[] = [];
-      for (const node of joinedChildren.get(nodes) ?? nodes) {
-        const r = renderNode(node, c ?? this);
-        if (r) {
-          results.push(...r);
+      render: for (const node of joinedChildren.get(nodes) ?? nodes) {
+        let supported = false;
+        for (const layer of layers) {
+          const builder = layer[node.type] as
+            NodeBuilder<mdast.RootContent["type"]> | undefined;
+          if (builder) {
+            supported = true;
+            const r = builder(node, c ?? this);
+            if (r) {
+              results.push(...(Array.isArray(r) ? r : [r]));
+              continue render;
+            }
+          }
+        }
+        if (!supported) {
+          warn(`${node.type} node is not supported without plugins.`, node);
         }
       }
       return results;
@@ -1408,14 +1394,9 @@ export const mdastToDocx = async (
   const body: DocxContent[] = [];
   sections.push({ children: body });
   for (const n of rest) {
-    const r = renderNode(n, ctx);
-    if (!r) {
-      continue;
-    }
-    if (!r.length) {
-      // thematicBreak
+    const r = ctx.render([n]);
+    if (!r.length && n.type === "thematicBreak") {
       sections.push({ children: [] });
-      continue;
     }
     sections.at(-1)!.children.push(...r);
   }
