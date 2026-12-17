@@ -34,3 +34,11 @@ Paragraph between blockquotes.
 > | Table | in a blockquote |
 > | ----- | --------------- |
 > | a     | b               |
+
+>
+
+Paragraph after an empty blockquote.
+
+> <!-- comment -->
+
+Paragraph after a blockquote only with a comment.

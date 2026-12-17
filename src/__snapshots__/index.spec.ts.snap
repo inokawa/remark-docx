@@ -2831,11 +2831,12 @@ exports[`e2e > blockquote 1`] = `
               w:w="3793"
             /></w:tcPr><w:p><w:r><w:t
                 xml:space="preserve"
-              >b</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:sectPr><w:pgSz
-        w:w="11906"
-        w:h="16838"
-        w:orient="portrait"
-      /><w:pgMar
+              >b</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t
+          xml:space="preserve"
+        >Paragraph after an empty blockquote.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >Paragraph after a blockquote only with a comment.</w:t></w:r></w:p><w:sectPr
+    ><w:pgSz w:w="11906" w:h="16838" w:orient="portrait" /><w:pgMar
         w:top="1440"
         w:right="1440"
         w:bottom="1440"
