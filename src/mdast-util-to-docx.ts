@@ -43,7 +43,8 @@ import type { VFile } from "vfile";
 import type { ToPngFn } from "./shared.js";
 import { imageSize } from "image-size";
 import { definitions } from "mdast-util-definitions";
-import { SKIP, visit } from "unist-util-visit";
+import { visit } from "unist-util-visit";
+import { visitParents } from "unist-util-visit-parents";
 import GithubSlugger from "github-slugger";
 import { toString } from "mdast-util-to-string";
 import type {
@@ -1031,13 +1032,17 @@ export const mdastToDocx = async (
   let hasBlockquote = false;
   const imageUrls = new Map<string, mdast.Nodes>();
   const footnoteDefinitions = new Map<string, mdast.FootnoteDefinition>();
+  const footnoteReferences = new Map<
+    mdast.FootnoteDefinition | undefined,
+    Set<string>
+  >();
   const inlineHtml = new Map<mdast.Html, readonly mdast.RootContent[]>();
   // Children with inline html joined, keyed by the original children
   const joinedChildren = new WeakMap<
     readonly mdast.RootContent[],
     mdast.RootContent[]
   >();
-  visit(node, (n) => {
+  visitParents(node, (n, ancestors) => {
     switch (n.type) {
       case "blockquote":
         hasBlockquote = true;
@@ -1048,6 +1053,18 @@ export const mdastToDocx = async (
           footnoteDefinitions.set(n.identifier, n);
         }
         break;
+      case "footnoteReference": {
+        const parent = ancestors.findLast(
+          (a) => a.type === "footnoteDefinition",
+        );
+        const references = footnoteReferences.get(parent);
+        if (references) {
+          references.add(n.identifier);
+        } else {
+          footnoteReferences.set(parent, new Set([n.identifier]));
+        }
+        break;
+      }
       case "heading": {
         // Like GitHub, slug the rendered text
         const text = toString(n, {
@@ -1169,14 +1186,6 @@ export const mdastToDocx = async (
       flush();
       joinedChildren.set(n.children, results);
     }
-  });
-
-  const footnotesInBody = new Set<string>();
-  visit(node, (n) => {
-    if (n.type === "footnoteReference") {
-      footnotesInBody.add(n.identifier);
-    }
-    return n.type === "footnoteDefinition" ? SKIP : undefined;
   });
 
   const referenced = new Set(fragments.values());
@@ -1343,12 +1352,12 @@ export const mdastToDocx = async (
         }
         const numbers = [footnoteNumbers.size + 1];
         footnoteNumbers.set(identifier, numbers[0]!);
-        visit(definition, "footnoteReference", (n) => {
+        for (const id of footnoteReferences.get(definition) ?? []) {
           // Footnotes referenced only from footnotes have no other place in the body
-          if (!footnotesInBody.has(n.identifier)) {
-            numbers.push(...this.add(n.identifier));
+          if (!footnoteReferences.get(undefined)?.has(id)) {
+            numbers.push(...this.add(id));
           }
-        });
+        }
         return numbers;
       },
     },
