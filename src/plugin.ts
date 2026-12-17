@@ -28,7 +28,7 @@ const plugin: Plugin<[DocxOptions?], Root, Uint8Array> = function (opts) {
   };
 
   const transformer: Transformer<Root, Root> = async (node, file) => {
-    file.data.docx = await mdastToDocx(node as Root, opts, file);
+    file.data.docx = await mdastToDocx(node, opts, file);
     return node;
   };
 

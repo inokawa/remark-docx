@@ -299,7 +299,7 @@ const numberingLevels = (
     return {
       level: i,
       format: LevelFormat[format],
-      text: text,
+      text,
       alignment: AlignmentType.LEFT,
       style: {
         paragraph: {
@@ -558,7 +558,7 @@ const buildTable: NodeBuilder<"table"> = (node, ctx) => {
           }),
         }),
     ),
-    visuallyRightToLeft: ctx.rtl || undefined,
+    visuallyRightToLeft: ctx.rtl,
   });
 };
 
@@ -695,7 +695,7 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
   );
   return paragraph && results.length
     ? docxParagraph({ children: results as readonly ParagraphChild[] }, ctx)
-    : (results as DocxContent[]);
+    : results;
 };
 
 const buildCode: NodeBuilder<"code"> = (node, ctx) => {
@@ -755,7 +755,7 @@ const buildText: NodeBuilder<"text"> = ({ value }, { style, rtl }) => {
     highlight: style.inlineCode ? "lightGray" : undefined,
     // https://docx.js.org/#/usage/hyperlinks?id=styling-hyperlinks
     style: style.link ? HYPERLINK_STYLE_ID : undefined,
-    rightToLeft: rtl || undefined,
+    rightToLeft: rtl,
     // The value is source code, not natural language to check spelling
     noProof: style.inlineCode,
   });
@@ -996,7 +996,7 @@ export const mdastToDocx = async (
     image,
     title,
     subject,
-    creator,
+    creator = "",
     keywords,
     description,
     styles,
@@ -1160,10 +1160,12 @@ export const mdastToDocx = async (
           visit(c, "html", ({ value }) => {
             for (const [, close, name] of value.matchAll(HTML_TAG)) {
               const tag = name!.toLowerCase();
-              const i = openTags.indexOf(tag);
               if (!close) {
                 openTags.unshift(tag);
-              } else if (i !== -1) {
+                continue;
+              }
+              const i = openTags.indexOf(tag);
+              if (i !== -1) {
                 openTags.splice(i, 1);
               }
             }
@@ -1210,7 +1212,7 @@ export const mdastToDocx = async (
   }
 
   const images = new Map<string, DocxImageData | null>();
-  const { load = loadWithFetch, toPng }: Partial<ImageOptions> =
+  const { load = loadWithFetch, toPng }: ImageOptions =
     typeof image === "object" ? image : {};
   const readImage = async (
     data: ArrayBuffer,
@@ -1224,8 +1226,7 @@ export const mdastToDocx = async (
       warn(`Failed to detect image type: ${name} ${e}`, node);
       return;
     }
-    const { width, height } = size;
-    const type = size.type!;
+    const { width, height, type } = size;
     if (isSupportedType(type) && type !== "svg") {
       return { type, width, height, data };
     }
@@ -1329,7 +1330,7 @@ export const mdastToDocx = async (
     height: bodyHeight - marginTop - marginBottom,
     style: {},
     thematicBreak,
-    rtl: direction === "rtl",
+    rtl: direction === "rtl" || undefined,
     definition,
     images,
     footnote: {
@@ -1499,8 +1500,8 @@ export const mdastToDocx = async (
     title,
     subject,
     // docx.js names them "Un-named" if not set
-    creator: creator ?? "",
-    lastModifiedBy: creator ?? "",
+    creator,
+    lastModifiedBy: creator,
     keywords,
     description,
     styles: deepMerge<IStylesOptions>(
@@ -1510,7 +1511,7 @@ export const mdastToDocx = async (
             paragraph: {
               spacing: spacing ? { after: toTwip(spacing) } : undefined,
               // For paragraphs not from Markdown, such as the table of contents
-              bidirectional: ctx.rtl || undefined,
+              bidirectional: ctx.rtl,
               // docx.js writes bidirectional though its type doesn't have it
             } as IParagraphStylePropertiesOptions,
           },
