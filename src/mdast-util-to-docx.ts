@@ -549,7 +549,7 @@ const buildTable: NodeBuilder<"table"> = (node, ctx) => {
                     {
                       alignment: align?.[i] ?? undefined,
                       children: ctx.render(
-                        row.children[i]?.children ?? [],
+                        row.children.slice(i, i + 1),
                         cellCtx,
                       ) as ParagraphChild[],
                     },
@@ -562,6 +562,10 @@ const buildTable: NodeBuilder<"table"> = (node, ctx) => {
     ),
     visuallyRightToLeft: ctx.rtl || undefined,
   });
+};
+
+const buildTableCell: NodeBuilder<"tableCell"> = ({ children }, ctx) => {
+  return ctx.render(children);
 };
 
 const FLOW_PARENTS = new Set<mdast.Parents["type"]>([
@@ -734,9 +738,6 @@ const buildFootnote = (
   const noteCtx: Context = {
     ...ctx,
     inFootnote: true,
-    // A definition gives only the content of its note, which is not part of the blockquote or list the definition is written in
-    quote: undefined,
-    list: undefined,
   };
   const contents = ctx
     .render(children, noteCtx)
@@ -824,24 +825,23 @@ const buildLink: NodeBuilder<"link"> = ({ children, url, title }, ctx) => {
 };
 
 const buildLinkReference: NodeBuilder<"linkReference"> = (
-  { children, identifier },
+  { children, identifier, position },
   ctx,
 ) => {
   const def = ctx.definition(identifier);
   if (def == null) {
     return ctx.render(children);
   }
-  return buildLink(
-    { type: "link", children, url: def.url, title: def.title },
-    ctx,
-  );
+  return ctx.render([
+    { type: "link", children, url: def.url, title: def.title, position },
+  ]);
 };
 
 const buildImage: NodeBuilder<"image"> = (node, ctx) => {
   const image = ctx.images.get(node.url);
   if (!image) {
     // Keep the description of the image if it can't be embedded
-    return node.alt ? buildText({ type: "text", value: node.alt }, ctx) : null;
+    return node.alt ? ctx.render([{ type: "text", value: node.alt }]) : null;
   }
 
   const transformation = imageTransformation(image, ctx);
@@ -877,10 +877,15 @@ const buildImageReference: NodeBuilder<"imageReference"> = (node, ctx) => {
   if (def == null) {
     return null;
   }
-  return buildImage(
-    { type: "image", url: def.url, alt: node.alt, title: def.title },
-    ctx,
-  );
+  return ctx.render([
+    {
+      type: "image",
+      url: def.url,
+      alt: node.alt,
+      title: def.title,
+      position: node.position,
+    },
+  ]);
 };
 
 const buildFootnoteReference: NodeBuilder<"footnoteReference"> = (
@@ -916,7 +921,7 @@ const buildFootnoteReference: NodeBuilder<"footnoteReference"> = (
 
 const buildInlineMath: NodeBuilder<"inlineMath"> = (node, ctx) => {
   return (
-    docxMath(node, ctx) ?? buildText({ type: "text", value: node.value }, ctx)
+    docxMath(node, ctx) ?? ctx.render([{ type: "text", value: node.value }])
   );
 };
 
@@ -929,7 +934,7 @@ const defaultBuilders: NodeBuilders = {
   listItem: buildListItem,
   table: buildTable,
   tableRow: noop,
-  tableCell: noop,
+  tableCell: buildTableCell,
   html: buildHtml,
   code: buildCode,
   definition: noop,
@@ -1384,22 +1389,26 @@ export const mdastToDocx = async (
     warn,
   };
 
-  const sections: DocxContent[][] = [[]];
-  let coverSection: DocxContent[] | undefined;
+  const sections: { children: DocxContent[]; cover?: boolean }[] = [];
   let rest = node.children;
   if (cover) {
     const end = rest.findIndex((n) => n.type === "thematicBreak");
     if (end === -1) {
       warn("No cover page because there is no thematicBreak after it.");
     } else {
-      coverSection = ctx.render(rest.slice(0, end), {
-        ...ctx,
-        width: contentWidth,
-        inCover: true,
+      sections.push({
+        children: ctx.render(rest.slice(0, end), {
+          ...ctx,
+          width: contentWidth,
+          inCover: true,
+        }),
+        cover: true,
       });
       rest = rest.slice(end + 1);
     }
   }
+  const body: DocxContent[] = [];
+  sections.push({ children: body });
   for (const n of rest) {
     const r = renderNode(n, ctx);
     if (!r) {
@@ -1407,10 +1416,10 @@ export const mdastToDocx = async (
     }
     if (!r.length) {
       // thematicBreak
-      sections.push([]);
+      sections.push({ children: [] });
       continue;
     }
-    sections[sections.length - 1]!.push(...r);
+    sections.at(-1)!.children.push(...r);
   }
 
   // Rendered after the body, as they may refer to any footnote in it
@@ -1427,20 +1436,19 @@ export const mdastToDocx = async (
     toc === true ? {} : toc || undefined;
   if (tocOptions) {
     const { title: tocTitle, depth = 3 } = tocOptions;
-    const first = sections[0]!;
     // Prepend from the last to the first
-    if (first.length) {
+    if (body.length) {
       // The next section break already starts a new page
-      first.unshift(new Paragraph({ children: [new PageBreak()] }));
+      body.unshift(new Paragraph({ children: [new PageBreak()] }));
     }
-    first.unshift(
+    body.unshift(
       new TableOfContents(undefined, {
         headingStyleRange: `1-${depth}`,
         hyperlink: true,
       }),
     );
     if (tocTitle) {
-      first.unshift(
+      body.unshift(
         docxParagraph(
           {
             style: TOC_HEADING_STYLE_ID,
@@ -1464,10 +1472,6 @@ export const mdastToDocx = async (
         });
       }
     }
-  }
-
-  if (coverSection) {
-    sections.unshift(coverSection);
   }
 
   if (hasBlockquote) {
@@ -1550,10 +1554,10 @@ export const mdastToDocx = async (
       ? (await import("docx/layout")).estimatePageNumbers
       : undefined,
     sections: sections
-      .filter((s) => s.length)
+      .filter((s) => s.children.length)
       .map((s, i, all) => ({
         footers:
-          pageNumbers && s !== coverSection
+          pageNumbers && !s.cover
             ? {
                 default: new Footer({
                   children: [
@@ -1567,19 +1571,18 @@ export const mdastToDocx = async (
                 }),
               }
             : undefined,
-        properties:
-          s === coverSection
-            ? { page: sectionProperties.page }
-            : i > 0 && all[i - 1] === coverSection
-              ? {
-                  ...sectionProperties,
-                  page: {
-                    ...sectionProperties.page,
-                    pageNumbers: { start: 1 },
-                  },
-                }
-              : sectionProperties,
-        children: s as FileChild[],
+        properties: s.cover
+          ? { page: sectionProperties.page }
+          : all[i - 1]?.cover
+            ? {
+                ...sectionProperties,
+                page: {
+                  ...sectionProperties.page,
+                  pageNumbers: { start: 1 },
+                },
+              }
+            : sectionProperties,
+        children: s.children as FileChild[],
       })),
     footnotes,
     numbering: {
