@@ -10143,6 +10143,33 @@ exports[`e2e > footnotes 3`] = `
                 xml:space="preserve"
               >b</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:pPr><w:pStyle
           w:val="FootnoteText"
+        /></w:pPr></w:p><w:tbl><w:tblPr><w:tblW
+          w:type="auto"
+          w:w="100"
+        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
+          w:w="9026"
+        /></w:tblGrid><w:tr><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
+              w:type="dxa"
+              w:w="9026"
+            /></w:tcPr><w:p><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r
+            ><w:t xml:space="preserve">c</w:t></w:r></w:p></w:tc></w:tr><w:tr
+      ><w:tc><w:tcPr><w:tcW w:type="dxa" w:w="9026" /></w:tcPr><w:p><w:pPr
+            ><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:t
+                xml:space="preserve"
+              >d</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:pPr><w:pStyle
+          w:val="FootnoteText"
         /></w:pPr></w:p></w:footnote><w:footnote w:id="15"><w:p><w:pPr><w:pStyle
           w:val="FootnoteText"
         /></w:pPr><w:r><w:rPr><w:rStyle
@@ -33824,18 +33851,20 @@ exports[`e2e > table align 1`] = `
               w:w="2256"
             /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:t
                 xml:space="preserve"
-              >d</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:tbl><w:tblPr><w:tblW
-          w:type="auto"
-          w:w="100"
-        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
+              >d</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p /><w:tbl><w:tblPr
+      ><w:tblW w:type="auto" w:w="100" /><w:tblBorders><w:top
             w:val="single"
             w:color="auto"
             w:sz="4"
-          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
+          /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
             w:val="single"
             w:color="auto"
             w:sz="4"
-          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
+          /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:insideV
             w:val="single"
             w:color="auto"
             w:sz="4"
@@ -33862,18 +33891,20 @@ exports[`e2e > table align 1`] = `
               w:w="4513"
             /></w:tcPr><w:p><w:r><w:t
                 xml:space="preserve"
-              >f</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:tbl><w:tblPr><w:tblW
-          w:type="auto"
-          w:w="100"
-        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
+              >f</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p /><w:tbl><w:tblPr
+      ><w:tblW w:type="auto" w:w="100" /><w:tblBorders><w:top
             w:val="single"
             w:color="auto"
             w:sz="4"
-          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
+          /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
             w:val="single"
             w:color="auto"
             w:sz="4"
-          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
+          /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:insideV
             w:val="single"
             w:color="auto"
             w:sz="4"
@@ -33910,18 +33941,20 @@ exports[`e2e > table align 1`] = `
               w:w="4513"
             /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:t
                 xml:space="preserve"
-              >i</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:tbl><w:tblPr><w:tblW
-          w:type="auto"
-          w:w="100"
-        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
+              >i</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p /><w:tbl><w:tblPr
+      ><w:tblW w:type="auto" w:w="100" /><w:tblBorders><w:top
             w:val="single"
             w:color="auto"
             w:sz="4"
-          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
+          /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
             w:val="single"
             w:color="auto"
             w:sz="4"
-          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
+          /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
+            w:val="single"
+            w:color="auto"
+            w:sz="4"
+          /><w:insideV
             w:val="single"
             w:color="auto"
             w:sz="4"

@@ -569,6 +569,17 @@ const buildTableCell: NodeBuilder<"tableCell"> = ({ children }, ctx) => {
   return ctx.render(children);
 };
 
+const separateTables = <T extends DocxContent>(
+  contents: readonly T[],
+  ctx: Context,
+): (T | Paragraph)[] =>
+  contents.flatMap((c, i): (T | Paragraph)[] =>
+    // https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/232ad787-a044-4a52-851d-b4544c285aab
+    c instanceof Table && contents[i - 1] instanceof Table
+      ? [docxParagraph({}, ctx), c]
+      : [c],
+  );
+
 const FLOW_PARENTS = new Set<mdast.Parents["type"]>([
   "root",
   "blockquote",
@@ -740,9 +751,12 @@ const buildFootnote = (
     ...ctx,
     inFootnote: true,
   };
-  const contents = ctx
-    .render(children, noteCtx)
-    .filter((c) => c instanceof Paragraph || c instanceof Table);
+  const contents = separateTables(
+    ctx
+      .render(children, noteCtx)
+      .filter((c) => c instanceof Paragraph || c instanceof Table),
+    noteCtx,
+  );
   // Footnotes must start with a paragraph for the number, and end with a paragraph
   if (!(contents.at(0) instanceof Paragraph)) {
     contents.unshift(docxParagraph({}, noteCtx));
@@ -1572,7 +1586,7 @@ export const mdastToDocx = async (
                 },
               }
             : sectionProperties,
-        children: s.children as FileChild[],
+        children: separateTables(s.children, ctx) as FileChild[],
       })),
     footnotes,
     numbering: {
