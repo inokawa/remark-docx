@@ -226,7 +226,7 @@ export interface DocxOptions extends Pick<
   cover?: boolean;
   /**
    * Insert a table of contents generated from headings at the beginning of the document, or after the cover page.
-   * Its page numbers are written with `estimatePageNumbers` of `docx/layout`. See https://docx.js.org/#/usage/table-of-contents for details.
+   * Its page numbers are written with `estimatePageNumbersWith({ guess: true })` of `docx/layout`. See https://docx.js.org/#/usage/table-of-contents for details.
    */
   toc?: boolean | TocOptions;
   /**
@@ -1537,7 +1537,7 @@ export const mdastToDocx = async (
     protection,
     // Loaded only when used, because docx/layout is large
     pageNumbers: tocOptions
-      ? (await import("docx/layout")).estimatePageNumbers
+      ? (await import("docx/layout")).estimatePageNumbersWith({ guess: true })
       : undefined,
     sections: sections
       .filter((s) => s.children.length)

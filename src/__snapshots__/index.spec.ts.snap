@@ -11763,7 +11763,7 @@ exports[`e2e > heading 1`] = `
           xml:space="preserve"
         >Alpha</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >aaaa</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+        >aaaa ⇒ bbbb</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading2"
         /></w:pPr><w:r><w:t xml:space="preserve">Bravo</w:t></w:r></w:p><w:p
     ><w:r><w:t xml:space="preserve">bbbb</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
@@ -12808,7 +12808,7 @@ exports[`e2e > heading toc 1`] = `
           xml:space="preserve"
         >Alpha</w:t></w:r><w:bookmarkEnd w:id="1" /></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >aaaa</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+        >aaaa ⇒ bbbb</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading2"
         /></w:pPr><w:bookmarkStart w:name="_Toc2" w:id="2" /><w:r><w:t
           xml:space="preserve"
@@ -13915,7 +13915,7 @@ exports[`e2e > heading toc with options 1`] = `
           xml:space="preserve"
         >Alpha</w:t></w:r><w:bookmarkEnd w:id="1" /></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >aaaa</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+        >aaaa ⇒ bbbb</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading2"
         /></w:pPr><w:bookmarkStart w:name="_Toc2" w:id="2" /><w:r><w:t
           xml:space="preserve"
