@@ -44,6 +44,7 @@ export type FootnoteRegistry = {
     add: (identifier: string) => number[];
 };
 export type ThematicBreakType = "page" | "section" | "line";
+export type DirectionType = "ltr" | "rtl" | "vertical";
 export type WarnFn = (reason: string, node?: mdast.Nodes) => void;
 export type Context = Readonly<{
     render: (node: readonly mdast.RootContent[], ctx?: Context) => DocxContent[];
@@ -55,7 +56,7 @@ export type Context = Readonly<{
     inFootnote?: boolean;
     inCover?: boolean;
     thematicBreak: ThematicBreakType;
-    rtl?: boolean;
+    direction?: DirectionType;
     definition: GetDefinition;
     images: ReadonlyMap<string, DocxImageData | null>;
     footnote: FootnoteRegistry;

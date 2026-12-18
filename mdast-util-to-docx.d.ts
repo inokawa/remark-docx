@@ -1,7 +1,7 @@
 import { Paragraph, LevelFormat, IPropertiesOptions, DocumentProtectionType, UniversalMeasure, IParagraphOptions } from 'docx';
 import { VFile } from 'vfile';
 import { ToPngFn } from './shared.js';
-import { Context, RemarkDocxPlugin, ThematicBreakType } from './types.js';
+import { Context, DirectionType, RemarkDocxPlugin, ThematicBreakType } from './types.js';
 import type * as mdast from "mdast";
 type LoadFn = (url: string, file: VFile) => Promise<ArrayBuffer | Uint8Array>;
 export interface ImageOptions {
@@ -105,7 +105,7 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
      * Direction of texts.
      * @default "ltr"
      */
-    direction?: "ltr" | "rtl" | "vertical";
+    direction?: DirectionType;
     /**
      * An option to override the text format of ordered list.
      * See https://docx.js.org/#/usage/numbering?id=level-options for more details.
