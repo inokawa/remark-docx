@@ -128,7 +128,7 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
     cover?: boolean;
     /**
      * Insert a table of contents generated from headings at the beginning of the document, or after the cover page.
-     * Its page numbers are written with `estimatePageNumbers` of `docx/layout`. See https://docx.js.org/#/usage/table-of-contents for details.
+     * Its page numbers are written with `estimatePageNumbersWith({ guess: true })` of `docx/layout`. See https://docx.js.org/#/usage/table-of-contents for details.
      */
     toc?: boolean | TocOptions;
     /**
