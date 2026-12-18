@@ -682,6 +682,10 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
     styleMap: {
       ...(style.link && { span: HYPERLINK_STYLE_ID }),
       ...(ctx.inCover && { h1: HeadingLevel.TITLE }),
+      ...(ctx.inFootnote && {
+        "p, div, li, dt, dd, th, td, details, summary, figcaption, section, article, address, blockquote, pre":
+          FOOTNOTE_TEXT_STYLE_ID,
+      }),
     },
     onWarning: ({ message }) => {
       ctx.warn(

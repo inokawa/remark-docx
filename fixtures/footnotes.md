@@ -31,6 +31,10 @@ This is a **bold text[^bold]** and _italic[^italic]_.
 
 Table between paragraphs[^table], only a table[^table-only] and HTML table[^table-html].
 
+### HTML in Footnotes
+
+Paragraphs, a blockquote, a list and code in HTML[^html].
+
 ### Empty Footnotes
 
 No content[^empty].
@@ -91,6 +95,8 @@ Again[^1], again in a [link[^1]](https://example.com) and from a footnote[^refer
 [^table-html]: Before the table.
 
     <table><tr><td>a</td></tr></table>
+
+[^html]: <p>Paragraph</p><blockquote><p>Blockquote</p></blockquote><ul><li>Item</li></ul><pre>Code</pre>
 
 [^empty]:
 
