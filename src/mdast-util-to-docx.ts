@@ -361,7 +361,7 @@ export const docxParagraph = (
   });
 };
 
-const docxTextLines = (value: string): TextRun[] => {
+const docxVerbatimRuns = (value: string): TextRun[] => {
   return value.split(/\r?\n/).map(
     (line, index) =>
       new TextRun({
@@ -708,7 +708,7 @@ const buildCode: NodeBuilder<"code"> = (node, ctx) => {
   );
   return docxParagraph(
     {
-      children: docxTextLines(node.value),
+      children: docxVerbatimRuns(node.value),
       // Code is written from left to right in any language
       bidirectional: false,
     },
@@ -722,7 +722,7 @@ const buildMath: NodeBuilder<"math"> = (node, ctx) => {
     {
       children: math
         ? [new MathParagraph({ children: [math] })]
-        : docxTextLines(node.value),
+        : docxVerbatimRuns(node.value),
     },
     ctx,
   );
