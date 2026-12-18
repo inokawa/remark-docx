@@ -360,18 +360,57 @@ describe("e2e", () => {
     };
 
     it("page", async () => {
-      expect(await extents("![](3000x300.svg)")).toEqual([[602, 60]]);
-      expect(await extents("![](500x5000.svg)")).toEqual([[93, 931]]);
+      expect(
+        await extents(
+          "![](3000x300.svg) ![](500x5000.svg)\n\n|![](3000x300.svg) ![](500x5000.svg)|\n|-|",
+        ),
+      ).toEqual([
+        [602, 60],
+        [93, 931],
+        [587, 59],
+        [93, 931],
+      ]);
     });
 
     it("landscape", async () => {
       expect(
-        await extents("![](3000x300.svg) ![](500x5000.svg)", {
-          orientation: "landscape",
-        }),
+        await extents(
+          "![](3000x300.svg) ![](500x5000.svg)\n\n|![](3000x300.svg) ![](500x5000.svg)|\n|-|",
+          { orientation: "landscape" },
+        ),
       ).toEqual([
         [931, 93],
         [60, 602],
+        [916, 92],
+        [60, 602],
+      ]);
+    });
+
+    it("vertical", async () => {
+      expect(
+        await extents(
+          "![](3000x300.svg) ![](500x5000.svg)\n\n|![](3000x300.svg) ![](500x5000.svg)|\n|-|",
+          { direction: "vertical" },
+        ),
+      ).toEqual([
+        [602, 60],
+        [93, 931],
+        [602, 60],
+        [92, 916],
+      ]);
+    });
+
+    it("vertical landscape", async () => {
+      expect(
+        await extents(
+          "![](3000x300.svg) ![](500x5000.svg)\n\n|![](3000x300.svg) ![](500x5000.svg)|\n|-|",
+          { direction: "vertical", orientation: "landscape" },
+        ),
+      ).toEqual([
+        [931, 93],
+        [60, 602],
+        [931, 93],
+        [59, 587],
       ]);
     });
 

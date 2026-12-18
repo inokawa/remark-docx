@@ -49,6 +49,7 @@ import GithubSlugger from "github-slugger";
 import { toString } from "mdast-util-to-string";
 import type {
   Context,
+  DirectionType,
   DocxContent,
   DocxImageData,
   ListContext,
@@ -202,7 +203,7 @@ export interface DocxOptions extends Pick<
    * Direction of texts.
    * @default "ltr"
    */
-  direction?: "ltr" | "rtl" | "vertical";
+  direction?: DirectionType;
   /**
    * An option to override the text format of ordered list.
    * See https://docx.js.org/#/usage/numbering?id=level-options for more details.
@@ -276,10 +277,11 @@ const textIndent = (
 const maxImageSize = (ctx: Context): { width: number; height: number } => {
   const { left, right } = textIndent(ctx.quote, ctx.list);
   // twip to px
-  return {
-    width: ((ctx.width - left - right) / 1440) * 96,
-    height: (ctx.height / 1440) * 96,
-  };
+  const width = ((ctx.width - left - right) / 1440) * 96;
+  const height = (ctx.height / 1440) * 96;
+  return ctx.direction === "vertical"
+    ? { width: height, height: width }
+    : { width, height };
 };
 
 const imageTransformation = (
@@ -314,7 +316,7 @@ export const docxParagraph = (
   options: IParagraphOptions,
   ctx: Context,
 ): Paragraph => {
-  const { quote, list, rtl, inFootnote } = ctx;
+  const { quote, list, direction, inFootnote } = ctx;
   const { left, right } = textIndent(quote, list);
   // Footnotes keep their text style in blockquotes, so indent them directly instead of the Quote style
   const quoteStyle = quote != null && !options.heading && !inFootnote;
@@ -354,7 +356,8 @@ export const docxParagraph = (
         (inFootnote && !options.heading ? FOOTNOTE_TEXT_STYLE_ID : undefined)),
     indent,
     numbering,
-    bidirectional: rtl ? (options.bidirectional ?? true) : undefined,
+    bidirectional:
+      direction === "rtl" ? (options.bidirectional ?? true) : undefined,
   });
 };
 
@@ -558,7 +561,7 @@ const buildTable: NodeBuilder<"table"> = (node, ctx) => {
           }),
         }),
     ),
-    visuallyRightToLeft: ctx.rtl,
+    visuallyRightToLeft: ctx.direction === "rtl" || undefined,
   });
 };
 
@@ -665,13 +668,13 @@ const toHtml = (nodes: readonly mdast.RootContent[], ctx: Context): string =>
 const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
   const element = ctx.inlineHtml.get(node);
   // Apply the context of markdown to HTML
-  const { style, rtl } = ctx;
+  const { style, direction } = ctx;
   let value = element ? toHtml(element, ctx) : node.value;
   if (style.bold) value = `<b>${value}</b>`;
   if (style.italic) value = `<i>${value}</i>`;
   if (style.strike) value = `<s>${value}</s>`;
   if (style.link) value = `<span>${value}</span>`;
-  if (rtl) value = `<div dir="rtl">${value}</div>`;
+  if (direction === "rtl") value = `<div dir="rtl">${value}</div>`;
 
   // Paragraphs from docx.js can't be indented or numbered afterwards, so wrap runs with a paragraph instead.
   const paragraph = !element && (ctx.quote != null || !!ctx.list);
@@ -746,7 +749,7 @@ const buildFootnote = (
   return contents;
 };
 
-const buildText: NodeBuilder<"text"> = ({ value }, { style, rtl }) => {
+const buildText: NodeBuilder<"text"> = ({ value }, { style, direction }) => {
   return new TextRun({
     text: value,
     bold: style.bold,
@@ -755,7 +758,7 @@ const buildText: NodeBuilder<"text"> = ({ value }, { style, rtl }) => {
     highlight: style.inlineCode ? "lightGray" : undefined,
     // https://docx.js.org/#/usage/hyperlinks?id=styling-hyperlinks
     style: style.link ? HYPERLINK_STYLE_ID : undefined,
-    rightToLeft: rtl,
+    rightToLeft: direction === "rtl" || undefined,
     // The value is source code, not natural language to check spelling
     noProof: style.inlineCode,
   });
@@ -1293,6 +1296,9 @@ export const mdastToDocx = async (
   const bodyWidth = orientation === "landscape" ? pageHeight : pageWidth;
   const bodyHeight = orientation === "landscape" ? pageWidth : pageHeight;
   const contentWidth = bodyWidth - marginLeft - marginRight - marginGutter;
+  const contentHeight = bodyHeight - marginTop - marginBottom;
+  const vertical = direction === "vertical";
+  const lineWidth = vertical ? contentHeight : contentWidth;
   const columnCount = columns || 1;
 
   // Numbered in the order of rendering
@@ -1326,11 +1332,11 @@ export const mdastToDocx = async (
       }
       return results;
     },
-    width: (contentWidth - COLUMN_SPACE * (columnCount - 1)) / columnCount,
-    height: bodyHeight - marginTop - marginBottom,
+    width: (lineWidth - COLUMN_SPACE * (columnCount - 1)) / columnCount,
+    height: vertical ? contentWidth : contentHeight,
+    direction,
     style: {},
     thematicBreak,
-    rtl: direction === "rtl" || undefined,
     definition,
     images,
     footnote: {
@@ -1384,7 +1390,7 @@ export const mdastToDocx = async (
       sections.push({
         children: ctx.render(rest.slice(0, end), {
           ...ctx,
-          width: contentWidth,
+          width: lineWidth,
           inCover: true,
         }),
         cover: true,
@@ -1482,7 +1488,7 @@ export const mdastToDocx = async (
         }
       : undefined,
     page: {
-      textDirection: direction === "vertical" ? "tbRl" : undefined,
+      textDirection: vertical ? "tbRl" : undefined,
       size: { width: pageWidth, height: pageHeight, orientation },
       margin: {
         top: marginTop,
@@ -1511,7 +1517,7 @@ export const mdastToDocx = async (
             paragraph: {
               spacing: spacing ? { after: toTwip(spacing) } : undefined,
               // For paragraphs not from Markdown, such as the table of contents
-              bidirectional: ctx.rtl,
+              bidirectional: direction === "rtl" || undefined,
               // docx.js writes bidirectional though its type doesn't have it
             } as IParagraphStylePropertiesOptions,
           },
