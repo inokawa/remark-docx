@@ -6,7 +6,7 @@
 
 > `const` **browserToPng**: (`__namedParameters`) => `Promise`\<`ArrayBuffer`\>
 
-Defined in: [src/shared.ts:12](https://github.com/inokawa/remark-docx/blob/9d2191057aacb2fb24e4553f9d3f3526c832175f/src/shared.ts#L12)
+Defined in: [src/shared.ts:12](https://github.com/inokawa/remark-docx/blob/2c8536868483fa78072b27e128801aef241b217b/src/shared.ts#L12)
 
 Converts images to PNG with canvas. Works only on browser.
 
