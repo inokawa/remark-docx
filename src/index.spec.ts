@@ -101,6 +101,21 @@ describe("e2e", () => {
     expect(xml).not.toContain("secret");
   });
 
+  it("empty document", async () => {
+    const file = await processor({ orientation: "landscape" }).process("");
+    expect(readXml(file.value, "word/document.xml")).toContain(
+      '<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>',
+    );
+  });
+
+  it("toc in empty section", async () => {
+    const file = await processor({
+      toc: true,
+      thematicBreak: "section",
+    }).process("---\n\ncontent");
+    expect(readXml(file.value, "word/document.xml")).toContain("TOC \\");
+  });
+
   it("author", async () => {
     const named = await processor({ creator: "Alice" }).process("content");
     const namedXml = readXml(named.value, "docProps/core.xml");
