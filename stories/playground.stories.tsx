@@ -308,6 +308,7 @@ const Component = ({ text: initialText }: { text: string }) => {
       <style>{`
         @media (max-width: 768px) {
           .pane:not(.active) { position: absolute; inset: 0; visibility: hidden; }
+          .download { display: none; }
         }
         @media (min-width: 769px) {
           .pane-select { display: none; }
@@ -324,6 +325,7 @@ const Component = ({ text: initialText }: { text: string }) => {
           <option>options</option>
         </select>{" "}
         <button
+          className="download"
           disabled={!options.title}
           onClick={async () => {
             const buffer = await toDocx(text, options);
