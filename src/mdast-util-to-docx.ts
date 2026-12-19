@@ -1029,6 +1029,8 @@ const deepMerge = <T extends object>(a: T, b: T): T => {
   for (const k of Object.keys(b) as (keyof T)[]) {
     const prev = a[k];
     const next = b[k];
+    // undefined is the same as not given, like in other options
+    if (next === undefined) continue;
     if (Array.isArray(prev) && Array.isArray(next)) {
       res[k] = [...prev, ...next] as T[keyof T];
     } else if (prev && next && typeof prev === "object") {
