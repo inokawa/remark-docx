@@ -758,7 +758,16 @@ const buildFootnote = (
     noteCtx,
   );
   // Footnotes must start with a paragraph for the number, and end with a paragraph
-  if (!(contents.at(0) instanceof Paragraph)) {
+  const first = contents.at(0);
+  if (first instanceof Paragraph) {
+    // Word writes a space after the number when it inserts a footnote
+    first.addRunToFront(
+      new TextRun({
+        text: " ",
+        rightToLeft: ctx.direction === "rtl" || undefined,
+      }),
+    );
+  } else {
     contents.unshift(docxParagraph({}, noteCtx));
   }
   if (!(contents.at(-1) instanceof Paragraph)) {

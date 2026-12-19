@@ -9974,16 +9974,22 @@ exports[`e2e > footnotes 3`] = `
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
           xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
+          xml:space="preserve"
         >Here is the footnote definition.</w:t></w:r></w:p></w:footnote><w:footnote
     w:id="2"
   ><w:p><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
           xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
+          xml:space="preserve"
         >Heading.</w:t></w:r></w:p></w:footnote><w:footnote w:id="3"><w:p><w:pPr
       ><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
           xml:space="preserve"
         >Footnote definition.</w:t></w:r></w:p></w:footnote><w:footnote
     w:id="4"
@@ -9991,11 +9997,15 @@ exports[`e2e > footnotes 3`] = `
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
           xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
+          xml:space="preserve"
         >String identifier with dashes.</w:t></w:r></w:p></w:footnote><w:footnote
     w:id="5"
   ><w:p><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
           xml:space="preserve"
         >Here’s one with multiple paragraphs and code.</w:t></w:r></w:p><w:p
     ><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:t
@@ -10027,10 +10037,14 @@ exports[`e2e > footnotes 3`] = `
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
           xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
+          xml:space="preserve"
         >Unordered list.</w:t></w:r></w:p></w:footnote><w:footnote w:id="7"><w:p
     ><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
           xml:space="preserve"
         >Nested list item.</w:t></w:r></w:p></w:footnote><w:footnote
     w:id="8"
@@ -10038,15 +10052,21 @@ exports[`e2e > footnotes 3`] = `
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
           xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
+          xml:space="preserve"
         >Ordered list.</w:t></w:r></w:p></w:footnote><w:footnote w:id="9"><w:p
     ><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
           xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
+          xml:space="preserve"
         >Blockquote.</w:t></w:r></w:p></w:footnote><w:footnote w:id="10"><w:p
     ><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
           xml:space="preserve"
         >Link to </w:t></w:r><w:hyperlink
         w:history="1"
@@ -10058,19 +10078,27 @@ exports[`e2e > footnotes 3`] = `
         >.</w:t></w:r></w:p></w:footnote><w:footnote w:id="11"><w:p><w:pPr
       ><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteRef /></w:r><w:r><w:rPr><w:b /><w:bCs
-          /></w:rPr><w:t xml:space="preserve">Bold</w:t></w:r><w:r><w:t
+          /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+          xml:space="preserve"
+        >Bold</w:t></w:r><w:r><w:t
           xml:space="preserve"
         > text.</w:t></w:r></w:p></w:footnote><w:footnote w:id="12"><w:p><w:pPr
       ><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteRef /></w:r><w:r><w:rPr><w:i /><w:iCs
-          /></w:rPr><w:t xml:space="preserve">Italic</w:t></w:r><w:r><w:t
+          /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:i /><w:iCs /></w:rPr><w:t
+          xml:space="preserve"
+        >Italic</w:t></w:r><w:r><w:t
           xml:space="preserve"
         > text.</w:t></w:r></w:p></w:footnote><w:footnote w:id="13"><w:p><w:pPr
       ><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
           xml:space="preserve"
         >Before the table.</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
           w:type="auto"
@@ -10176,6 +10204,8 @@ exports[`e2e > footnotes 3`] = `
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
           xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
+          xml:space="preserve"
         >Before the table.</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
           w:type="auto"
           w:w="100"
@@ -10205,6 +10235,8 @@ exports[`e2e > footnotes 3`] = `
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
           xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
+          xml:space="preserve"
         >Paragraph</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="FootnoteText"
         /><w:ind w:left="720" w:right="720" /></w:pPr><w:r><w:t
@@ -10233,6 +10265,8 @@ exports[`e2e > footnotes 3`] = `
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
           xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
+          xml:space="preserve"
         >Refers to a footnote in the body</w:t></w:r><w:fldSimple
         w:instr="NOTEREF _md_footnote_3 \\f \\h"
       ><w:r><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:t
@@ -10255,6 +10289,8 @@ exports[`e2e > footnotes 3`] = `
       ><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
           xml:space="preserve"
         >Referenced only from a footnote.</w:t></w:r></w:p></w:footnote></w:footnotes>
 "
@@ -15736,6 +15772,8 @@ exports[`e2e > html 3`] = `
         /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:t
           xml:space="preserve"
         >footnote</w:t></w:r></w:p></w:footnote></w:footnotes>
 "
@@ -32055,8 +32093,19 @@ exports[`e2e > rtl 1`] = `
             w:val="false"
           /><w:strike w:val="false" /><w:noProof /><w:color
             w:val="24292E"
-          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:sectPr
-    ><w:pgSz w:w="11906" w:h="16838" w:orient="portrait" /><w:pgMar
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:bidi /></w:pPr><w:bookmarkStart
+        w:name="_md_footnote_1"
+        w:id="2"
+      /><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteReference w:id="1" /></w:r><w:bookmarkEnd
+        w:id="2"
+      /></w:p><w:sectPr><w:pgSz
+        w:w="11906"
+        w:h="16838"
+        w:orient="portrait"
+      /><w:pgMar
         w:top="1440"
         w:right="1440"
         w:bottom="1440"
@@ -32328,7 +32377,15 @@ exports[`e2e > rtl 3`] = `
         /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:continuationSeparator
-        /></w:r></w:p></w:footnote></w:footnotes>
+        /></w:r></w:p></w:footnote><w:footnote w:id="1"><w:p><w:pPr><w:pStyle
+          w:val="FootnoteText"
+        /><w:bidi /></w:pPr><w:r><w:rPr><w:rStyle
+            w:val="FootnoteReference"
+          /></w:rPr><w:footnoteRef /></w:r><w:r><w:rPr><w:rtl /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:rtl /></w:rPr><w:t
+          xml:space="preserve"
+        >نص</w:t></w:r></w:p></w:footnote></w:footnotes>
 "
 `;
 
