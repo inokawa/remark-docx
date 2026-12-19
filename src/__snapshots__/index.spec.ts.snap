@@ -17445,7 +17445,7 @@ exports[`e2e > link 1`] = `
   xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash"
   xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex"
 ><w:body><w:p><w:pPr><w:pStyle w:val="Heading1" /></w:pPr><w:bookmarkStart
-        w:name="md_heading_1"
+        w:name="_md_heading_1"
         w:id="1"
       /><w:r><w:t xml:space="preserve">Header</w:t></w:r><w:bookmarkEnd
         w:id="1"
@@ -17462,7 +17462,7 @@ exports[`e2e > link 1`] = `
           xml:space="preserve"
         >This is </w:t></w:r><w:hyperlink
         w:history="1"
-        w:anchor="md_heading_1"
+        w:anchor="_md_heading_1"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           >link to header</w:t></w:r></w:hyperlink><w:r><w:t
@@ -17480,7 +17480,7 @@ exports[`e2e > link 1`] = `
           xml:space="preserve"
         >Titles of </w:t></w:r><w:hyperlink
         w:history="1"
-        w:anchor="md_heading_1"
+        w:anchor="_md_heading_1"
         w:tooltip="Go to &quot;Header&quot;"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
@@ -17518,7 +17518,7 @@ exports[`e2e > link 1`] = `
           xml:space="preserve"
         >, </w:t></w:r><w:hyperlink
         w:history="1"
-        w:anchor="md_heading_1"
+        w:anchor="_md_heading_1"
         w:tooltip="Go to Header"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
@@ -18438,7 +18438,7 @@ exports[`e2e > link heading 1`] = `
             w:val="2"
           /></w:numPr><w:contextualSpacing /></w:pPr><w:hyperlink
         w:history="1"
-        w:anchor="md_heading_1"
+        w:anchor="_md_heading_1"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           >heading</w:t></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
@@ -18447,7 +18447,7 @@ exports[`e2e > link heading 1`] = `
             w:val="2"
           /></w:numPr><w:contextualSpacing /></w:pPr><w:hyperlink
         w:history="1"
-        w:anchor="md_heading_2"
+        w:anchor="_md_heading_2"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           >duplicated heading</w:t></w:r></w:hyperlink></w:p><w:p><w:pPr
@@ -18455,7 +18455,7 @@ exports[`e2e > link heading 1`] = `
             w:val="2"
           /></w:numPr><w:contextualSpacing /></w:pPr><w:hyperlink
         w:history="1"
-        w:anchor="md_heading_3"
+        w:anchor="_md_heading_3"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           >percent-encoded</w:t></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
@@ -18464,7 +18464,7 @@ exports[`e2e > link heading 1`] = `
             w:val="2"
           /></w:numPr><w:contextualSpacing /></w:pPr><w:hyperlink
         w:history="1"
-        w:anchor="md_heading_2"
+        w:anchor="_md_heading_2"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           >reference</w:t></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
@@ -18473,7 +18473,7 @@ exports[`e2e > link heading 1`] = `
             w:val="2"
           /></w:numPr><w:contextualSpacing /></w:pPr><w:hyperlink
         w:history="1"
-        w:anchor="md_heading_4"
+        w:anchor="_md_heading_4"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           >formatted heading</w:t></w:r></w:hyperlink></w:p><w:p><w:pPr
@@ -18481,7 +18481,7 @@ exports[`e2e > link heading 1`] = `
             w:val="2"
           /></w:numPr><w:contextualSpacing /></w:pPr><w:hyperlink
         w:history="1"
-        w:anchor="md_heading_5"
+        w:anchor="_md_heading_5"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           >heading with html</w:t></w:r></w:hyperlink></w:p><w:p><w:pPr
@@ -18489,7 +18489,7 @@ exports[`e2e > link heading 1`] = `
             w:val="2"
           /></w:numPr><w:contextualSpacing /></w:pPr><w:hyperlink
         w:history="1"
-        w:anchor="md_heading_6"
+        w:anchor="_md_heading_6"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           >heading with image</w:t></w:r></w:hyperlink></w:p><w:p><w:pPr
@@ -18497,7 +18497,7 @@ exports[`e2e > link heading 1`] = `
             w:val="2"
           /></w:numPr><w:contextualSpacing /></w:pPr><w:hyperlink
         w:history="1"
-        w:anchor="md_heading_7"
+        w:anchor="_md_heading_7"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           >heading named top</w:t></w:r></w:hyperlink></w:p><w:p><w:pPr
@@ -18541,21 +18541,21 @@ exports[`e2e > link heading 1`] = `
             xml:space="preserve"
           >external</w:t></w:r></w:hyperlink></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading2"
-        /></w:pPr><w:bookmarkStart w:name="md_heading_1" w:id="1" /><w:r><w:t
+        /></w:pPr><w:bookmarkStart w:name="_md_heading_1" w:id="1" /><w:r><w:t
           xml:space="preserve"
         >Section One</w:t></w:r><w:bookmarkEnd w:id="1" /></w:p><w:p><w:pPr
       ><w:pStyle w:val="Heading2" /></w:pPr><w:bookmarkStart
-        w:name="md_heading_2"
+        w:name="_md_heading_2"
         w:id="2"
       /><w:r><w:t xml:space="preserve">Section One</w:t></w:r><w:bookmarkEnd
         w:id="2"
       /></w:p><w:p><w:pPr><w:pStyle w:val="Heading2" /></w:pPr><w:bookmarkStart
-        w:name="md_heading_3"
+        w:name="_md_heading_3"
         w:id="3"
       /><w:r><w:t xml:space="preserve">Section One</w:t></w:r><w:bookmarkEnd
         w:id="3"
       /></w:p><w:p><w:pPr><w:pStyle w:val="Heading2" /></w:pPr><w:bookmarkStart
-        w:name="md_heading_4"
+        w:name="_md_heading_4"
         w:id="4"
       /><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
           xml:space="preserve"
@@ -18566,18 +18566,18 @@ exports[`e2e > link heading 1`] = `
           xml:space="preserve"
         >!</w:t></w:r><w:bookmarkEnd w:id="4" /></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading2"
-        /></w:pPr><w:bookmarkStart w:name="md_heading_5" w:id="5" /><w:r><w:rPr
+        /></w:pPr><w:bookmarkStart w:name="_md_heading_5" w:id="5" /><w:r><w:rPr
         ><w:b /><w:bCs /></w:rPr><w:t
           xml:space="preserve"
         >Foo</w:t></w:r><w:bookmarkEnd w:id="5" /></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading2"
-        /></w:pPr><w:bookmarkStart w:name="md_heading_6" w:id="6" /><w:r><w:t
+        /></w:pPr><w:bookmarkStart w:name="_md_heading_6" w:id="6" /><w:r><w:t
           xml:space="preserve"
         >alt</w:t></w:r><w:r><w:t
           xml:space="preserve"
         > Bar</w:t></w:r><w:bookmarkEnd w:id="6" /></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading2"
-        /></w:pPr><w:bookmarkStart w:name="md_heading_7" w:id="7" /><w:r><w:t
+        /></w:pPr><w:bookmarkStart w:name="_md_heading_7" w:id="7" /><w:r><w:t
           xml:space="preserve"
         >Top</w:t></w:r><w:bookmarkEnd w:id="7" /></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading2"

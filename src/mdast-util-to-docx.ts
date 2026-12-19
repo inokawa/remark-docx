@@ -1074,6 +1074,8 @@ export const mdastToDocx = async (
     Set<string>
   >();
   const inlineHtml = new Map<mdast.Html, readonly mdast.RootContent[]>();
+  const nodesInHtml = new Set<mdast.Nodes>();
+  const fragmentsLinkedInHtml = new Set<string>();
   // Children with inline html joined, keyed by the original children
   const joinedChildren = new WeakMap<
     readonly mdast.RootContent[],
@@ -1116,7 +1118,14 @@ export const mdastToDocx = async (
         const url = n.type === "link" ? n.url : definition(n.identifier)?.url;
         if (url?.startsWith("#")) {
           try {
-            fragments.set(url, decodeURIComponent(url.slice(1)));
+            const fragment = decodeURIComponent(url.slice(1));
+            fragments.set(url, fragment);
+            if (
+              nodesInHtml.has(n) ||
+              ancestors.some((a) => nodesInHtml.has(a))
+            ) {
+              fragmentsLinkedInHtml.add(fragment);
+            }
           } catch {
             // Leave malformed fragments unlinked
           }
@@ -1209,6 +1218,7 @@ export const mdastToDocx = async (
             }
           });
           if (c.type === "html" || opened || openTags.length) {
+            nodesInHtml.add(c);
             run.push(c);
             continue;
           }
@@ -1232,7 +1242,12 @@ export const mdastToDocx = async (
   const bookmarks = new Map<mdast.Heading | string, string>();
   for (const [slug, heading] of headings) {
     if (referenced.has(slug)) {
-      bookmarks.set(heading, `md_heading_${bookmarks.size + 1}`);
+      // https://learn.microsoft.com/en-us/office/vba/api/word.bookmarks.showhidden
+      // TODO: docx/html adds "_" to fragments of links in html not starting with a letter, so keep the headings visible for now
+      bookmarks.set(
+        heading,
+        `${fragmentsLinkedInHtml.has(slug) ? "" : "_"}md_heading_${bookmarks.size + 1}`,
+      );
     }
   }
   for (const [url, fragment] of fragments) {
