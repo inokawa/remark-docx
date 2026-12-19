@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-Die3DRiU.js";e();

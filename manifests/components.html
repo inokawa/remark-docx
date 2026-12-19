@@ -758,20 +758,24 @@ export default {
 const Controls = ({
   value: o,
   onChange,
+  className,
 }: {
   value: DocxOptions;
   onChange: (o: DocxOptions) =&gt; void;
+  className: string;
 }) =&gt; {
   const width = o.size?.width ?? sectionPageSizeDefaults.WIDTH;
   const height = o.size?.height ?? sectionPageSizeDefaults.HEIGHT;
   return (
     &lt;div
+      className={className}
       style={{
         display: &quot;grid&quot;,
         gridTemplateColumns: &quot;auto 6em&quot;,
         alignContent: &quot;start&quot;,
         gap: 4,
         padding: 4,
+        overflowY: &quot;auto&quot;,
       }}
     &gt;
       {PROPERTIES.map((k) =&gt; (
@@ -946,6 +950,7 @@ const Controls = ({
 const Component = ({ text: initialText }: { text: string }) =&gt; {
   const [text, setText] = useState(initialText);
   const [options, setOptions] = useState&lt;DocxOptions&gt;({ title: &quot;example&quot; });
+  const [pane, setPane] = useState(&quot;preview&quot;);
   const previewRef = useRef&lt;HTMLDivElement&gt;(null);
 
   const render = useMemo(
@@ -981,7 +986,24 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
         fontSize: &quot;10.5pt&quot;,
       }}
     &gt;
+      &lt;style&gt;{`
+        @media (max-width: 768px) {
+          .pane:not(.active) { position: absolute; inset: 0; visibility: hidden; }
+        }
+        @media (min-width: 769px) {
+          .pane-select { display: none; }
+        }
+      `}&lt;/style&gt;
       &lt;div&gt;
+        &lt;select
+          className=&quot;pane-select&quot;
+          value={pane}
+          onChange={(e) =&gt; setPane(e.target.value)}
+        &gt;
+          &lt;option&gt;markdown&lt;/option&gt;
+          &lt;option&gt;preview&lt;/option&gt;
+          &lt;option&gt;options&lt;/option&gt;
+        &lt;/select&gt;{&quot; &quot;}
         &lt;button
           disabled={!options.title}
           onClick={async () =&gt; {
@@ -993,13 +1015,17 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
         &lt;/button&gt;{&quot; &quot;}
         &lt;span&gt;Live preview may be different from the real Word rendering&lt;/span&gt;
       &lt;/div&gt;
-      &lt;div style={{ flex: 1, display: &quot;flex&quot;, minHeight: 0 }}&gt;
+      &lt;div
+        style={{ flex: 1, display: &quot;flex&quot;, minHeight: 0, position: &quot;relative&quot; }}
+      &gt;
         &lt;textarea
+          className={pane === &quot;markdown&quot; ? &quot;pane active&quot; : &quot;pane&quot;}
           style={{ flex: 1, minWidth: 0, resize: &quot;none&quot; }}
           defaultValue={initialText}
           onChange={(e) =&gt; setText(e.target.value)}
         /&gt;
         &lt;div
+          className={pane === &quot;preview&quot; ? &quot;pane active&quot; : &quot;pane&quot;}
           style={{
             flex: 1,
             minWidth: 0,
@@ -1017,7 +1043,11 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
             }}
           /&gt;
         &lt;/div&gt;
-        &lt;Controls value={options} onChange={setOptions} /&gt;
+        &lt;Controls
+          className={pane === &quot;options&quot; ? &quot;pane active&quot; : &quot;pane&quot;}
+          value={options}
+          onChange={setOptions}
+        /&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   );
@@ -1273,20 +1303,24 @@ export default {
 const Controls = ({
   value: o,
   onChange,
+  className,
 }: {
   value: DocxOptions;
   onChange: (o: DocxOptions) =&gt; void;
+  className: string;
 }) =&gt; {
   const width = o.size?.width ?? sectionPageSizeDefaults.WIDTH;
   const height = o.size?.height ?? sectionPageSizeDefaults.HEIGHT;
   return (
     &lt;div
+      className={className}
       style={{
         display: &quot;grid&quot;,
         gridTemplateColumns: &quot;auto 6em&quot;,
         alignContent: &quot;start&quot;,
         gap: 4,
         padding: 4,
+        overflowY: &quot;auto&quot;,
       }}
     &gt;
       {PROPERTIES.map((k) =&gt; (
@@ -1461,6 +1495,7 @@ const Controls = ({
 const Component = ({ text: initialText }: { text: string }) =&gt; {
   const [text, setText] = useState(initialText);
   const [options, setOptions] = useState&lt;DocxOptions&gt;({ title: &quot;example&quot; });
+  const [pane, setPane] = useState(&quot;preview&quot;);
   const previewRef = useRef&lt;HTMLDivElement&gt;(null);
 
   const render = useMemo(
@@ -1496,7 +1531,24 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
         fontSize: &quot;10.5pt&quot;,
       }}
     &gt;
+      &lt;style&gt;{`
+        @media (max-width: 768px) {
+          .pane:not(.active) { position: absolute; inset: 0; visibility: hidden; }
+        }
+        @media (min-width: 769px) {
+          .pane-select { display: none; }
+        }
+      `}&lt;/style&gt;
       &lt;div&gt;
+        &lt;select
+          className=&quot;pane-select&quot;
+          value={pane}
+          onChange={(e) =&gt; setPane(e.target.value)}
+        &gt;
+          &lt;option&gt;markdown&lt;/option&gt;
+          &lt;option&gt;preview&lt;/option&gt;
+          &lt;option&gt;options&lt;/option&gt;
+        &lt;/select&gt;{&quot; &quot;}
         &lt;button
           disabled={!options.title}
           onClick={async () =&gt; {
@@ -1508,13 +1560,17 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
         &lt;/button&gt;{&quot; &quot;}
         &lt;span&gt;Live preview may be different from the real Word rendering&lt;/span&gt;
       &lt;/div&gt;
-      &lt;div style={{ flex: 1, display: &quot;flex&quot;, minHeight: 0 }}&gt;
+      &lt;div
+        style={{ flex: 1, display: &quot;flex&quot;, minHeight: 0, position: &quot;relative&quot; }}
+      &gt;
         &lt;textarea
+          className={pane === &quot;markdown&quot; ? &quot;pane active&quot; : &quot;pane&quot;}
           style={{ flex: 1, minWidth: 0, resize: &quot;none&quot; }}
           defaultValue={initialText}
           onChange={(e) =&gt; setText(e.target.value)}
         /&gt;
         &lt;div
+          className={pane === &quot;preview&quot; ? &quot;pane active&quot; : &quot;pane&quot;}
           style={{
             flex: 1,
             minWidth: 0,
@@ -1532,7 +1588,11 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
             }}
           /&gt;
         &lt;/div&gt;
-        &lt;Controls value={options} onChange={setOptions} /&gt;
+        &lt;Controls
+          className={pane === &quot;options&quot; ? &quot;pane active&quot; : &quot;pane&quot;}
+          value={options}
+          onChange={setOptions}
+        /&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   );
