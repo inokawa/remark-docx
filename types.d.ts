@@ -29,6 +29,7 @@ export type ListContext = Readonly<{
     numbers: readonly number[];
     continuation?: boolean;
     tight?: boolean;
+    end?: boolean;
     meta: Readonly<{
         type: "bullet";
     } | {
