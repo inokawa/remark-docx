@@ -123,13 +123,17 @@ export const shikiPlugin = ({
                         fill: bgColor,
                       }
                     : undefined,
-                  bold: !!(style & (2 satisfies FontStyle.Bold)),
-                  italics: !!(style & (1 satisfies FontStyle.Italic)),
+                  // false would be written and override the styles option
+                  bold: !!(style & (2 satisfies FontStyle.Bold)) || undefined,
+                  italics:
+                    !!(style & (1 satisfies FontStyle.Italic)) || undefined,
                   underline:
                     style & (4 satisfies FontStyle.Underline)
                       ? { type: "single", color: fg }
                       : undefined,
-                  strike: !!(style & (8 satisfies FontStyle.Strikethrough)),
+                  strike:
+                    !!(style & (8 satisfies FontStyle.Strikethrough)) ||
+                    undefined,
                   // The value is source code, not natural language to check spelling
                   noProof: true,
                 });

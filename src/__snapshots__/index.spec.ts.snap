@@ -5662,282 +5662,145 @@ exports[`e2e > code 1`] = `
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="C586C0" /></w:rPr><w:t
-          xml:space="preserve"
-        >@font-face</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="C586C0"
+          /></w:rPr><w:t xml:space="preserve">@font-face</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        >font-family</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">: Chunkfive;</w:t></w:r></w:p><w:p
+    ><w:pPr><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >font-family</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >  </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">src</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >: Chunkfive;</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >: </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="DCDCAA"
+          /></w:rPr><w:t xml:space="preserve">url</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        >(</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t
           xml:space="preserve"
-        >src</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >: </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
-          xml:space="preserve"
-        >url</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >(</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >&quot;Chunkfive.otf&quot;</w:t></w:r><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
+        >&quot;Chunkfive.otf&quot;</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">);</w:t></w:r></w:p><w:p><w:pPr
       ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:b w:val="false" /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">}</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr></w:p><w:p
-    ><w:pPr><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
-      ><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D7BA7D" /></w:rPr><w:t
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >body</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >}</w:t></w:r></w:p><w:p><w:pPr><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr></w:p><w:p><w:pPr><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D7BA7D"
+          /></w:rPr><w:t xml:space="preserve">body</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >,</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D7BA7D" /></w:rPr><w:t
-          xml:space="preserve"
-        >.usertext</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D7BA7D"
+          /></w:rPr><w:t xml:space="preserve">.usertext</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        >color</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">: </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
           xml:space="preserve"
-        >color</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >#f0f0f0</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >: </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
+        >  </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">background</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >#f0f0f0</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >: </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t xml:space="preserve">#600</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >background</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >: </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >#600</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >font-family</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >font-family</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t
           xml:space="preserve"
         >: Chunkfive, sans;</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        >--heading-1</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">: </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
           xml:space="preserve"
-        >--heading-1</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >30px</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">/</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
           xml:space="preserve"
-        >: </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
+        >32px</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
           xml:space="preserve"
-        >30px</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >Helvetica</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">, </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
           xml:space="preserve"
-        >/</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
-          xml:space="preserve"
-        >32px</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >Helvetica</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >, </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >sans-serif</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >sans-serif</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >}</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
@@ -5947,929 +5810,354 @@ exports[`e2e > code 1`] = `
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="C586C0" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="C586C0"
+          /></w:rPr><w:t xml:space="preserve">@import</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >@import</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="DCDCAA"
+          /></w:rPr><w:t xml:space="preserve">url</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
-          xml:space="preserve"
-        >url</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >(</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >print.css</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >(</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">print.css</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >);</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="C586C0" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="C586C0"
+          /></w:rPr><w:t xml:space="preserve">@media</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >@media</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >print</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t xml:space="preserve">print</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D7BA7D" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D7BA7D" /></w:rPr><w:t
+        >a</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">[</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >a</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >href</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">^=</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
           xml:space="preserve"
-        >[</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        >&quot;http&quot;</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">]</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D7BA7D" /></w:rPr><w:t
           xml:space="preserve"
-        >href</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >::after</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> {</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >^=</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
+        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">content</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >&quot;http&quot;</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >: </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="DCDCAA"
+          /></w:rPr><w:t xml:space="preserve">attr</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >]</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D7BA7D" /></w:rPr><w:t
-          xml:space="preserve"
-        >::after</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >content</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >: </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
-          xml:space="preserve"
-        >attr</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >(</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >href</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >(</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">href</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >);</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >  }</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  }</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >}</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="569CD6" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">function</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >function</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="DCDCAA"
+          /></w:rPr><w:t xml:space="preserve">$initHighlight</w:t></w:r><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
+        >(</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">block</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >$initHighlight</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >(</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >block</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >, </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >cls</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >, </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">cls</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >) {</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
+        >try</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> {</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >try</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="C586C0"
+          /></w:rPr><w:t xml:space="preserve">if</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > (</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">cls</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
+        >.</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="DCDCAA"
+          /></w:rPr><w:t xml:space="preserve">search</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >if</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >(</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D16969"
+          /></w:rPr><w:t xml:space="preserve">/</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
           xml:space="preserve"
-        > (</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        >\\b</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D16969"
+          /></w:rPr><w:t xml:space="preserve">no</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D7BA7D" /></w:rPr><w:t
           xml:space="preserve"
-        >cls</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >\\-</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D16969"
+          /></w:rPr><w:t xml:space="preserve">highlight</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
           xml:space="preserve"
-        >.</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
+        >\\b</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D16969"
+          /></w:rPr><w:t xml:space="preserve">/</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >search</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >(</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D16969" /></w:rPr><w:t
-          xml:space="preserve"
-        >/</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
-          xml:space="preserve"
-        >\\b</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D16969" /></w:rPr><w:t
-          xml:space="preserve"
-        >no</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D7BA7D" /></w:rPr><w:t
-          xml:space="preserve"
-        >\\-</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D16969" /></w:rPr><w:t
-          xml:space="preserve"
-        >highlight</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
-          xml:space="preserve"
-        >\\b</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D16969" /></w:rPr><w:t
-          xml:space="preserve"
-        >/</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >) != -</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
-          xml:space="preserve"
-        >1</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >) != -</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="B5CEA8"
+          /></w:rPr><w:t xml:space="preserve">1</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >)</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">      </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
           xml:space="preserve"
-        >      </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
+        >return</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
           xml:space="preserve"
-        >return</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >process</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">(</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
+        >block</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">, </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        >process</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >true</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">, </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
           xml:space="preserve"
-        >(</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        >0x0F</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">) +</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >block</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >             </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t xml:space="preserve">\` class=&quot;</w:t></w:r><w:r
+      ><w:rPr><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        >, </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+        >\${</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">cls</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        >true</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >, </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
-          xml:space="preserve"
-        >0x0F</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >) +</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >             </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >\` class=&quot;</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >\${</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >cls</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >}</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >&quot;\`</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >}</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t xml:space="preserve">&quot;\`</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  } </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
           xml:space="preserve"
-        >  } </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
+        >catch</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> (</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >catch</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >e</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">) {</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > (</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >e</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >) {</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="6A9955" /></w:rPr><w:t
+        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="6A9955"
+          /></w:rPr><w:t
           xml:space="preserve"
         >/* handle exception */</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  }</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >  }</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >  </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="C586C0"
+          /></w:rPr><w:t xml:space="preserve">for</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
+        > (</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">var</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >for</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">i</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > (</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+        > = </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="B5CEA8"
+          /></w:rPr><w:t xml:space="preserve">0</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >var</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > / </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="B5CEA8"
+          /></w:rPr><w:t xml:space="preserve">2</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        >; </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">i</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >i</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > &lt; </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">classes</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > = </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
+        >.</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">length</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >0</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > / </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
-          xml:space="preserve"
-        >2</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >; </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >i</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > &lt; </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >classes</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >.</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >length</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >; </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >i</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >; </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">i</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >++) {</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">    </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
           xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
+        >if</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> (</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
           xml:space="preserve"
-        >if</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >checkCondition</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">(</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        > (</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
+        >classes</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">[</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >checkCondition</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >i</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">]) === </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        >(</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        >undefined</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">)</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >classes</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >      </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">console</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >[</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        >.</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="DCDCAA"
+          /></w:rPr><w:t xml:space="preserve">log</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >i</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >(</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t
           xml:space="preserve"
-        >]) === </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >undefined</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >)</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >      </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >console</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >.</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
-          xml:space="preserve"
-        >log</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >(</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >&apos;undefined&apos;</w:t></w:r><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
+        >&apos;undefined&apos;</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">);</w:t></w:r></w:p><w:p><w:pPr
       ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:b w:val="false" /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">  }</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr></w:p><w:p
-    ><w:pPr><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
-      ><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
-          xml:space="preserve"
-        >return</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > (</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="808080" /></w:rPr><w:t
-          xml:space="preserve"
-        >&lt;</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >div</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="808080" /></w:rPr><w:t
-          xml:space="preserve"
-        >&gt;</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >      </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="808080" /></w:rPr><w:t
-          xml:space="preserve"
-        >&lt;</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
-          xml:space="preserve"
-        >web-component</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="808080" /></w:rPr><w:t
-          xml:space="preserve"
-        >&gt;</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >{</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >block</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >}</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="808080" /></w:rPr><w:t
-          xml:space="preserve"
-        >&lt;/</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
-          xml:space="preserve"
-        >web-component</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="808080" /></w:rPr><w:t
-          xml:space="preserve"
-        >&gt;</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="808080" /></w:rPr><w:t
-          xml:space="preserve"
-        >&lt;/</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >div</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="808080" /></w:rPr><w:t
-          xml:space="preserve"
-        >&gt;</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >  )</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >}</w:t></w:r></w:p><w:p><w:pPr><w:shd
+        >  }</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -6877,502 +6165,302 @@ exports[`e2e > code 1`] = `
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="569CD6" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
           xml:space="preserve"
-        >export</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >return</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> (</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="808080"
+          /></w:rPr><w:t xml:space="preserve">&lt;</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        >$initHighlight</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >div</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="808080"
+          /></w:rPr><w:t xml:space="preserve">&gt;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >      </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="808080"
+          /></w:rPr><w:t xml:space="preserve">&lt;</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
+          xml:space="preserve"
+        >web-component</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="808080"
+          /></w:rPr><w:t xml:space="preserve">&gt;</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+          xml:space="preserve"
+        >{</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">block</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+          xml:space="preserve"
+        >}</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="808080"
+          /></w:rPr><w:t xml:space="preserve">&lt;/</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
+          xml:space="preserve"
+        >web-component</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="808080"
+          /></w:rPr><w:t xml:space="preserve">&gt;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="808080"
+          /></w:rPr><w:t xml:space="preserve">&lt;/</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+          xml:space="preserve"
+        >div</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="808080"
+          /></w:rPr><w:t xml:space="preserve">&gt;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >  )</w:t></w:r></w:p><w:p><w:pPr><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">}</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr></w:p><w:p
+    ><w:pPr><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+          xml:space="preserve"
+        >export</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+          xml:space="preserve"
+        >$initHighlight</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+          xml:space="preserve"
+        >class</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
+          xml:space="preserve"
+        >MyClass</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> {</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >  </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">public</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">static</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">myValue</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >: </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="4EC9B0"
+          /></w:rPr><w:t xml:space="preserve">string</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="569CD6" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        >class</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >constructor</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">(</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
+        >init</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">: </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
           xml:space="preserve"
-        >MyClass</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >string</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">) {</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">this</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+        >.</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">myValue</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >public</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >static</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >myValue</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >: </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
-          xml:space="preserve"
-        >string</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > = </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">init</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >constructor</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >(</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >init</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >: </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
-          xml:space="preserve"
-        >string</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >) {</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >this</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >.</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >myValue</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > = </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >init</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >  }</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  }</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >}</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="C586C0" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="C586C0"
+          /></w:rPr><w:t xml:space="preserve">import</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >import</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">fs</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        > = </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="C586C0"
+          /></w:rPr><w:t xml:space="preserve">require</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >fs</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > = </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
-          xml:space="preserve"
-        >require</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >(</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >&quot;fs&quot;</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >(</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t xml:space="preserve">&quot;fs&quot;</w:t></w:r><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >);</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="569CD6" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">module</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >module</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
-          xml:space="preserve"
-        >MyModule</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="4EC9B0"
+          /></w:rPr><w:t xml:space="preserve">MyModule</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
+        >export</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        >export</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >interface</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+        >MyInterface</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        >interface</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >extends</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
+        >Other</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> {</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >MyInterface</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">myProperty</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >extends</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
-          xml:space="preserve"
-        >Other</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >myProperty</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >: </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
-          xml:space="preserve"
-        >any</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >: </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="4EC9B0"
+          /></w:rPr><w:t xml:space="preserve">any</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >  }</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  }</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >}</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="569CD6" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">declare</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >declare</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">magicNumber</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >magicNumber</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >number</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">number</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">myArray</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >myArray</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >.</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="DCDCAA"
+          /></w:rPr><w:t xml:space="preserve">forEach</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >.</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
+        >(() </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">=&gt;</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >forEach</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >(() </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >=&gt;</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > { }); </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="6A9955" /></w:rPr><w:t
+        > { }); </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="6A9955"
+          /></w:rPr><w:t
           xml:space="preserve"
         >// fat arrow syntax</w:t></w:r></w:p><w:p><w:r><w:rPr><w:noProof
           /></w:rPr><w:t xml:space="preserve">unknown lang</w:t></w:r></w:p><w:p
@@ -7382,41 +6470,21 @@ exports[`e2e > code 1`] = `
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /><w:ind w:left="400" /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+        /><w:ind w:left="400" /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >const</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="4FC1FF"
+          /></w:rPr><w:t xml:space="preserve">first</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4FC1FF" /></w:rPr><w:t
+        > = </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t
           xml:space="preserve"
-        >first</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > = </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >&quot;in a list item&quot;</w:t></w:r><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
+        >&quot;in a list item&quot;</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
       ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="0" /><w:numId
@@ -7427,121 +6495,66 @@ exports[`e2e > code 1`] = `
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /><w:ind w:left="400" /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+        /><w:ind w:left="400" /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >const</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="4FC1FF"
+          /></w:rPr><w:t xml:space="preserve">second</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4FC1FF" /></w:rPr><w:t
+        > = </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t
           xml:space="preserve"
-        >second</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > = </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >&quot;in a list item&quot;</w:t></w:r><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
+        >&quot;in a list item&quot;</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
       ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /><w:ind
           w:left="400"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="569CD6" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >const</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="4FC1FF"
+          /></w:rPr><w:t xml:space="preserve">lines</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4FC1FF" /></w:rPr><w:t
-          xml:space="preserve"
-        >lines</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        > = </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
-          xml:space="preserve"
-        >2</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > = </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="B5CEA8"
+          /></w:rPr><w:t xml:space="preserve">2</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Quote" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:b w:val="false" /><w:bCs w:val="false" /><w:i
-            w:val="false"
-          /><w:iCs w:val="false" /><w:strike w:val="false" /><w:noProof
-          /><w:color w:val="569CD6" /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >const</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="4FC1FF"
+          /></w:rPr><w:t xml:space="preserve">quoted</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="4FC1FF" /></w:rPr><w:t
+        > = </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t
           xml:space="preserve"
-        >quoted</w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >&quot;in a blockquote&quot;</w:t></w:r><w:r><w:rPr><w:noProof
+          /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > = </w:t></w:r><w:r><w:rPr><w:b w:val="false" /><w:bCs
-            w:val="false"
-          /><w:i w:val="false" /><w:iCs w:val="false" /><w:strike
-            w:val="false"
-          /><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >&quot;in a blockquote&quot;</w:t></w:r><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:sectPr
-    ><w:pgSz w:w="11906" w:h="16838" w:orient="portrait" /><w:pgMar
+        >;</w:t></w:r></w:p><w:sectPr><w:pgSz
+        w:w="11906"
+        w:h="16838"
+        w:orient="portrait"
+      /><w:pgMar
         w:top="1440"
         w:right="1440"
         w:bottom="1440"
@@ -32045,56 +31058,27 @@ exports[`e2e > rtl 1`] = `
           w:fill="ffffff"
           w:color="auto"
           w:val="clear"
-        /><w:bidi w:val="false" /></w:pPr><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
+        /><w:bidi w:val="false" /></w:pPr><w:r><w:rPr><w:noProof /><w:color
             w:val="D73A49"
-          /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
-            w:val="24292E"
-          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
+          /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="24292E" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="005CC5"
-          /></w:rPr><w:t xml:space="preserve">a</w:t></w:r><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
-            w:val="24292E"
-          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
+          /></w:rPr><w:t xml:space="preserve">a</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="24292E" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D73A49"
-          /></w:rPr><w:t xml:space="preserve">=</w:t></w:r><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
-            w:val="24292E"
-          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
+          /></w:rPr><w:t xml:space="preserve">=</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="24292E" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="005CC5"
-          /></w:rPr><w:t xml:space="preserve">1</w:t></w:r><w:r><w:rPr><w:b
-            w:val="false"
-          /><w:bCs w:val="false" /><w:i w:val="false" /><w:iCs
-            w:val="false"
-          /><w:strike w:val="false" /><w:noProof /><w:color
-            w:val="24292E"
-          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
-      ><w:bidi /></w:pPr><w:bookmarkStart
+          /></w:rPr><w:t xml:space="preserve">1</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="24292E" /></w:rPr><w:t
+          xml:space="preserve"
+        >;</w:t></w:r></w:p><w:p><w:pPr><w:bidi /></w:pPr><w:bookmarkStart
         w:name="_md_footnote_1"
         w:id="2"
       /><w:r><w:rPr><w:rStyle
