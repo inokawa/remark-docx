@@ -180,6 +180,29 @@ describe("e2e", () => {
     }
   });
 
+  it("styles changing default styles in part", async () => {
+    const md = await fs.readFile(path.join(fixturesDir, "article.md"));
+    const file = await processor({
+      styles: {
+        default: {
+          title: { run: { font: "Arial" } },
+          heading1: { run: { font: "Arial" } },
+          heading2: { run: { font: "Arial" } },
+          heading3: { run: { font: "Arial" } },
+          heading4: { run: { font: "Arial" } },
+          heading5: { run: { font: "Arial" } },
+          heading6: { run: { font: "Arial" } },
+          hyperlink: { run: { bold: true } },
+          footnoteReference: { run: { color: "FF0000" } },
+          footnoteText: { paragraph: { spacing: { before: 120 } } },
+        },
+      },
+    }).process(md);
+    for await (const xml of readDocx(file.value)) {
+      expect(xml).toMatchSnapshot();
+    }
+  });
+
   it("heading", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "heading.md"));
     const file = await processor().process(md);

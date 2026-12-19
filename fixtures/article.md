@@ -35,6 +35,10 @@ aaaaaaaa**bold**_emphasis_~~delete~~`inline code`
 
 This is [link to GitHub.com](https://github.com/).
 
+This is a footnote.[^1]
+
+[^1]: footnote
+
 This is ![image](https://github.githubassets.com/assets/GitHub-Mark-ea2971cee799.png).
 
 > quote
