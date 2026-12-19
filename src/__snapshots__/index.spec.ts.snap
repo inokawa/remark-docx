@@ -3809,12 +3809,10 @@ exports[`e2e > break 1`] = `
           xml:space="preserve"
         >a</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >hard</w:t></w:r><w:r><w:br /><w:t xml:space="preserve" /></w:r><w:r
-      ><w:t xml:space="preserve">break</w:t></w:r></w:p><w:p><w:r><w:br
-          w:type="page"
-        /></w:r></w:p><w:p><w:r><w:t
+        >hard</w:t></w:r><w:r><w:br /></w:r><w:r><w:t
           xml:space="preserve"
-        >b</w:t></w:r></w:p><w:p><w:r><w:t
+        >break</w:t></w:r></w:p><w:p><w:r><w:br w:type="page" /></w:r></w:p><w:p
+    ><w:r><w:t xml:space="preserve">b</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
         >thematic break</w:t></w:r></w:p><w:p><w:r><w:br
           w:type="page"
@@ -4708,8 +4706,9 @@ exports[`e2e > break with cover 1`] = `
             w:linePitch="360"
           /></w:sectPr></w:pPr><w:r><w:t
           xml:space="preserve"
-        >hard</w:t></w:r><w:r><w:br /><w:t xml:space="preserve" /></w:r><w:r
-      ><w:t xml:space="preserve">break</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+        >hard</w:t></w:r><w:r><w:br /></w:r><w:r><w:t
+          xml:space="preserve"
+        >break</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="TOCHeading"
         /></w:pPr><w:r><w:t
           xml:space="preserve"
@@ -14212,18 +14211,16 @@ exports[`e2e > html 1`] = `
           xml:space="preserve"
         > </w:t></w:r><w:r><w:t
           xml:space="preserve"
-        >after line breaks</w:t></w:r><w:r><w:br /><w:t
+        >after line breaks</w:t></w:r><w:r><w:br /></w:r><w:r><w:rPr><w:b
+          /><w:bCs /></w:rPr><w:t xml:space="preserve">like</w:t></w:r><w:r><w:t
           xml:space="preserve"
-        /></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:t xml:space="preserve">this</w:t></w:r><w:r><w:br
+        /></w:r></w:p><w:p><w:r><w:rPr><w:color w:val="FF0000" /></w:rPr><w:t
           xml:space="preserve"
-        >like</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:t
-          xml:space="preserve"
-        >this</w:t></w:r><w:r><w:br /></w:r></w:p><w:p><w:r><w:rPr><w:color
+        >Colored </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /><w:color
             w:val="FF0000"
-          /></w:rPr><w:t xml:space="preserve">Colored </w:t></w:r><w:r><w:rPr
-        ><w:b /><w:bCs /><w:color w:val="FF0000" /></w:rPr><w:t
-          xml:space="preserve"
-        >strong</w:t></w:r><w:r><w:rPr><w:color w:val="FF0000" /></w:rPr><w:t
+          /></w:rPr><w:t xml:space="preserve">strong</w:t></w:r><w:r><w:rPr
+        ><w:color w:val="FF0000" /></w:rPr><w:t
           xml:space="preserve"
         > and </w:t></w:r><w:r><w:rPr><w:color w:val="FF0000" /><w:highlight
             w:val="lightGray"
