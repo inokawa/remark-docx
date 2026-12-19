@@ -989,6 +989,7 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
       &lt;style&gt;{`
         @media (max-width: 768px) {
           .pane:not(.active) { position: absolute; inset: 0; visibility: hidden; }
+          .download { display: none; }
         }
         @media (min-width: 769px) {
           .pane-select { display: none; }
@@ -1005,6 +1006,7 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
           &lt;option&gt;options&lt;/option&gt;
         &lt;/select&gt;{&quot; &quot;}
         &lt;button
+          className=&quot;download&quot;
           disabled={!options.title}
           onClick={async () =&gt; {
             const buffer = await toDocx(text, options);
@@ -1534,6 +1536,7 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
       &lt;style&gt;{`
         @media (max-width: 768px) {
           .pane:not(.active) { position: absolute; inset: 0; visibility: hidden; }
+          .download { display: none; }
         }
         @media (min-width: 769px) {
           .pane-select { display: none; }
@@ -1550,6 +1553,7 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
           &lt;option&gt;options&lt;/option&gt;
         &lt;/select&gt;{&quot; &quot;}
         &lt;button
+          className=&quot;download&quot;
           disabled={!options.title}
           onClick={async () =&gt; {
             const buffer = await toDocx(text, options);
