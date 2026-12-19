@@ -48,4 +48,63 @@ Tight task list:
 - [ ] Apple
 - [x] Banana
 
+Lists next to each other:
+
+- Apple
+- Banana
+* Cherry
+
+Lists next to each other in lists:
+
+- Apple
+  - Banana
+  * Cherry
+- Durian
+  - Elderberry
+* Fig
+
+Ordered lists next to each other:
+
+1. Apple
+2. Banana
+1) Cherry
+
+Lists separated by a comment:
+
+- Apple
+- Banana
+
+<!-- -->
+
+- Cherry
+
+Lists separated by a definition:
+
+- Apple
+- Banana
+
+[fruit]: https://example.com
+
+- Cherry
+
+Lists next to each other in quotes:
+
+> - Apple
+> - Banana
+> * Cherry
+
+List in a quote before a list:
+
+> - Apple
+> - Banana
+
+- Cherry
+
+Loose list before a tight list:
+
+- Apple
+
+- Banana
+* Cherry
+
 Paragraph.
