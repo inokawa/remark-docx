@@ -398,8 +398,10 @@ const buildParagraph: NodeBuilder<"paragraph"> = ({ children }, ctx) => {
     {
       children: ctx.render(children) as ParagraphChild[],
       // Not for later paragraphs of an item, as they have the same style as the text after the list and would lose the space before it
+      // Nor for the end of a list, to space it apart from a list that may follow
       contextualSpacing:
-        (ctx.list?.tight && !ctx.list.continuation) || undefined,
+        (ctx.list?.tight && !ctx.list.continuation && !ctx.list.end) ||
+        undefined,
     },
     ctx,
   );
@@ -442,7 +444,7 @@ const renderContainer = (
     list: ctx.list && { ...ctx.list, continuation: true },
   };
   const results: DocxContent[] = [];
-  for (const child of children) {
+  for (const [i, child] of children.entries()) {
     // Nested lists have their own numbering and code can have a background, so put an empty paragraph for the marker before them
     if (
       !results.length &&
@@ -451,10 +453,20 @@ const renderContainer = (
       (child.type === "list" || child.type === "code")
     ) {
       results.push(
-        buildParagraph({ type: "paragraph", children: [] }, ctx) as Paragraph,
+        buildParagraph(
+          { type: "paragraph", children: [] },
+          { ...ctx, list: { ...ctx.list, end: false } },
+        ) as Paragraph,
       );
     }
-    results.push(...ctx.render([child], results.length ? restCtx : ctx));
+    let childCtx = results.length ? restCtx : ctx;
+    if (childCtx.list && i < children.length - 1) {
+      childCtx = {
+        ...childCtx,
+        list: { ...childCtx.list, end: child.type === "list" },
+      };
+    }
+    results.push(...ctx.render([child], childCtx));
   }
   return results;
 };
@@ -482,6 +494,8 @@ const buildList: NodeBuilder<"list"> = (
       ? parentMeta.reference
       : undefined;
 
+  const end = !ctx.list || !!ctx.list.end;
+
   return children.flatMap((child, i) => {
     const numbers = [...parentNumbers, ordered ? (start ?? 1) + i : 1];
     let meta: ListContext["meta"] = { type: "bullet" };
@@ -490,7 +504,10 @@ const buildList: NodeBuilder<"list"> = (
       reference = ctx.orderedId(numbers.slice(-LIST_LEVELS), reference);
       meta = { type: "ordered", reference };
     }
-    return ctx.render([child], { ...ctx, list: { numbers, meta, tight } });
+    return ctx.render([child], {
+      ...ctx,
+      list: { numbers, meta, tight, end: end && i === children.length - 1 },
+    });
   });
 };
 
