@@ -6,7 +6,7 @@
 
 > **RemarkDocxPlugin** = (`ctx`) => `Promise`\<`NodeBuilders`\>
 
-Defined in: [src/types.ts:97](https://github.com/inokawa/remark-docx/blob/2c8536868483fa78072b27e128801aef241b217b/src/types.ts#L97)
+Defined in: [src/types.ts:98](https://github.com/inokawa/remark-docx/blob/90be7fe109979b09ed386a158b30d695b21fea43/src/types.ts#L98)
 
 ## Parameters
 
