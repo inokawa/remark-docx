@@ -825,7 +825,7 @@ const buildInlineCode: NodeBuilder<"inlineCode"> = ({ value }, ctx) => {
 };
 
 const buildBreak: NodeBuilder<"break"> = () => {
-  return new TextRun({ text: "", break: 1 });
+  return new TextRun({ break: 1 });
 };
 
 const buildLink: NodeBuilder<"link"> = ({ children, url, title }, ctx) => {
