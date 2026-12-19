@@ -944,6 +944,7 @@ const buildFootnoteReference: NodeBuilder<"footnoteReference"> = (
   return ctx.footnote.add(identifier).map(
     (n) =>
       new Bookmark({
+        // https://learn.microsoft.com/en-us/office/vba/api/word.bookmarks.showhidden
         id: `_md_footnote_${n}`,
         children: [new FootnoteReferenceRun(n)],
       }),
