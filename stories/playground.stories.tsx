@@ -77,20 +77,24 @@ export default {
 const Controls = ({
   value: o,
   onChange,
+  className,
 }: {
   value: DocxOptions;
   onChange: (o: DocxOptions) => void;
+  className: string;
 }) => {
   const width = o.size?.width ?? sectionPageSizeDefaults.WIDTH;
   const height = o.size?.height ?? sectionPageSizeDefaults.HEIGHT;
   return (
     <div
+      className={className}
       style={{
         display: "grid",
         gridTemplateColumns: "auto 6em",
         alignContent: "start",
         gap: 4,
         padding: 4,
+        overflowY: "auto",
       }}
     >
       {PROPERTIES.map((k) => (
@@ -265,6 +269,7 @@ const Controls = ({
 const Component = ({ text: initialText }: { text: string }) => {
   const [text, setText] = useState(initialText);
   const [options, setOptions] = useState<DocxOptions>({ title: "example" });
+  const [pane, setPane] = useState("preview");
   const previewRef = useRef<HTMLDivElement>(null);
 
   const render = useMemo(
@@ -300,7 +305,24 @@ const Component = ({ text: initialText }: { text: string }) => {
         fontSize: "10.5pt",
       }}
     >
+      <style>{`
+        @media (max-width: 768px) {
+          .pane:not(.active) { position: absolute; inset: 0; visibility: hidden; }
+        }
+        @media (min-width: 769px) {
+          .pane-select { display: none; }
+        }
+      `}</style>
       <div>
+        <select
+          className="pane-select"
+          value={pane}
+          onChange={(e) => setPane(e.target.value)}
+        >
+          <option>markdown</option>
+          <option>preview</option>
+          <option>options</option>
+        </select>{" "}
         <button
           disabled={!options.title}
           onClick={async () => {
@@ -312,13 +334,17 @@ const Component = ({ text: initialText }: { text: string }) => {
         </button>{" "}
         <span>Live preview may be different from the real Word rendering</span>
       </div>
-      <div style={{ flex: 1, display: "flex", minHeight: 0 }}>
+      <div
+        style={{ flex: 1, display: "flex", minHeight: 0, position: "relative" }}
+      >
         <textarea
+          className={pane === "markdown" ? "pane active" : "pane"}
           style={{ flex: 1, minWidth: 0, resize: "none" }}
           defaultValue={initialText}
           onChange={(e) => setText(e.target.value)}
         />
         <div
+          className={pane === "preview" ? "pane active" : "pane"}
           style={{
             flex: 1,
             minWidth: 0,
@@ -336,7 +362,11 @@ const Component = ({ text: initialText }: { text: string }) => {
             }}
           />
         </div>
-        <Controls value={options} onChange={setOptions} />
+        <Controls
+          className={pane === "options" ? "pane active" : "pane"}
+          value={options}
+          onChange={setOptions}
+        />
       </div>
     </div>
   );
