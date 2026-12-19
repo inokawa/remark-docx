@@ -864,7 +864,7 @@ const buildLink: NodeBuilder<"link"> = ({ children, url, title }, ctx) => {
           tooltip: title || undefined,
           children: runs,
         });
-  // remark-parse nests autolinks in links
+  // remark-parse nests autolinks in links, and applications read hyperlinks in hyperlinks differently, so put them next to each other
   // https://spec.commonmark.org/0.31.2/#links
   const results: ParagraphChild[] = [];
   const childCtx: Context = {
