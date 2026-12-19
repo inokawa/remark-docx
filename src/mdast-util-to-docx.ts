@@ -785,7 +785,8 @@ const buildFootnote = (
   );
   // Footnotes must start with a paragraph for the number, and end with a paragraph
   const first = contents.at(0);
-  if (first instanceof Paragraph) {
+  // Other blocks would take the number as their own, as items of lists do
+  if (first instanceof Paragraph && children[0]?.type === "paragraph") {
     // Word writes a space after the number when it inserts a footnote
     first.addRunToFront(
       new TextRun({
