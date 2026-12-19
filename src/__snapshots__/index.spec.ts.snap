@@ -14283,7 +14283,7 @@ exports[`e2e > html 1`] = `
                         noChangeAspect="1"
                         noChangeArrowheads="1"
                       /></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip
-                      r:embed="rId14"
+                      r:embed="rId18"
                       cstate="none"
                     /><a:srcRect /><a:stretch><a:fillRect
                       /></a:stretch></pic:blipFill><pic:spPr
@@ -14325,7 +14325,7 @@ exports[`e2e > html 1`] = `
                         noChangeAspect="1"
                         noChangeArrowheads="1"
                       /></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip
-                      r:embed="rId14"
+                      r:embed="rId18"
                       cstate="none"
                     /><a:srcRect /><a:stretch><a:fillRect
                       /></a:stretch></pic:blipFill><pic:spPr
@@ -14344,21 +14344,25 @@ exports[`e2e > html 1`] = `
         r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
-          >link with </w:t></w:r><w:r><w:rPr><w:rStyle
+          >link with </w:t></w:r></w:hyperlink><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >https://example.com</w:t></w:r></w:hyperlink><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          > and</w:t></w:r><w:r><w:rPr><w:rStyle
               w:val="Hyperlink"
-            /></w:rPr><w:t
+            /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+          ><w:rStyle w:val="Hyperlink" /><w:u w:val="single" /></w:rPr><w:t
             xml:space="preserve"
-          >https://example.com</w:t></w:r><w:r><w:rPr><w:rStyle
+          >HTML</w:t></w:r><w:r><w:rPr><w:rStyle
               w:val="Hyperlink"
-            /></w:rPr><w:t xml:space="preserve"> and</w:t></w:r><w:r><w:rPr
+            /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
           ><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
-            xml:space="preserve"
-          > </w:t></w:r><w:r><w:rPr><w:rStyle w:val="Hyperlink" /><w:u
-              w:val="single"
-            /></w:rPr><w:t xml:space="preserve">HTML</w:t></w:r><w:r><w:rPr
-          ><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
-            xml:space="preserve"
-          > </w:t></w:r><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           >in it</w:t></w:r></w:hyperlink><w:r><w:t
           xml:space="preserve"
@@ -14372,13 +14376,15 @@ exports[`e2e > html 1`] = `
         r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
-          >link with </w:t></w:r><w:r><w:rPr><w:rStyle
-              w:val="Hyperlink"
-            /></w:rPr><w:t
+          >link with </w:t></w:r></w:hyperlink><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
-          >https://example.com</w:t></w:r><w:r><w:rPr><w:rStyle
-              w:val="Hyperlink"
-            /></w:rPr><w:t
+          >https://example.com</w:t></w:r></w:hyperlink><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           > in it</w:t></w:r></w:hyperlink><w:r><w:t
           xml:space="preserve"
@@ -17561,15 +17567,64 @@ exports[`e2e > link 1`] = `
         r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
-          >link with </w:t></w:r><w:r><w:rPr><w:rStyle
-              w:val="Hyperlink"
-            /></w:rPr><w:t
+          >link with </w:t></w:r></w:hyperlink><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
-          >https://example.com</w:t></w:r><w:r><w:rPr><w:rStyle
-              w:val="Hyperlink"
-            /></w:rPr><w:t
+          >https://example.com</w:t></w:r></w:hyperlink><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
             xml:space="preserve"
           > in it</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        >.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >Links in </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /><w:i /><w:iCs /></w:rPr><w:t
+            xml:space="preserve"
+          >emphasis with </w:t></w:r></w:hyperlink><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /><w:i /><w:iCs /></w:rPr><w:t
+            xml:space="preserve"
+          >https://example.com</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        >, </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >reference with </w:t></w:r></w:hyperlink><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >https://example.org</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        > and </w:t></w:r><w:hyperlink
+        w:history="1"
+        w:anchor="_md_heading_1"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >header with </w:t></w:r></w:hyperlink><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >https://example.com</w:t></w:r></w:hyperlink><w:r><w:t
+          xml:space="preserve"
+        >.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >This is </w:t></w:r><w:hyperlink
+        w:history="1"
+        r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
+      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          >https://example.com</w:t></w:r></w:hyperlink><w:r><w:t
           xml:space="preserve"
         >.</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"
