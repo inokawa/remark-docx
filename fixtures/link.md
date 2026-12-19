@@ -16,5 +16,9 @@ This is autolink <https://github.com/> and <mailto:foobarbaz>.
 
 This is [link with <https://example.com> in it](https://github.com/).
 
+Links in [*emphasis with <https://example.com>*](https://github.com/), [reference with <https://example.org>][test-link] and [header with <https://example.com>](#header).
+
+This is [<https://example.com>](https://github.com/).
+
 [test-link]: https://example.com
 [titled-link]: https://example.com "reference-title"

@@ -848,28 +848,40 @@ const buildBreak: NodeBuilder<"break"> = () => {
 };
 
 const buildLink: NodeBuilder<"link"> = ({ children, url, title }, ctx) => {
-  if (ctx.style.link) {
-    // remark-parse nests autolinks in links
-    // https://spec.commonmark.org/0.31.2/#links
+  const anchor = url.startsWith("#") ? ctx.bookmarks.get(url) : undefined;
+  if (url.startsWith("#") && !anchor) {
     return ctx.render(children);
   }
-  const linkCtx: Context = { ...ctx, style: { ...ctx.style, link: true } };
-  if (!url.startsWith("#")) {
-    return new ExternalHyperlink({
-      link: url,
-      tooltip: title || undefined,
-      children: ctx.render(children, linkCtx) as ParagraphChild[],
-    });
+  const link = (runs: ParagraphChild[]) =>
+    anchor
+      ? new InternalHyperlink({
+          anchor,
+          tooltip: title || undefined,
+          children: runs,
+        })
+      : new ExternalHyperlink({
+          link: url,
+          tooltip: title || undefined,
+          children: runs,
+        });
+  // remark-parse nests autolinks in links
+  // https://spec.commonmark.org/0.31.2/#links
+  const results: ParagraphChild[] = [];
+  let runs: ParagraphChild[] = [];
+  for (const c of ctx.render(children, {
+    ...ctx,
+    style: { ...ctx.style, link: true },
+  }) as ParagraphChild[]) {
+    if (c instanceof ExternalHyperlink || c instanceof InternalHyperlink) {
+      if (runs.length) results.push(link(runs));
+      runs = [];
+      results.push(c);
+    } else {
+      runs.push(c);
+    }
   }
-  const anchor = ctx.bookmarks.get(url);
-  if (!anchor) {
-    return ctx.render(children);
-  }
-  return new InternalHyperlink({
-    anchor,
-    tooltip: title || undefined,
-    children: ctx.render(children, linkCtx) as ParagraphChild[],
-  });
+  if (runs.length) results.push(link(runs));
+  return results;
 };
 
 const buildLinkReference: NodeBuilder<"linkReference"> = (
