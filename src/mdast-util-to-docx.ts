@@ -535,6 +535,8 @@ const buildTable: NodeBuilder<"table"> = (node, ctx) => {
   };
 
   return new Table({
+    // Word writes 0 for the auto width, where docx.js writes 100
+    width: { size: 0, type: "auto" },
     indent: left ? { size: left, type: "dxa" } : undefined,
     columnWidths: Array.from({ length: columnLength }, () => columnWidth),
     rows: children.map(

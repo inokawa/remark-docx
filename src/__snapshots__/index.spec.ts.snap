@@ -184,7 +184,7 @@ quote</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Quote" /></w:pPr><w:r><w:t
           xml:space="preserve"
         >quoted quote</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
           w:type="auto"
-          w:w="100"
+          w:w="0"
         /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
             w:val="single"
             w:color="auto"
@@ -1510,7 +1510,7 @@ quote</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Quote" /><w:bidi
           xml:space="preserve"
         >quoted quote</w:t></w:r></w:p><w:tbl><w:tblPr><w:bidiVisual /><w:tblW
           w:type="auto"
-          w:w="100"
+          w:w="0"
         /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
             w:val="single"
             w:color="auto"
@@ -2793,7 +2793,7 @@ exports[`e2e > blockquote 1`] = `
           xml:space="preserve"
         >Blockquote in a list item.</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
           w:type="auto"
-          w:w="100"
+          w:w="0"
         /><w:tblInd w:type="dxa" w:w="720" /><w:tblBorders><w:top
             w:val="single"
             w:color="auto"
@@ -9114,7 +9114,7 @@ exports[`e2e > footnotes 3`] = `
           xml:space="preserve"
         >Before the table.</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
           w:type="auto"
-          w:w="100"
+          w:w="0"
         /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
             w:val="single"
             w:color="auto"
@@ -9158,7 +9158,7 @@ exports[`e2e > footnotes 3`] = `
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r></w:p><w:tbl><w:tblPr><w:tblW
           w:type="auto"
-          w:w="100"
+          w:w="0"
         /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
             w:val="single"
             w:color="auto"
@@ -9185,7 +9185,7 @@ exports[`e2e > footnotes 3`] = `
           w:val="FootnoteText"
         /></w:pPr></w:p><w:tbl><w:tblPr><w:tblW
           w:type="auto"
-          w:w="100"
+          w:w="0"
         /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
             w:val="single"
             w:color="auto"
@@ -14453,7 +14453,7 @@ exports[`e2e > html 1`] = `
           xml:space="preserve"
         >bold</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
           w:type="auto"
-          w:w="100"
+          w:w="0"
         /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
             w:val="single"
             w:color="auto"
@@ -20514,7 +20514,7 @@ exports[`e2e > list multiple blocks 1`] = `
       ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="0" /><w:numId
             w:val="5"
           /></w:numPr><w:contextualSpacing /></w:pPr></w:p><w:tbl><w:tblPr
-      ><w:tblW w:type="auto" w:w="100" /><w:tblInd
+      ><w:tblW w:type="auto" w:w="0" /><w:tblInd
           w:type="dxa"
           w:w="400"
         /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
@@ -32829,7 +32829,7 @@ exports[`e2e > table align 1`] = `
   xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml"
   xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash"
   xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex"
-><w:body><w:tbl><w:tblPr><w:tblW w:type="auto" w:w="100" /><w:tblBorders><w:top
+><w:body><w:tbl><w:tblPr><w:tblW w:type="auto" w:w="0" /><w:tblBorders><w:top
             w:val="single"
             w:color="auto"
             w:sz="4"
@@ -32890,7 +32890,7 @@ exports[`e2e > table align 1`] = `
             /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:t
                 xml:space="preserve"
               >d</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p /><w:tbl><w:tblPr
-      ><w:tblW w:type="auto" w:w="100" /><w:tblBorders><w:top
+      ><w:tblW w:type="auto" w:w="0" /><w:tblBorders><w:top
             w:val="single"
             w:color="auto"
             w:sz="4"
@@ -32930,7 +32930,7 @@ exports[`e2e > table align 1`] = `
             /></w:tcPr><w:p><w:r><w:t
                 xml:space="preserve"
               >f</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p /><w:tbl><w:tblPr
-      ><w:tblW w:type="auto" w:w="100" /><w:tblBorders><w:top
+      ><w:tblW w:type="auto" w:w="0" /><w:tblBorders><w:top
             w:val="single"
             w:color="auto"
             w:sz="4"
@@ -32980,7 +32980,7 @@ exports[`e2e > table align 1`] = `
             /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:t
                 xml:space="preserve"
               >i</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p /><w:tbl><w:tblPr
-      ><w:tblW w:type="auto" w:w="100" /><w:tblBorders><w:top
+      ><w:tblW w:type="auto" w:w="0" /><w:tblBorders><w:top
             w:val="single"
             w:color="auto"
             w:sz="4"
