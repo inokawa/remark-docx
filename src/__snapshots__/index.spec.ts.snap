@@ -4725,7 +4725,7 @@ exports[`e2e > break with cover 1`] = `
               w:fldCharType="begin"
             /><w:instrText
               xml:space="preserve"
-            >TOC \\h \\o &quot;1-3&quot;</w:instrText><w:fldChar
+            >TOC \\h \\o &quot;1-3&quot; \\u \\z</w:instrText><w:fldChar
               w:fldCharType="separate"
             /></w:r><w:hyperlink w:history="1" w:anchor="_Toc1"><w:r><w:t
                 xml:space="preserve"
@@ -11882,7 +11882,7 @@ exports[`e2e > heading toc 1`] = `
               w:fldCharType="begin"
             /><w:instrText
               xml:space="preserve"
-            >TOC \\h \\o &quot;1-3&quot;</w:instrText><w:fldChar
+            >TOC \\h \\o &quot;1-3&quot; \\u \\z</w:instrText><w:fldChar
               w:fldCharType="separate"
             /></w:r><w:hyperlink w:history="1" w:anchor="_Toc1"><w:r><w:t
                 xml:space="preserve"
@@ -12941,7 +12941,7 @@ exports[`e2e > heading toc with options 1`] = `
               w:fldCharType="begin"
             /><w:instrText
               xml:space="preserve"
-            >TOC \\h \\o &quot;1-6&quot;</w:instrText><w:fldChar
+            >TOC \\h \\o &quot;1-6&quot; \\u \\z</w:instrText><w:fldChar
               w:fldCharType="separate"
             /></w:r><w:hyperlink w:history="1" w:anchor="_Toc1"><w:r><w:t
                 xml:space="preserve"
@@ -31029,7 +31029,7 @@ exports[`e2e > rtl 1`] = `
               w:fldCharType="begin"
             /><w:instrText
               xml:space="preserve"
-            >TOC \\h \\o &quot;1-3&quot;</w:instrText><w:fldChar
+            >TOC \\h \\o &quot;1-3&quot; \\u \\z</w:instrText><w:fldChar
               w:fldCharType="separate"
             /></w:r><w:hyperlink w:history="1" w:anchor="_Toc1"><w:r><w:t
                 xml:space="preserve"

@@ -1463,6 +1463,10 @@ export const mdastToDocx = async (
       new TableOfContents(undefined, {
         headingStyleRange: `1-${depth}`,
         hyperlink: true,
+        // https://support.microsoft.com/office/1f538bc4-60e6-4854-9f64-67754d78d05c
+        // Most tables of contents in files saved by Word have \u and \z
+        hideTabAndPageNumbersInWebView: true,
+        useAppliedParagraphOutlineLevel: true,
       }),
     );
     if (tocTitle) {
