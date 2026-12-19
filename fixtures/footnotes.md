@@ -92,6 +92,10 @@ Again[^1], again in a [link[^1]](https://example.com) and from a footnote[^refer
     | --- |
     | b   |
 
+    | c   |
+    | --- |
+    | d   |
+
 [^table-html]: Before the table.
 
     <table><tr><td>a</td></tr></table>
