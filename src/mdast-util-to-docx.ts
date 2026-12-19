@@ -867,11 +867,12 @@ const buildLink: NodeBuilder<"link"> = ({ children, url, title }, ctx) => {
   // remark-parse nests autolinks in links
   // https://spec.commonmark.org/0.31.2/#links
   const results: ParagraphChild[] = [];
-  let runs: ParagraphChild[] = [];
-  for (const c of ctx.render(children, {
+  const childCtx: Context = {
     ...ctx,
     style: { ...ctx.style, link: true },
-  }) as ParagraphChild[]) {
+  };
+  let runs: ParagraphChild[] = [];
+  for (const c of ctx.render(children, childCtx) as ParagraphChild[]) {
     if (c instanceof ExternalHyperlink || c instanceof InternalHyperlink) {
       if (runs.length) results.push(link(runs));
       runs = [];
