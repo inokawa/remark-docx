@@ -689,15 +689,20 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
 
   // Paragraphs from docx.js can't be indented or numbered afterwards, so wrap runs with a paragraph instead.
   const paragraph = !element && (ctx.quote != null || !!ctx.list);
+  const styleMap: Record<string, string> = {};
+  if (style.link) {
+    styleMap["span"] = HYPERLINK_STYLE_ID;
+  }
+  if (ctx.inCover) {
+    styleMap["h1"] = HeadingLevel.TITLE;
+  }
+  if (ctx.inFootnote) {
+    styleMap[
+      "p, div, li, dt, dd, th, td, details, summary, figcaption, section, article, address, blockquote, pre"
+    ] = FOOTNOTE_TEXT_STYLE_ID;
+  }
   const results = (element || paragraph ? htmlToRuns : htmlToContent)(value, {
-    styleMap: {
-      ...(style.link && { span: HYPERLINK_STYLE_ID }),
-      ...(ctx.inCover && { h1: HeadingLevel.TITLE }),
-      ...(ctx.inFootnote && {
-        "p, div, li, dt, dd, th, td, details, summary, figcaption, section, article, address, blockquote, pre":
-          FOOTNOTE_TEXT_STYLE_ID,
-      }),
-    },
+    styleMap,
     onWarning: ({ message }) => {
       ctx.warn(
         `Failed to convert some HTML to Word as is, leaving it out or changing it.\n` +
