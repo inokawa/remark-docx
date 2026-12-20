@@ -62,7 +62,7 @@ myArray.forEach(() => { }); // fat arrow syntax
 ```
 
 ```unknown
-unknown lang
+unknown	lang
 ```
 
 1. ```js
@@ -78,3 +78,12 @@ unknown lang
 > ```js
 > const quoted = "in a blockquote";
 > ```
+
+```go
+// soft­hyphen
+func main() {
+	if true {
+		fmt.Println("a\tb")
+	}
+}
+```

@@ -7,6 +7,7 @@ import {
   TableCell,
   TextRun,
   SoftHyphen,
+  Tab,
   Footer,
   PageNumber,
   ExternalHyperlink,
@@ -33,6 +34,7 @@ import {
   ImageRun,
   type FileChild,
   type ParagraphChild,
+  type IRunOptions,
   SimpleField,
   Math as DocxMath,
   TableOfContents,
@@ -364,15 +366,40 @@ export const docxParagraph = (
   });
 };
 
+export const docxTextRuns = (
+  value: string,
+  { verbatim, ...options }: IRunOptions & { verbatim?: boolean },
+): TextRun[] => {
+  // Code keeps soft hyphens as they are in the source
+  const texts = value.split(verbatim ? /(\t)/ : /([\t\u00ad])/);
+  // Splitting at the ends gives empty texts, which aren't in the value
+  return texts
+    .filter((text) => text || texts.length === 1)
+    .map(
+      (text, index) =>
+        new TextRun({
+          ...options,
+          text,
+          children:
+            text === "\t"
+              ? [new Tab()]
+              : text === "\u00ad"
+                ? // Word shows the character itself as a hyphen in the middle of lines
+                  [new SoftHyphen()]
+                : undefined,
+          break: index === 0 ? options.break : undefined,
+        }),
+    );
+};
+
 const docxVerbatimRuns = (value: string): TextRun[] => {
-  return value.split(/\r?\n/).map(
-    (line, index) =>
-      new TextRun({
-        text: line,
-        break: index === 0 ? undefined : 1,
-        // The value is source code, not natural language to check spelling
-        noProof: true,
-      }),
+  return value.split(/\r?\n/).flatMap((line, index) =>
+    docxTextRuns(line, {
+      break: index === 0 ? undefined : 1,
+      // The value is source code, not natural language to check spelling
+      noProof: true,
+      verbatim: true,
+    }),
   );
 };
 
@@ -812,27 +839,17 @@ const buildFootnote = (
 };
 
 const buildText: NodeBuilder<"text"> = ({ value }, { style, direction }) => {
-  const texts = value.split(/(\u00ad)/);
-  // Splitting at the ends gives empty texts, which aren't in the value
-  return texts
-    .filter((text) => text || texts.length === 1)
-    .map(
-      (text) =>
-        new TextRun({
-          text,
-          // Word shows the character itself as a hyphen in the middle of lines
-          children: text === "\u00ad" ? [new SoftHyphen()] : undefined,
-          bold: style.bold,
-          italics: style.italic,
-          strike: style.strike,
-          highlight: style.inlineCode ? "lightGray" : undefined,
-          // https://docx.js.org/#/usage/hyperlinks?id=styling-hyperlinks
-          style: style.link ? HYPERLINK_STYLE_ID : undefined,
-          rightToLeft: direction === "rtl" || undefined,
-          // The value is source code, not natural language to check spelling
-          noProof: style.inlineCode,
-        }),
-    );
+  return docxTextRuns(value, {
+    bold: style.bold,
+    italics: style.italic,
+    strike: style.strike,
+    highlight: style.inlineCode ? "lightGray" : undefined,
+    // https://docx.js.org/#/usage/hyperlinks?id=styling-hyperlinks
+    style: style.link ? HYPERLINK_STYLE_ID : undefined,
+    rightToLeft: direction === "rtl" || undefined,
+    // The value is source code, not natural language to check spelling
+    noProof: style.inlineCode,
+  });
 };
 
 const buildEmphasis: NodeBuilder<"emphasis"> = ({ children }, ctx) => {
