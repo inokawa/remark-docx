@@ -370,7 +370,7 @@ describe("e2e", () => {
     }
   });
 
-  describe("image size limited by the area", () => {
+  describe("images fit in the text area of the page", () => {
     const svg = (width: number, height: number) =>
       new TextEncoder().encode(
         `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"/>`,
@@ -390,7 +390,7 @@ describe("e2e", () => {
       return readExtents(file.value as Uint8Array);
     };
 
-    it("page", async () => {
+    it("portrait", async () => {
       expect(
         await extents(
           "![](3000x300.svg) ![](500x5000.svg)\n\n|![](3000x300.svg) ![](500x5000.svg)|\n|-|",
@@ -442,6 +442,37 @@ describe("e2e", () => {
         [60, 602],
         [931, 93],
         [59, 587],
+      ]);
+    });
+
+    it("page size", async () => {
+      expect(
+        await extents(
+          "![](3000x300.svg) ![](500x5000.svg)\n\n|![](3000x300.svg) ![](500x5000.svg)|\n|-|",
+          { size: { width: "148mm", height: "210mm" } },
+        ),
+      ).toEqual([
+        [367, 37],
+        [60, 602],
+        [353, 35],
+        [60, 602],
+      ]);
+    });
+
+    it("landscape page size", async () => {
+      expect(
+        await extents(
+          "![](3000x300.svg) ![](500x5000.svg)\n\n|![](3000x300.svg) ![](500x5000.svg)|\n|-|",
+          {
+            size: { width: "148mm", height: "210mm" },
+            orientation: "landscape",
+          },
+        ),
+      ).toEqual([
+        [602, 60],
+        [37, 367],
+        [587, 59],
+        [37, 367],
       ]);
     });
 
