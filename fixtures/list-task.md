@@ -38,4 +38,6 @@ Ordered list:
 1. [ ] Task
 2. Plain
 3. [x] Done
+   1. [x] Nested done
+   2. [ ] Nested task
 4. Plain
