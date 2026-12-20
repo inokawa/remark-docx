@@ -366,6 +366,9 @@ export const docxParagraph = (
   });
 };
 
+// https://spec.commonmark.org/0.31.2/#line-ending
+export const LINE_ENDING = /\r\n?|\n/g;
+
 export const docxTextRuns = (
   value: string,
   {
@@ -396,7 +399,7 @@ export const docxTextRuns = (
 };
 
 const docxVerbatimRuns = (value: string): TextRun[] => {
-  return value.split(/\r?\n/).flatMap((line, index) =>
+  return value.split(LINE_ENDING).flatMap((line, index) =>
     docxTextRuns(line, {
       break: index === 0 ? undefined : 1,
       // The value is source code, not natural language to check spelling
@@ -842,7 +845,8 @@ const buildFootnote = (
 };
 
 const buildText: NodeBuilder<"text"> = ({ value }, { style, direction }) => {
-  return docxTextRuns(value, {
+  // Word turns line endings in text into spaces when it opens the file
+  return docxTextRuns(value.replace(LINE_ENDING, " "), {
     bold: style.bold,
     italics: style.italic,
     strike: style.strike,
