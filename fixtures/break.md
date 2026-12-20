@@ -17,4 +17,28 @@ thematic break
 
 c
 
+> quote
+>
+> ---
+>
+> after
+
+- item
+
+  ---
+
+  after
+
+- ***
+
+  next
+
 # d
+
+e[^1]
+
+[^1]: Before.
+
+    ---
+
+    After.
