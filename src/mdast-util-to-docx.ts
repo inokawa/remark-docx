@@ -1637,6 +1637,9 @@ export const mdastToDocx = async (
     },
   };
 
+  // Empty sections would be empty pages
+  const filledSections = sections.filter((s) => s.children.length);
+
   const doc = new Document({
     title,
     subject,
@@ -1704,9 +1707,9 @@ export const mdastToDocx = async (
     pageNumbers: tocOptions
       ? (await import("docx/layout")).estimatePageNumbersWith({ guess: true })
       : undefined,
-    sections: sections
-      .filter((s) => s.children.length)
-      .map((s, i, all) => ({
+    // Documents need a section for the settings of pages, even if they are empty
+    sections: (filledSections.length ? filledSections : sections.slice(-1)).map(
+      (s, i, all) => ({
         footers:
           pageNumbers && !s.cover
             ? {
@@ -1734,7 +1737,8 @@ export const mdastToDocx = async (
               }
             : sectionProperties,
         children: separateTables(s.children, ctx) as FileChild[],
-      })),
+      }),
+    ),
     footnotes,
     numbering: {
       config: [
