@@ -539,8 +539,7 @@ const buildList: NodeBuilder<"list"> = (
   return children.flatMap((child, i) => {
     const numbers = [...parentNumbers, ordered ? (start ?? 1) + i : 1];
     let meta: ListContext["meta"] = { type: "bullet" };
-    // Task items have a checkbox instead of the number
-    if (ordered && child.checked == null) {
+    if (ordered) {
       reference = ctx.orderedId(numbers.slice(-LIST_LEVELS), reference);
       meta = { type: "ordered", reference };
     }
@@ -554,7 +553,7 @@ const buildList: NodeBuilder<"list"> = (
 const buildListItem: NodeBuilder<"listItem"> = ({ children, checked }, ctx) => {
   let list = ctx.list;
   // listItem must be the child of list
-  if (list && checked != null) {
+  if (list && checked != null && list.meta.type !== "ordered") {
     list = { ...list, meta: { type: "task", checked } };
   }
   const itemCtx: Context = { ...ctx, list };
@@ -566,6 +565,15 @@ const buildListItem: NodeBuilder<"listItem"> = ({ children, checked }, ctx) => {
   ) {
     results.unshift(
       buildParagraph({ type: "paragraph", children: [] }, itemCtx) as Paragraph,
+    );
+  }
+  if (list?.meta.type === "ordered" && checked != null) {
+    // Ordered lists keep the numbers, so the checkbox goes before the text
+    (results[0] as Paragraph).addRunToFront(
+      new TextRun({
+        text: checked ? "☑ " : "☐ ",
+        rightToLeft: ctx.direction === "rtl" || undefined,
+      }),
     );
   }
   return results;
