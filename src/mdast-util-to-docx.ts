@@ -424,13 +424,17 @@ const buildHeading: NodeBuilder<"heading"> = (node, ctx) => {
   );
 };
 
-const buildThematicBreak: NodeBuilder<"thematicBreak"> = (_, ctx) => {
+const buildThematicBreak: NodeBuilder<"thematicBreak"> = (node, ctx) => {
   switch (ctx.thematicBreak) {
     case "page":
       return docxParagraph({ children: [new PageBreak()] }, ctx);
     case "section":
+      if (ctx.inFootnote) {
+        ctx.warn("Section breaks can't be in footnotes, leaving it out.", node);
+        return [];
+      }
       // Sections are split when rendering the root
-      return [];
+      return ctx.sectionBreak;
     case "line":
       return docxParagraph({ thematicBreak: true }, ctx);
   }
@@ -522,7 +526,10 @@ const buildListItem: NodeBuilder<"listItem"> = ({ children, checked }, ctx) => {
   const itemCtx: Context = { ...ctx, list };
   const results = renderContainer(children, itemCtx);
   // Only paragraphs can have numbering in Word
-  if (list && !(results.at(0) instanceof Paragraph)) {
+  if (
+    list &&
+    (!(results.at(0) instanceof Paragraph) || results[0] === ctx.sectionBreak)
+  ) {
     results.unshift(
       buildParagraph({ type: "paragraph", children: [] }, itemCtx) as Paragraph,
     );
@@ -1460,37 +1467,42 @@ export const mdastToDocx = async (
       return newId;
     },
     bookmarks,
+    sectionBreak: new Paragraph({}),
     inlineHtml,
     warn,
   };
 
   const sections: { children: DocxContent[]; cover?: boolean }[] = [];
+  const addToSections = (contents: DocxContent[], cover?: boolean) => {
+    for (const c of contents) {
+      if (c === ctx.sectionBreak) {
+        sections.push({ children: [], cover });
+      } else {
+        sections.at(-1)!.children.push(c);
+      }
+    }
+  };
   let rest = node.children;
   if (cover) {
     const end = rest.findIndex((n) => n.type === "thematicBreak");
     if (end === -1) {
       warn("No cover page because there is no thematicBreak after it.");
     } else {
-      sections.push({
-        children: ctx.render(rest.slice(0, end), {
+      sections.push({ children: [], cover: true });
+      addToSections(
+        ctx.render(rest.slice(0, end), {
           ...ctx,
           width: lineWidth,
           inCover: true,
         }),
-        cover: true,
-      });
+        true,
+      );
       rest = rest.slice(end + 1);
     }
   }
   const body: DocxContent[] = [];
   sections.push({ children: body });
-  for (const n of rest) {
-    const r = ctx.render([n]);
-    if (!r.length && n.type === "thematicBreak") {
-      sections.push({ children: [] });
-    }
-    sections.at(-1)!.children.push(...r);
-  }
+  addToSections(ctx.render(rest));
 
   // Rendered after the body, as they may refer to any footnote in it
   const footnotes: { [id: number]: { children: (Paragraph | Table)[] } } = {};

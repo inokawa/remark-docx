@@ -157,6 +157,14 @@ describe("e2e", () => {
     }
   });
 
+  it("break section", async () => {
+    const md = await fs.readFile(path.join(fixturesDir, "break.md"));
+    const file = await processor({ thematicBreak: "section" }).process(md);
+    for await (const xml of readDocx(file.value)) {
+      expect(xml).toMatchSnapshot();
+    }
+  });
+
   it("break with cover", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "break.md"));
     const file = await processor({
