@@ -368,7 +368,10 @@ export const docxParagraph = (
 
 export const docxTextRuns = (
   value: string,
-  { verbatim, ...options }: IRunOptions & { verbatim?: boolean },
+  {
+    verbatim,
+    ...options
+  }: Omit<IRunOptions, "text" | "children"> & { verbatim?: boolean },
 ): TextRun[] => {
   // Code keeps soft hyphens as they are in the source
   const texts = value.split(verbatim ? /(\t)/ : /([\t\u00ad])/);
