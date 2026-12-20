@@ -43,6 +43,10 @@ No content[^empty].
 
 Again[^1], again in a [link[^1]](https://example.com) and from a footnote[^refer].
 
+### Footnotes Starting with Blocks
+
+A list[^start-list], a heading[^start-heading], code[^start-code], a blockquote[^start-quote] and a thematic break[^start-break].
+
 [^1]: Footnote definition.
 
 [^note-2]: String identifier with dashes.
@@ -103,6 +107,24 @@ Again[^1], again in a [link[^1]](https://example.com) and from a footnote[^refer
 [^html]: <p>Paragraph</p><blockquote><p>Blockquote</p></blockquote><ul><li>Item</li></ul><pre>Code</pre>
 
 [^empty]:
+
+[^start-list]: - Item
+
+    - Another item
+
+[^start-heading]: # Heading
+
+    Text.
+
+[^start-code]: ```
+    code
+    ```
+
+[^start-quote]: > Quote.
+
+[^start-break]: ***
+
+    Text.
 
 [^refer]: Refers to a footnote in the body[^1], itself[^refer] and one only in footnotes[^nested].
 
