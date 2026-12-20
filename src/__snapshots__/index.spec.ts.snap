@@ -7647,10 +7647,12 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t
           xml:space="preserve"
         >// fat arrow syntax</w:t></w:r></w:p><w:p><w:r><w:rPr><w:noProof
-          /></w:rPr><w:t xml:space="preserve">unknown lang</w:t></w:r></w:p><w:p
-    ><w:pPr><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl
-            w:val="0"
-          /><w:numId w:val="2" /></w:numPr></w:pPr></w:p><w:p><w:pPr><w:shd
+          /></w:rPr><w:t xml:space="preserve">unknown</w:t></w:r><w:r><w:rPr
+        ><w:noProof /></w:rPr><w:tab /></w:r><w:r><w:rPr><w:noProof
+          /></w:rPr><w:t xml:space="preserve">lang</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="2"
+          /></w:numPr></w:pPr></w:p><w:p><w:pPr><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -7734,7 +7736,85 @@ exports[`e2e > code 1`] = `
         >&quot;in a blockquote&quot;</w:t></w:r><w:r><w:rPr><w:noProof
           /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >;</w:t></w:r></w:p><w:sectPr><w:pgSz
+        >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="6A9955"
+          /></w:rPr><w:t
+          xml:space="preserve"
+        >// soft­hyphen</w:t></w:r></w:p><w:p><w:pPr><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">func</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="DCDCAA"
+          /></w:rPr><w:t xml:space="preserve">main</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >() {</w:t></w:r></w:p><w:p><w:pPr><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:tab /></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="C586C0"
+          /></w:rPr><w:t xml:space="preserve">if</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">true</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:tab /></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:tab /></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">fmt</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >.</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="DCDCAA"
+          /></w:rPr><w:t xml:space="preserve">Println</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >(</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t xml:space="preserve">&quot;a</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D7BA7D" /></w:rPr><w:t
+          xml:space="preserve"
+        >\\t</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t xml:space="preserve">b&quot;</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >)</w:t></w:r></w:p><w:p><w:pPr><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:tab /></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">}</w:t></w:r></w:p><w:p><w:pPr
+      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >}</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"
         w:h="16838"
         w:orient="portrait"
@@ -31825,9 +31905,18 @@ exports[`e2e > paragraph 1`] = `
         >Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</w:t></w:r></w:p><w:p
     ><w:r><w:t xml:space="preserve">Lorem ip</w:t></w:r><w:r><w:softHyphen
-        /></w:r><w:r><w:t
+        /></w:r><w:r><w:t xml:space="preserve">sum dolor</w:t></w:r></w:p><w:p
+    ><w:r><w:t xml:space="preserve">Lorem</w:t></w:r><w:r><w:tab /></w:r><w:r
+      ><w:t xml:space="preserve">ipsum </w:t></w:r><w:r><w:rPr><w:noProof
+          /><w:highlight w:val="lightGray" /></w:rPr><w:t
           xml:space="preserve"
-        >sum dolor</w:t></w:r></w:p><w:sectPr><w:pgSz
+        >dolor</w:t></w:r><w:r><w:rPr><w:noProof /><w:highlight
+            w:val="lightGray"
+          /></w:rPr><w:tab /></w:r><w:r><w:rPr><w:noProof /><w:highlight
+            w:val="lightGray"
+          /></w:rPr><w:t xml:space="preserve">sit</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > amet</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"
         w:h="16838"
         w:orient="portrait"

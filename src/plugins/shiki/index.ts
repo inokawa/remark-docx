@@ -1,7 +1,6 @@
-import { TextRun } from "docx";
 import type * as mdast from "mdast";
 import type { RemarkDocxPlugin } from "../../types.js";
-import { docxParagraph } from "../../mdast-util-to-docx.js";
+import { docxParagraph, docxTextRuns } from "../../mdast-util-to-docx.js";
 import {
   createHighlighter,
   type BundledLanguage,
@@ -105,7 +104,7 @@ export const shikiPlugin = ({
                 color: "auto",
                 fill: bg,
               },
-              children: r.map(({ content, bgColor, color, fontStyle }) => {
+              children: r.flatMap(({ content, bgColor, color, fontStyle }) => {
                 if (bgColor) {
                   bgColor = formatHex(bgColor, bg);
                 }
@@ -113,8 +112,7 @@ export const shikiPlugin = ({
                   color = formatHex(color, bgColor ?? bg);
                 }
                 const style = fontStyle ?? 0;
-                return new TextRun({
-                  text: content,
+                return docxTextRuns(content, {
                   color: color ?? fg,
                   shading: bgColor
                     ? {
@@ -136,6 +134,7 @@ export const shikiPlugin = ({
                     undefined,
                   // The value is source code, not natural language to check spelling
                   noProof: true,
+                  verbatim: true,
                 });
               }),
               // Code is written from left to right in any language
