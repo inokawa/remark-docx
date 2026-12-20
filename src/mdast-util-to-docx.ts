@@ -900,7 +900,7 @@ const buildBreak: NodeBuilder<"break"> = () => {
 };
 
 const buildLink: NodeBuilder<"link"> = ({ children, url, title }, ctx) => {
-  const anchor = url.startsWith("#") ? ctx.bookmarks.get(url) : undefined;
+  const anchor = ctx.bookmarks.get(url);
   if (url.startsWith("#") && !anchor) {
     return ctx.render(children);
   }
@@ -1352,10 +1352,11 @@ export const mdastToDocx = async (
   const { load = loadWithFetch, toPng }: ImageOptions =
     typeof image === "object" ? image : {};
   const readImage = async (
-    data: ArrayBuffer,
+    input: ArrayBuffer | Uint8Array,
     name: string,
     node?: mdast.Nodes,
   ): Promise<DocxImageData | undefined> => {
+    const data = toArrayBuffer(input);
     let size: ReturnType<typeof imageSize>;
     try {
       size = imageSize(new Uint8Array(data));
@@ -1390,7 +1391,7 @@ export const mdastToDocx = async (
         file,
         warn,
         images,
-        readImage: (data, name) => readImage(toArrayBuffer(data), name),
+        readImage,
       }),
     ),
   );
@@ -1401,9 +1402,9 @@ export const mdastToDocx = async (
         if (images.has(url)) {
           return;
         }
-        let data: ArrayBuffer;
+        let data: ArrayBuffer | Uint8Array;
         try {
-          data = toArrayBuffer(await load(url, file));
+          data = await load(url, file);
         } catch (e) {
           warn(`Failed to load image: ${url} ${e}`, n);
           return;
