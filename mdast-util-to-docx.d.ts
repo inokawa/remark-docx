@@ -1,4 +1,4 @@
-import { Paragraph, LevelFormat, IPropertiesOptions, DocumentProtectionType, UniversalMeasure, IParagraphOptions } from 'docx';
+import { Paragraph, TextRun, LevelFormat, IPropertiesOptions, DocumentProtectionType, UniversalMeasure, IParagraphOptions, IRunOptions } from 'docx';
 import { VFile } from 'vfile';
 import { ToPngFn } from './shared.js';
 import { Context, DirectionType, RemarkDocxPlugin, ThematicBreakType } from './types.js';
@@ -158,6 +158,9 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
     plugins?: RemarkDocxPlugin[];
 }
 export declare const docxParagraph: (options: IParagraphOptions, ctx: Context) => Paragraph;
+export declare const docxTextRuns: (value: string, { verbatim, ...options }: IRunOptions & {
+    verbatim?: boolean;
+}) => TextRun[];
 declare const supportedTypes: readonly ["png", "jpg", "gif", "bmp", "svg"];
 export type SupportedImageType = (typeof supportedTypes)[number];
 export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, columns, spacing, direction, background, thematicBreak, cover, toc, pageNumbers, lineNumbers, protection, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
