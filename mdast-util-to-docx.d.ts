@@ -158,6 +158,7 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
     plugins?: RemarkDocxPlugin[];
 }
 export declare const docxParagraph: (options: IParagraphOptions, ctx: Context) => Paragraph;
+export declare const LINE_ENDING: RegExp;
 export declare const docxTextRuns: (value: string, { verbatim, ...options }: Omit<IRunOptions, "text" | "children"> & {
     verbatim?: boolean;
 }) => TextRun[];
