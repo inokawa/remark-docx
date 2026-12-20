@@ -63,6 +63,7 @@ export type Context = Readonly<{
     footnote: FootnoteRegistry;
     orderedId: (numbers: readonly number[], id?: string) => string;
     bookmarks: ReadonlyMap<mdast.Heading | string, string>;
+    sectionBreak: Paragraph;
     inlineHtml: ReadonlyMap<mdast.Html, readonly mdast.RootContent[]>;
     warn: WarnFn;
 }>;
