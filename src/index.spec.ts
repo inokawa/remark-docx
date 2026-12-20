@@ -245,6 +245,14 @@ describe("e2e", () => {
     }
   });
 
+  it("characters", async () => {
+    const md = await fs.readFile(path.join(fixturesDir, "characters.md"));
+    const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
+      expect(xml).toMatchSnapshot();
+    }
+  });
+
   it("decoration", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "decoration.md"));
     const file = await processor({

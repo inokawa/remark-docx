@@ -87,3 +87,5 @@ func main() {
 	}
 }
 ```
+
+```jsconst cr = 1;const lines = 2;```

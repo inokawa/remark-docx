@@ -1,6 +1,10 @@
 import type * as mdast from "mdast";
 import type { RemarkDocxPlugin } from "../../types.js";
-import { docxParagraph, docxTextRuns } from "../../mdast-util-to-docx.js";
+import {
+  docxParagraph,
+  docxTextRuns,
+  LINE_ENDING,
+} from "../../mdast-util-to-docx.js";
 import {
   createHighlighter,
   type BundledLanguage,
@@ -84,10 +88,14 @@ export const shikiPlugin = ({
         if (!lang || failedLangs.has(lang)) {
           return null;
         }
-        const res = highlighter!.codeToTokens(value, {
-          lang: lang as BundledLanguage,
-          theme,
-        });
+        // Shiki doesn't split lines at CR alone
+        const res = highlighter!.codeToTokens(
+          value.replace(LINE_ENDING, "\n"),
+          {
+            lang: lang as BundledLanguage,
+            theme,
+          },
+        );
         let { bg, fg } = res;
         if (bg) {
           bg = formatHex(bg);
