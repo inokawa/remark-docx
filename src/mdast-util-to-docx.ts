@@ -35,6 +35,8 @@ import {
   SimpleField,
   Math as DocxMath,
   TableOfContents,
+  UnderlineType,
+  LineRuleType,
 } from "docx";
 import { latexToMath, MathParagraph } from "docx/math";
 import { htmlToContent, htmlToRuns } from "docx/html";
@@ -1596,6 +1598,7 @@ export const mdastToDocx = async (
     description,
     styles: deepMerge<IStylesOptions>(
       {
+        // styles option is merged into these defaults, with the defaults of docx.js that it drops for a style given in part
         default: {
           document: {
             paragraph: {
@@ -1605,13 +1608,42 @@ export const mdastToDocx = async (
               // docx.js writes bidirectional though its type doesn't have it
             } as IParagraphStylePropertiesOptions,
           },
-          // Same as Word's built-in heading styles. Outline levels are for the navigation pane and the TOC
-          heading1: { paragraph: { keepNext: true, outlineLevel: 0 } },
-          heading2: { paragraph: { keepNext: true, outlineLevel: 1 } },
-          heading3: { paragraph: { keepNext: true, outlineLevel: 2 } },
-          heading4: { paragraph: { keepNext: true, outlineLevel: 3 } },
-          heading5: { paragraph: { keepNext: true, outlineLevel: 4 } },
-          heading6: { paragraph: { keepNext: true, outlineLevel: 5 } },
+          title: { run: { size: 56 } },
+          // keepNext as in Word's built-in heading styles, and outline levels for the navigation pane and the TOC
+          heading1: {
+            paragraph: { keepNext: true, outlineLevel: 0 },
+            run: { color: "2E74B5", size: 32 },
+          },
+          heading2: {
+            paragraph: { keepNext: true, outlineLevel: 1 },
+            run: { color: "2E74B5", size: 26 },
+          },
+          heading3: {
+            paragraph: { keepNext: true, outlineLevel: 2 },
+            run: { color: "1F4D78", size: 24 },
+          },
+          heading4: {
+            paragraph: { keepNext: true, outlineLevel: 3 },
+            run: { color: "2E74B5", italics: true },
+          },
+          heading5: {
+            paragraph: { keepNext: true, outlineLevel: 4 },
+            run: { color: "2E74B5" },
+          },
+          heading6: {
+            paragraph: { keepNext: true, outlineLevel: 5 },
+            run: { color: "1F4D78" },
+          },
+          hyperlink: {
+            run: { color: "0563C1", underline: { type: UnderlineType.SINGLE } },
+          },
+          footnoteReference: { run: { superScript: true } },
+          footnoteText: {
+            paragraph: {
+              spacing: { after: 0, line: 240, lineRule: LineRuleType.AUTO },
+            },
+            run: { size: 20 },
+          },
         },
         paragraphStyles,
       },
