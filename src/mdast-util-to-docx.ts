@@ -282,8 +282,11 @@ const textIndent = (
 
 const maxImageSize = (ctx: Context): { width: number; height: number } => {
   const { left, right } = textIndent(ctx.quote, ctx.list);
+  const indentedWidth = ctx.width - left - right;
+  // Indents can leave no room, so fit in the column
+  const room = indentedWidth > 0 ? indentedWidth : ctx.width;
   // twip to px
-  const width = ((ctx.width - left - right) / 1440) * 96;
+  const width = (room / 1440) * 96;
   const height = (ctx.height / 1440) * 96;
   return ctx.direction === "vertical"
     ? { width: height, height: width }
@@ -601,14 +604,15 @@ const buildTable: NodeBuilder<"table"> = (node, ctx) => {
   }
   const columnLength = Math.min(headerLength, TABLE_COLUMNS);
   const { left, right } = textIndent(ctx.quote, ctx.list);
-  const columnWidth = Math.max(
-    (ctx.width - left - right) / columnLength,
-    // Deep indents can leave no room for columns
-    Math.min(ctx.width / columnLength, TABLE_CELL_MARGIN * 3),
-  );
+  const indentedWidth = (ctx.width - left - right) / columnLength;
+  // Indents can leave no room inside the cell margins, so fit in the column without indents
+  const indented = indentedWidth > TABLE_CELL_MARGIN * 2;
+  const columnWidth = indented ? indentedWidth : ctx.width / columnLength;
+  const cellWidth = columnWidth - TABLE_CELL_MARGIN * 2;
   const cellCtx: Context = {
     ...ctx,
-    width: columnWidth - TABLE_CELL_MARGIN * 2,
+    // Many columns can leave no room inside the cell margins
+    width: cellWidth > 0 ? cellWidth : columnWidth,
     quote: undefined,
     list: undefined,
   };
@@ -616,7 +620,7 @@ const buildTable: NodeBuilder<"table"> = (node, ctx) => {
   return new Table({
     // Word writes 0 for the auto width, where docx.js writes 100
     width: { size: 0, type: "auto" },
-    indent: left ? { size: left, type: "dxa" } : undefined,
+    indent: indented && left ? { size: left, type: "dxa" } : undefined,
     columnWidths: Array.from({ length: columnLength }, () => columnWidth),
     rows: children.map(
       (row, rowIndex) =>
@@ -1446,6 +1450,12 @@ export const mdastToDocx = async (
   const vertical = direction === "vertical";
   const lineWidth = vertical ? contentHeight : contentWidth;
   const columnCount = columns || 1;
+  const columnWidth =
+    (lineWidth - COLUMN_SPACE * (columnCount - 1)) / columnCount;
+  // https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/e7017520-06b4-438f-97d2-3e49f247ca9f
+  if (contentWidth <= 0 || contentHeight <= 0 || columnWidth <= 0) {
+    throw new Error("Margins and columns leave no room on the page.");
+  }
 
   // Numbered in the order of rendering
   const footnoteNumbers = new Map<string, number>();
@@ -1478,7 +1488,7 @@ export const mdastToDocx = async (
       }
       return results;
     },
-    width: (lineWidth - COLUMN_SPACE * (columnCount - 1)) / columnCount,
+    width: columnWidth,
     height: vertical ? contentWidth : contentHeight,
     direction,
     style: {},

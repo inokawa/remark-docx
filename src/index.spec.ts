@@ -393,6 +393,27 @@ describe("e2e", () => {
     }
   });
 
+  it("no room on the page", async () => {
+    for (const options of [
+      { size: { width: 2000 } },
+      { margin: { top: 9000, bottom: 9000 } },
+      { columns: 20 },
+    ]) {
+      await expect(processor(options).process("a")).rejects.toThrow(
+        "Margins and columns leave no room on the page.",
+      );
+    }
+  });
+
+  it("table with no room for indents", async () => {
+    const options = { columns: 4 };
+    const file = await processor(options).process("> > |a|b|\n> > |-|-|");
+    const withoutIndents = await processor(options).process("|a|b|\n|-|-|");
+    expect(readXml(file.value, "word/document.xml")).toBe(
+      readXml(withoutIndents.value, "word/document.xml"),
+    );
+  });
+
   describe("images fit in the text area of the page", () => {
     const svg = (width: number, height: number) =>
       new TextEncoder().encode(
@@ -520,6 +541,27 @@ describe("e2e", () => {
         [522, 52],
         [506, 51],
       ]);
+    });
+
+    it("no room for indents", async () => {
+      const options = { columns: 4 };
+      const [withoutIndents] = await extents("![](300x300.svg)", options);
+      expect(
+        await extents(
+          "> > ![](300x300.svg)\n\n- a\n  - b\n    - c\n      - d\n        - ![](300x300.svg)",
+          options,
+        ),
+      ).toEqual([withoutIndents, withoutIndents]);
+    });
+
+    it("no room for cell margins", async () => {
+      // As wide as the column of the table
+      expect(
+        await extents(
+          "|![](300x300.svg)|b|c|d|e|f|g|h|i|j|\n|-|-|-|-|-|-|-|-|-|-|",
+          { columns: 4 },
+        ),
+      ).toEqual([[11, 11]]);
     });
 
     it("html", async () => {
