@@ -6,7 +6,7 @@
 
 > **shikiPlugin**(`__namedParameters`): [`RemarkDocxPlugin`](../../../index/type-aliases/RemarkDocxPlugin.md)
 
-Defined in: [src/plugins/shiki/index.ts:53](https://github.com/inokawa/remark-docx/blob/e5121aa15d74da7b3493cadc173d3f8da87ef3fe/src/plugins/shiki/index.ts#L53)
+Defined in: [src/plugins/shiki/index.ts:53](https://github.com/inokawa/remark-docx/blob/30b204b24738cf85955a90b74bf3a08923daf289/src/plugins/shiki/index.ts#L53)
 
 A plugin to render "code" nodes, with syntax highlighting powered by shiki.
 
