@@ -29,15 +29,14 @@ export const codeToImagePlugin = ({
     prefix + JSON.stringify([lang, meta, value]);
 
   return async ({ root, warn, images, readImage }) => {
-    const promises: Promise<void>[] = [];
+    const promises = new Map<string, Promise<void>>();
     visit(root, "code", (node) => {
       const key = keyOf(node);
-      if (images.has(key)) {
+      if (promises.has(key)) {
         return;
       }
-      images.set(key, null);
-
-      promises.push(
+      promises.set(
+        key,
         (async () => {
           const name = `${node.lang ?? ""} code`;
           let source: ImageSource | null | undefined;
@@ -58,12 +57,12 @@ export const codeToImagePlugin = ({
       );
     });
 
-    await Promise.all(promises);
+    await Promise.all(promises.values());
 
     return {
       code: (node, ctx) => {
         const key = keyOf(node);
-        if (!ctx.images.get(key)) {
+        if (!ctx.images.has(key)) {
           return null;
         }
         return ctx.render([

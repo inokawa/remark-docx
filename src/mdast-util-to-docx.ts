@@ -114,21 +114,8 @@ type ListContext = Readonly<{
   continuation?: boolean;
   tight?: boolean;
   end?: boolean;
-  meta: Readonly<
-    | {
-        type: "bullet";
-      }
-    | {
-        type: "ordered";
-        reference: string;
-      }
-  >;
+  orderedId?: string;
 }>;
-
-type FootnoteRegistry = {
-  number: (identifier: string) => number | undefined;
-  add: (identifier: string) => number[];
-};
 
 type ThematicBreakType = "page" | "section" | "line";
 
@@ -141,15 +128,18 @@ type Context = Readonly<{
   width: number;
   height: number;
   style: StyleContext;
-  quote?: number;
+  quote: number;
   list?: ListContext;
   inFootnote?: boolean;
   inCover?: boolean;
   thematicBreak: ThematicBreakType;
   direction?: DirectionType;
   definition: GetDefinition;
-  images: ReadonlyMap<string, DocxImageData | null>;
-  footnote: FootnoteRegistry;
+  images: ReadonlyMap<string, DocxImageData>;
+  footnote: Readonly<{
+    number: (identifier: string) => number | undefined;
+    add: (identifier: string) => number[];
+  }>;
   orderedId: (numbers: readonly number[], id?: string) => string;
   bookmarks: ReadonlyMap<mdast.Heading | string, string>;
   sectionBreak: Paragraph;
@@ -171,7 +161,7 @@ export type RemarkDocxPlugin = (
     root: mdast.Root;
     file: VFile;
     warn: WarnFn;
-    images: Map<string, DocxImageData | null>;
+    images: Map<string, DocxImageData>;
     readImage: (
       data: ArrayBuffer | Uint8Array,
       name: string,
@@ -359,14 +349,14 @@ const listIndent = (i: number): { hanging: number; left: number } => {
 
 /** Indents of texts in blockquotes and lists */
 const textIndent = (
-  quote: number | undefined,
+  quote: number,
   list: ListContext | undefined,
 ): { left: number; right: number } => {
   return {
     left:
-      (quote != null ? QUOTE_INDENT * (quote + 1) : 0) +
+      QUOTE_INDENT * quote +
       (list ? listIndent(list.numbers.length - 1).left : 0),
-    right: quote != null ? QUOTE_INDENT : 0,
+    right: quote ? QUOTE_INDENT : 0,
   };
 };
 
@@ -422,23 +412,19 @@ export const docxParagraph = (
   const { quote, list, direction, inFootnote } = ctx;
   const { left, right } = textIndent(quote, list);
   // Footnotes keep their text style in blockquotes, so indent them directly instead of the Quote style
-  const quoteStyle = quote != null && !options.heading && !inFootnote;
+  const quoteStyle = quote > 0 && !options.heading && !inFootnote;
   let indent: IParagraphOptions["indent"];
   let numbering: IParagraphOptions["numbering"];
   if (list && !list.continuation) {
-    const { numbers, meta, checked } = list;
+    const { numbers, orderedId, checked } = list;
     const level = numbers.length - 1;
     // Levels deeper than the ones of Word have the marker of the deepest one, at their own indent
-    if (quote != null || level >= LIST_LEVELS) {
+    if (quote || level >= LIST_LEVELS) {
       indent = { ...listIndent(level), left };
     }
     numbering = {
       reference:
-        meta.type === "ordered"
-          ? meta.reference
-          : checked !== null
-            ? TASK_LIST_REF
-            : BULLET_LIST_REF,
+        orderedId ?? (checked !== null ? TASK_LIST_REF : BULLET_LIST_REF),
       level: Math.min(level, LIST_LEVELS - 1),
     };
     if (checked !== null) {
@@ -451,17 +437,17 @@ export const docxParagraph = (
           uncheckedState: { value: "2610", font },
         }),
         new TextRun({
-          children: [meta.type === "ordered" ? " " : new Tab()],
+          children: [orderedId ? " " : new Tab()],
           rightToLeft: direction === "rtl" || undefined,
         }),
         ...children,
       ];
     }
-  } else if (list || (quote != null && (!quoteStyle || quote > 0))) {
+  } else if (list || quote > (quoteStyle ? 1 : 0)) {
     // The Quote style indents the outermost blockquote
     indent = { left };
   }
-  if (quote != null && !quoteStyle) {
+  if (quote && !quoteStyle) {
     indent = { ...indent, right };
   }
 
@@ -627,7 +613,7 @@ const renderContainer = (
 const buildBlockquote: NodeBuilder<"blockquote"> = ({ children }, ctx) => {
   return renderContainer(children, {
     ...ctx,
-    quote: ctx.quote == null ? 0 : ctx.quote + 1,
+    quote: ctx.quote + 1,
     // Tight lists affect only paragraphs directly in their items
     list: ctx.list && { ...ctx.list, tight: false },
   });
@@ -638,29 +624,26 @@ const buildList: NodeBuilder<"list"> = (
   ctx,
 ) => {
   const parentNumbers = ctx.list?.numbers ?? [];
-  const parentMeta = ctx.list?.meta;
   // https://spec.commonmark.org/0.31.2/#loose
   const tight = !spread && !children.some((c) => c.spread);
   // Deeper lists than the levels of Word are numbered apart, as they share the deepest level
-  let reference =
-    parentMeta?.type === "ordered" && parentNumbers.length < LIST_LEVELS
-      ? parentMeta.reference
+  let orderedId =
+    ordered && parentNumbers.length < LIST_LEVELS
+      ? ctx.list?.orderedId
       : undefined;
 
   const end = !ctx.list || !!ctx.list.end;
 
   return children.flatMap((child, i) => {
     const numbers = [...parentNumbers, ordered ? (start ?? 1) + i : 1];
-    let meta: ListContext["meta"] = { type: "bullet" };
     if (ordered) {
-      reference = ctx.orderedId(numbers.slice(-LIST_LEVELS), reference);
-      meta = { type: "ordered", reference };
+      orderedId = ctx.orderedId(numbers.slice(-LIST_LEVELS), orderedId);
     }
     return ctx.render([child], {
       ...ctx,
       list: {
         numbers,
-        meta,
+        orderedId,
         checked: child.checked ?? null,
         tight,
         end: end && i === children.length - 1,
@@ -703,7 +686,7 @@ const buildTable: NodeBuilder<"table"> = (node, ctx) => {
     ...ctx,
     // Many columns can leave no room inside the cell margins
     width: cellWidth > 0 ? cellWidth : columnWidth,
-    quote: undefined,
+    quote: 0,
     list: undefined,
   };
 
@@ -863,7 +846,7 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
   if (direction === "rtl") value = `<div dir="rtl">${value}</div>`;
 
   // Paragraphs from docx.js can't be indented or numbered afterwards, so wrap runs with a paragraph instead.
-  const paragraph = !element && (ctx.quote != null || !!ctx.list);
+  const paragraph = !element && (!!ctx.quote || !!ctx.list);
   const styleMap: Record<string, string> = {};
   if (style.link) {
     styleMap["span"] = HYPERLINK_STYLE_ID;
@@ -885,7 +868,7 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
         node,
       );
     },
-    images: (source) => ctx.images.get(source) ?? undefined,
+    images: (source) => ctx.images.get(source),
     maxImageWidth: maxImageSize(ctx).width,
   }).slice(
     element?.[0] === HTML_NEIGHBOR ? 1 : 0,
@@ -1453,7 +1436,7 @@ export const mdastToDocx = async (
     }
   }
 
-  const images = new Map<string, DocxImageData | null>();
+  const images = new Map<string, DocxImageData>();
   const { load = loadWithFetch, toPng }: ImageOptions =
     typeof image === "object" ? image : {};
   const readImage = async (
@@ -1582,12 +1565,13 @@ export const mdastToDocx = async (
     height: vertical ? contentWidth : contentHeight,
     direction,
     style: {},
+    quote: 0,
     thematicBreak,
     definition,
     images,
     footnote: {
       number: (identifier) => footnoteNumbers.get(identifier),
-      add(identifier) {
+      add: function add(identifier) {
         const definition = footnoteDefinitions.get(identifier);
         if (!definition || footnoteNumbers.has(identifier)) {
           return [];
@@ -1597,7 +1581,7 @@ export const mdastToDocx = async (
         for (const id of footnoteReferences.get(definition) ?? []) {
           // Footnotes referenced only from footnotes have no other place in the body
           if (!footnoteReferences.get(undefined)?.has(id)) {
-            numbers.push(...this.add(id));
+            numbers.push(...add(id));
           }
         }
         return numbers;
