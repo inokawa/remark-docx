@@ -1210,7 +1210,7 @@ export const mdastToDocx = async (
     creator = "",
     keywords,
     description,
-    styles,
+    styles = {},
     size,
     margin,
     orientation,
@@ -1685,9 +1685,7 @@ export const mdastToDocx = async (
           ctx,
         ),
       );
-      if (
-        !styles?.paragraphStyles?.some((s) => s.id === TOC_HEADING_STYLE_ID)
-      ) {
+      if (!styles.paragraphStyles?.some((s) => s.id === TOC_HEADING_STYLE_ID)) {
         // Word's built-in "TOC Heading" style.
         // Outline level 9 (body text) keeps it out of the navigation pane.
         paragraphStyles.push({
@@ -1804,7 +1802,7 @@ export const mdastToDocx = async (
         },
         paragraphStyles,
       },
-      styles || {},
+      styles,
     ),
     background,
     protection,
