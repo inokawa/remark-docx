@@ -15,6 +15,7 @@ import {
   Bookmark,
   HeadingLevel,
   LevelFormat,
+  LevelSuffix,
   LineNumberRestartFormat,
   AlignmentType,
   type ILevelsOptions,
@@ -27,6 +28,7 @@ import {
   type UniversalMeasure,
   type IParagraphOptions,
   PageBreak,
+  CheckBox,
   type ISectionPropertiesOptions,
   type IStylesOptions,
   type IParagraphStyleOptions,
@@ -67,8 +69,7 @@ import type {
 
 const BULLET_LIST_REF = "bullet";
 const ORDERED_LIST_REF = "ordered";
-const COMPLETE_TASK_LIST_REF = "task-complete";
-const INCOMPLETE_TASK_LIST_REF = "task-incomplete";
+const TASK_LIST_REF = "task";
 const HYPERLINK_STYLE_ID = "Hyperlink";
 const TOC_HEADING_STYLE_ID = "TOCHeading";
 const QUOTE_STYLE_ID = "Quote";
@@ -299,14 +300,15 @@ const imageTransformation = (
 };
 
 const numberingLevels = (
-  formatOf: (level: number) => ListFormat,
+  formatOf: (level: number) => ListFormat & Pick<ILevelsOptions, "suffix">,
 ): ILevelsOptions[] => {
   return Array.from({ length: LIST_LEVELS }, (_, i) => {
-    const { format, text } = formatOf(i);
+    const { format, text, suffix } = formatOf(i);
     return {
       level: i,
       format: LevelFormat[format],
       text,
+      suffix,
       alignment: AlignmentType.LEFT,
       style: {
         paragraph: {
@@ -318,7 +320,10 @@ const numberingLevels = (
 };
 
 export const docxParagraph = (
-  options: IParagraphOptions,
+  {
+    children = [],
+    ...options
+  }: Omit<IParagraphOptions, "text" | "indent" | "numbering">,
   ctx: Context,
 ): Paragraph => {
   const { quote, list, direction, inFootnote } = ctx;
@@ -328,7 +333,7 @@ export const docxParagraph = (
   let indent: IParagraphOptions["indent"];
   let numbering: IParagraphOptions["numbering"];
   if (list && !list.continuation) {
-    const { numbers, meta } = list;
+    const { numbers, meta, checked } = list;
     const level = numbers.length - 1;
     // Levels deeper than the ones of Word have the marker of the deepest one, at their own indent
     if (quote != null || level >= LIST_LEVELS) {
@@ -336,15 +341,29 @@ export const docxParagraph = (
     }
     numbering = {
       reference:
-        meta.type === "task"
-          ? meta.checked
-            ? COMPLETE_TASK_LIST_REF
-            : INCOMPLETE_TASK_LIST_REF
-          : meta.type === "ordered"
-            ? meta.reference
+        meta.type === "ordered"
+          ? meta.reference
+          : checked !== null
+            ? TASK_LIST_REF
             : BULLET_LIST_REF,
       level: Math.min(level, LIST_LEVELS - 1),
     };
+    if (checked !== null) {
+      // Has the glyphs of both states, so the size doesn't change when checked
+      const font = "Segoe UI Symbol";
+      children = [
+        new CheckBox({
+          checked,
+          checkedState: { value: "2611", font },
+          uncheckedState: { value: "2610", font },
+        }),
+        new TextRun({
+          children: [meta.type === "ordered" ? " " : new Tab()],
+          rightToLeft: direction === "rtl" || undefined,
+        }),
+        ...children,
+      ];
+    }
   } else if (list || (quote != null && (!quoteStyle || quote > 0))) {
     // The Quote style indents the outermost blockquote
     indent = { left };
@@ -355,6 +374,7 @@ export const docxParagraph = (
 
   return new Paragraph({
     ...options,
+    children,
     style: quoteStyle
       ? QUOTE_STYLE_ID
       : (options.style ??
@@ -545,35 +565,26 @@ const buildList: NodeBuilder<"list"> = (
     }
     return ctx.render([child], {
       ...ctx,
-      list: { numbers, meta, tight, end: end && i === children.length - 1 },
+      list: {
+        numbers,
+        meta,
+        checked: child.checked ?? null,
+        tight,
+        end: end && i === children.length - 1,
+      },
     });
   });
 };
 
-const buildListItem: NodeBuilder<"listItem"> = ({ children, checked }, ctx) => {
-  let list = ctx.list;
-  // listItem must be the child of list
-  if (list && checked != null && list.meta.type !== "ordered") {
-    list = { ...list, meta: { type: "task", checked } };
-  }
-  const itemCtx: Context = { ...ctx, list };
-  const results = renderContainer(children, itemCtx);
+const buildListItem: NodeBuilder<"listItem"> = ({ children }, ctx) => {
+  const results = renderContainer(children, ctx);
   // Only paragraphs can have numbering in Word
   if (
-    list &&
+    ctx.list &&
     (!(results.at(0) instanceof Paragraph) || results[0] === ctx.sectionBreak)
   ) {
     results.unshift(
-      buildParagraph({ type: "paragraph", children: [] }, itemCtx) as Paragraph,
-    );
-  }
-  if (list?.meta.type === "ordered" && checked != null) {
-    // Ordered lists keep the numbers, so the checkbox goes before the text
-    (results[0] as Paragraph).addRunToFront(
-      new TextRun({
-        text: checked ? "☑ " : "☐ ",
-        rightToLeft: ctx.direction === "rtl" || undefined,
-      }),
+      buildParagraph({ type: "paragraph", children: [] }, ctx) as Paragraph,
     );
   }
   return results;
@@ -1765,12 +1776,12 @@ export const mdastToDocx = async (
           ),
         })),
         {
-          reference: COMPLETE_TASK_LIST_REF,
-          levels: numberingLevels(() => ({ text: "☑", format: "BULLET" })),
-        },
-        {
-          reference: INCOMPLETE_TASK_LIST_REF,
-          levels: numberingLevels(() => ({ text: "☐", format: "BULLET" })),
+          reference: TASK_LIST_REF,
+          levels: numberingLevels(() => ({
+            text: "",
+            format: "BULLET",
+            suffix: LevelSuffix.NOTHING,
+          })),
         },
       ],
     },

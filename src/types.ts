@@ -37,6 +37,7 @@ type StyleContext = Readonly<{
 
 export type ListContext = Readonly<{
   numbers: readonly number[];
+  checked: boolean | null;
   continuation?: boolean;
   tight?: boolean;
   end?: boolean;
@@ -47,10 +48,6 @@ export type ListContext = Readonly<{
     | {
         type: "ordered";
         reference: string;
-      }
-    | {
-        type: "task";
-        checked: boolean;
       }
   >;
 }>;
