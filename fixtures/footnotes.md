@@ -45,7 +45,7 @@ Again[^1], again in a [link[^1]](https://example.com) and from a footnote[^refer
 
 ### Footnotes Starting with Blocks
 
-A list[^start-list], a heading[^start-heading], code[^start-code], a blockquote[^start-quote] and a thematic break[^start-break].
+A list[^start-list], a task list[^start-task], a heading[^start-heading], code[^start-code], a blockquote[^start-quote] and a thematic break[^start-break].
 
 [^1]: Footnote definition.
 
@@ -111,6 +111,10 @@ A list[^start-list], a heading[^start-heading], code[^start-code], a blockquote[
 [^start-list]: - Item
 
     - Another item
+
+[^start-task]: - [ ] Task
+
+    - [x] Done
 
 [^start-heading]: # Heading
 
