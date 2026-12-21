@@ -952,6 +952,7 @@ const buildText: NodeBuilder<"text"> = ({ value }, { style, direction }) => {
     rightToLeft: direction === "rtl" || undefined,
     // The value is source code, not natural language to check spelling
     noProof: style.inlineCode,
+    verbatim: style.inlineCode,
   });
 };
 

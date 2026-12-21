@@ -6495,6 +6495,12 @@ exports[`e2e > characters 1`] = `
           xml:space="preserve"
         >sum dolor</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
+        >Lorem </w:t></w:r><w:r><w:rPr><w:noProof /><w:highlight
+            w:val="lightGray"
+          /></w:rPr><w:t xml:space="preserve">ip­sum</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > dolor</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
         >Lorem</w:t></w:r><w:r><w:tab /></w:r><w:r><w:t
           xml:space="preserve"
         >ipsum </w:t></w:r><w:r><w:rPr><w:noProof /><w:highlight
