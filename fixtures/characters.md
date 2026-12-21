@@ -1,5 +1,7 @@
 Lorem ip&shy;sum dolor
 
+Lorem `ip­sum` dolor
+
 Lorem	ipsum `dolor	sit` amet
 
 ```cr 1cr 2``````
