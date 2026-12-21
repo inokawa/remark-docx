@@ -1,8 +1,75 @@
-import { Paragraph, TextRun, LevelFormat, IPropertiesOptions, DocumentProtectionType, UniversalMeasure, IParagraphOptions, IRunOptions } from 'docx';
+import { Paragraph, Table, TextRun, LevelFormat, IPropertiesOptions, DocumentProtectionType, UniversalMeasure, IParagraphOptions, ParagraphChild, IRunOptions, TableOfContents } from 'docx';
 import { VFile } from 'vfile';
 import { ToPngFn } from './shared.js';
-import { Context, DirectionType, RemarkDocxPlugin, ThematicBreakType } from './types.js';
+import { GetDefinition } from 'mdast-util-definitions';
 import type * as mdast from "mdast";
+type DocxContent = Paragraph | Table | TableOfContents | ParagraphChild;
+type KnownNodeType = mdast.RootContent["type"];
+type MdastNode<T extends KnownNodeType> = Extract<mdast.RootContent, {
+    type: T;
+}>;
+type DocxImageData = Readonly<{
+    data: ArrayBuffer;
+    width: number;
+    height: number;
+} & ({
+    type: Exclude<SupportedImageType, "svg">;
+} | {
+    type: Extract<SupportedImageType, "svg">;
+    fallback: ArrayBuffer;
+})>;
+type StyleContext = Readonly<{
+    bold?: boolean;
+    italic?: boolean;
+    strike?: boolean;
+    inlineCode?: boolean;
+    link?: boolean;
+}>;
+type ListContext = Readonly<{
+    numbers: readonly number[];
+    checked: boolean | null;
+    continuation?: boolean;
+    tight?: boolean;
+    end?: boolean;
+    orderedId?: string;
+}>;
+type ThematicBreakType = "page" | "section" | "line";
+type DirectionType = "ltr" | "rtl" | "vertical";
+type WarnFn = (reason: string, node?: mdast.Nodes) => void;
+type Context = Readonly<{
+    render: (node: readonly mdast.RootContent[], ctx?: Context) => DocxContent[];
+    width: number;
+    height: number;
+    style: StyleContext;
+    quote: number;
+    list?: ListContext;
+    inFootnote?: boolean;
+    inCover?: boolean;
+    thematicBreak: ThematicBreakType;
+    direction?: DirectionType;
+    definition: GetDefinition;
+    images: ReadonlyMap<string, DocxImageData>;
+    footnote: Readonly<{
+        number: (identifier: string) => number | undefined;
+        add: (identifier: string) => number[];
+    }>;
+    orderedId: (numbers: readonly number[], id?: string) => string;
+    bookmarks: ReadonlyMap<mdast.Heading | string, string>;
+    sectionBreak: Paragraph;
+    inlineHtml: ReadonlyMap<mdast.Html, readonly mdast.RootContent[]>;
+    warn: WarnFn;
+}>;
+type NodeBuilder<T extends KnownNodeType> = (node: MdastNode<T>, ctx: Context) => DocxContent | DocxContent[] | null;
+type NodeBuilders = {
+    [K in KnownNodeType]?: NodeBuilder<K>;
+};
+export type RemarkDocxPlugin = (ctx: Readonly<{
+    root: mdast.Root;
+    file: VFile;
+    warn: WarnFn;
+    images: Map<string, DocxImageData>;
+    readImage: (data: ArrayBuffer | Uint8Array, name: string) => Promise<DocxImageData | undefined>;
+}>) => Promise<NodeBuilders>;
 type LoadFn = (url: string, file: VFile) => Promise<ArrayBuffer | Uint8Array>;
 export interface ImageOptions {
     /**
@@ -163,6 +230,6 @@ export declare const docxTextRuns: (value: string, { verbatim, ...options }: Omi
     verbatim?: boolean;
 }) => TextRun[];
 declare const supportedTypes: readonly ["png", "jpg", "gif", "bmp", "svg"];
-export type SupportedImageType = (typeof supportedTypes)[number];
+type SupportedImageType = (typeof supportedTypes)[number];
 export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, columns, spacing, direction, background, thematicBreak, cover, toc, pageNumbers, lineNumbers, protection, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
 export {};

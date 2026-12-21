@@ -1,4 +1,4 @@
-import { RemarkDocxPlugin } from '../../types.js';
+import { RemarkDocxPlugin } from '../../mdast-util-to-docx.js';
 import { BundledTheme } from 'shiki';
 export interface ShikiPluginOptions {
     /**
