@@ -49,23 +49,11 @@ import type * as mdast from "mdast";
 import type { VFile } from "vfile";
 import type { ToPngFn } from "./shared.js";
 import { imageSize } from "image-size";
-import { definitions } from "mdast-util-definitions";
+import { definitions, type GetDefinition } from "mdast-util-definitions";
 import { visit } from "unist-util-visit";
 import { visitParents } from "unist-util-visit-parents";
 import GithubSlugger from "github-slugger";
 import { toString } from "mdast-util-to-string";
-import type {
-  Context,
-  DirectionType,
-  DocxContent,
-  DocxImageData,
-  ListContext,
-  NodeBuilder,
-  NodeBuilders,
-  RemarkDocxPlugin,
-  ThematicBreakType,
-  WarnFn,
-} from "./types.js";
 
 const BULLET_LIST_REF = "bullet";
 const ORDERED_LIST_REF = "ordered";
@@ -88,6 +76,108 @@ const TABLE_COLUMNS = 63;
 /** Word has 9 levels of lists */
 const LIST_LEVELS = 9;
 const QUOTE_INDENT = 720;
+
+type DocxContent = Paragraph | Table | TableOfContents | ParagraphChild;
+
+type KnownNodeType = mdast.RootContent["type"];
+
+type MdastNode<T extends KnownNodeType> = Extract<
+  mdast.RootContent,
+  { type: T }
+>;
+
+type DocxImageData = Readonly<
+  {
+    data: ArrayBuffer;
+    width: number;
+    height: number;
+  } & (
+    | { type: Exclude<SupportedImageType, "svg"> }
+    | {
+        type: Extract<SupportedImageType, "svg">;
+        fallback: ArrayBuffer;
+      }
+  )
+>;
+
+type StyleContext = Readonly<{
+  bold?: boolean;
+  italic?: boolean;
+  strike?: boolean;
+  inlineCode?: boolean;
+  link?: boolean;
+}>;
+
+type ListContext = Readonly<{
+  numbers: readonly number[];
+  checked: boolean | null;
+  continuation?: boolean;
+  tight?: boolean;
+  end?: boolean;
+  meta: Readonly<
+    | {
+        type: "bullet";
+      }
+    | {
+        type: "ordered";
+        reference: string;
+      }
+  >;
+}>;
+
+type FootnoteRegistry = {
+  number: (identifier: string) => number | undefined;
+  add: (identifier: string) => number[];
+};
+
+type ThematicBreakType = "page" | "section" | "line";
+
+type DirectionType = "ltr" | "rtl" | "vertical";
+
+type WarnFn = (reason: string, node?: mdast.Nodes) => void;
+
+type Context = Readonly<{
+  render: (node: readonly mdast.RootContent[], ctx?: Context) => DocxContent[];
+  width: number;
+  height: number;
+  style: StyleContext;
+  quote?: number;
+  list?: ListContext;
+  inFootnote?: boolean;
+  inCover?: boolean;
+  thematicBreak: ThematicBreakType;
+  direction?: DirectionType;
+  definition: GetDefinition;
+  images: ReadonlyMap<string, DocxImageData | null>;
+  footnote: FootnoteRegistry;
+  orderedId: (numbers: readonly number[], id?: string) => string;
+  bookmarks: ReadonlyMap<mdast.Heading | string, string>;
+  sectionBreak: Paragraph;
+  inlineHtml: ReadonlyMap<mdast.Html, readonly mdast.RootContent[]>;
+  warn: WarnFn;
+}>;
+
+type NodeBuilder<T extends KnownNodeType> = (
+  node: MdastNode<T>,
+  ctx: Context,
+) => DocxContent | DocxContent[] | null;
+
+type NodeBuilders = {
+  [K in KnownNodeType]?: NodeBuilder<K>;
+};
+
+export type RemarkDocxPlugin = (
+  ctx: Readonly<{
+    root: mdast.Root;
+    file: VFile;
+    warn: WarnFn;
+    images: Map<string, DocxImageData | null>;
+    readImage: (
+      data: ArrayBuffer | Uint8Array,
+      name: string,
+    ) => Promise<DocxImageData | undefined>;
+  }>,
+) => Promise<NodeBuilders>;
 
 type LoadFn = (url: string, file: VFile) => Promise<ArrayBuffer | Uint8Array>;
 
@@ -1110,7 +1200,7 @@ const deepMerge = <T extends object>(a: T, b: T): T => {
 };
 
 const supportedTypes = ["png", "jpg", "gif", "bmp", "svg"] as const;
-export type SupportedImageType = (typeof supportedTypes)[number];
+type SupportedImageType = (typeof supportedTypes)[number];
 
 const isSupportedType = (
   type: string | undefined,

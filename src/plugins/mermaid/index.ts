@@ -1,5 +1,5 @@
 import { render } from "pele";
-import type { RemarkDocxPlugin } from "../../types.js";
+import type { RemarkDocxPlugin } from "../../mdast-util-to-docx.js";
 import { codeToImagePlugin } from "../code-to-image/index.js";
 
 /**

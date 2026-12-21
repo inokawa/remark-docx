@@ -1,6 +1,6 @@
 import type * as mdast from "mdast";
 import { visit } from "unist-util-visit";
-import type { RemarkDocxPlugin } from "../../types.js";
+import type { RemarkDocxPlugin } from "../../mdast-util-to-docx.js";
 
 type ImageSource = ArrayBuffer | Uint8Array;
 

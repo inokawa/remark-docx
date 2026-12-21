@@ -1,9 +1,9 @@
 import type * as mdast from "mdast";
-import type { RemarkDocxPlugin } from "../../types.js";
 import {
   docxParagraph,
   docxTextRuns,
   LINE_ENDING,
+  type RemarkDocxPlugin,
 } from "../../mdast-util-to-docx.js";
 import {
   createHighlighter,
