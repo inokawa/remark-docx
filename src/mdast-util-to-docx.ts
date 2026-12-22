@@ -472,7 +472,7 @@ export const docxTextRuns = (
   {
     verbatim,
     ...options
-  }: Omit<IRunOptions, "text" | "children"> & { verbatim?: boolean },
+  }: Omit<IRunOptions, "text" | "children" | "break"> & { verbatim?: boolean },
 ): TextRun[] => {
   // Characters Word can't show as text are written as its elements or left out, but code keeps soft hyphens as they are
   const texts = value.split(verbatim ? /(\t)|\v/ : /([\t\u00ad])|\v/);
@@ -480,7 +480,7 @@ export const docxTextRuns = (
   return texts
     .filter((text) => text || texts.length === 1)
     .map(
-      (text, index) =>
+      (text) =>
         new TextRun({
           ...options,
           text,
@@ -491,7 +491,6 @@ export const docxTextRuns = (
                 ? // Word shows the character itself as a hyphen in the middle of lines
                   [new SoftHyphen()]
                 : undefined,
-          break: index === 0 ? options.break : undefined,
         }),
     );
 };
