@@ -335,51 +335,38 @@ exports[`e2e > article 1`] = `
         /></w:r></w:p><w:p><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:r
       ><w:rPr><w:noProof /></w:rPr><w:t
           xml:space="preserve"
-        >function $initHighlight(block, cls) {</w:t></w:r><w:r><w:rPr><w:noProof
-          /></w:rPr><w:br /><w:t xml:space="preserve">  try {</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >function $initHighlight(block, cls) {</w:t><w:br /><w:t
           xml:space="preserve"
-        >    if (cls.search(/\\bno\\-highlight\\b/) != -1)</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+        >  try {</w:t><w:br /><w:t
           xml:space="preserve"
-        >      return process(block, true, 0x0F) +</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+        >    if (cls.search(/\\bno\\-highlight\\b/) != -1)</w:t><w:br /><w:t
           xml:space="preserve"
-        >             \` class=&quot;\${cls}&quot;\`;</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+        >      return process(block, true, 0x0F) +</w:t><w:br /><w:t
           xml:space="preserve"
-        >  } catch (e) {</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br
-        /><w:t xml:space="preserve">    /* handle exception */</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >             \` class=&quot;\${cls}&quot;\`;</w:t><w:br /><w:t
           xml:space="preserve"
-        >  }</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >  } catch (e) {</w:t><w:br /><w:t
           xml:space="preserve"
-        >  for (var i = 0 / 2; i &lt; classes.length; i++) {</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >    /* handle exception */</w:t><w:br /><w:t
           xml:space="preserve"
-        >    if (checkCondition(classes[i]) === undefined)</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >  }</w:t><w:br /><w:t
           xml:space="preserve"
-        >      console.log(&apos;undefined&apos;);</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+        >  for (var i = 0 / 2; i &lt; classes.length; i++) {</w:t><w:br /><w:t
           xml:space="preserve"
-        >  }</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >    if (checkCondition(classes[i]) === undefined)</w:t><w:br /><w:t
           xml:space="preserve"
-        /></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >      console.log(&apos;undefined&apos;);</w:t><w:br /><w:t
           xml:space="preserve"
-        >  return (</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >  }</w:t><w:br /><w:br /><w:t
           xml:space="preserve"
-        >    &lt;div&gt;</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br
-        /><w:t
+        >  return (</w:t><w:br /><w:t
           xml:space="preserve"
-        >      &lt;web-component&gt;{block}&lt;/web-component&gt;</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >    &lt;div&gt;</w:t><w:br /><w:t
           xml:space="preserve"
-        >    &lt;/div&gt;</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br
-        /><w:t xml:space="preserve">  )</w:t></w:r><w:r><w:rPr><w:noProof
-          /></w:rPr><w:br /><w:t xml:space="preserve">}</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t xml:space="preserve" /></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >      &lt;web-component&gt;{block}&lt;/web-component&gt;</w:t><w:br
+        /><w:t xml:space="preserve">    &lt;/div&gt;</w:t><w:br /><w:t
+          xml:space="preserve"
+        >  )</w:t><w:br /><w:t xml:space="preserve">}</w:t><w:br /><w:br /><w:t
           xml:space="preserve"
         >export  $initHighlight;</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"
@@ -1643,51 +1630,38 @@ exports[`e2e > article rtl 1`] = `
       ><w:bidi /></w:pPr><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:pPr
       ><w:bidi w:val="false" /></w:pPr><w:r><w:rPr><w:noProof /></w:rPr><w:t
           xml:space="preserve"
-        >function $initHighlight(block, cls) {</w:t></w:r><w:r><w:rPr><w:noProof
-          /></w:rPr><w:br /><w:t xml:space="preserve">  try {</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >function $initHighlight(block, cls) {</w:t><w:br /><w:t
           xml:space="preserve"
-        >    if (cls.search(/\\bno\\-highlight\\b/) != -1)</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+        >  try {</w:t><w:br /><w:t
           xml:space="preserve"
-        >      return process(block, true, 0x0F) +</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+        >    if (cls.search(/\\bno\\-highlight\\b/) != -1)</w:t><w:br /><w:t
           xml:space="preserve"
-        >             \` class=&quot;\${cls}&quot;\`;</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+        >      return process(block, true, 0x0F) +</w:t><w:br /><w:t
           xml:space="preserve"
-        >  } catch (e) {</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br
-        /><w:t xml:space="preserve">    /* handle exception */</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >             \` class=&quot;\${cls}&quot;\`;</w:t><w:br /><w:t
           xml:space="preserve"
-        >  }</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >  } catch (e) {</w:t><w:br /><w:t
           xml:space="preserve"
-        >  for (var i = 0 / 2; i &lt; classes.length; i++) {</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >    /* handle exception */</w:t><w:br /><w:t
           xml:space="preserve"
-        >    if (checkCondition(classes[i]) === undefined)</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >  }</w:t><w:br /><w:t
           xml:space="preserve"
-        >      console.log(&apos;undefined&apos;);</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+        >  for (var i = 0 / 2; i &lt; classes.length; i++) {</w:t><w:br /><w:t
           xml:space="preserve"
-        >  }</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >    if (checkCondition(classes[i]) === undefined)</w:t><w:br /><w:t
           xml:space="preserve"
-        /></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >      console.log(&apos;undefined&apos;);</w:t><w:br /><w:t
           xml:space="preserve"
-        >  return (</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >  }</w:t><w:br /><w:br /><w:t
           xml:space="preserve"
-        >    &lt;div&gt;</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br
-        /><w:t
+        >  return (</w:t><w:br /><w:t
           xml:space="preserve"
-        >      &lt;web-component&gt;{block}&lt;/web-component&gt;</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >    &lt;div&gt;</w:t><w:br /><w:t
           xml:space="preserve"
-        >    &lt;/div&gt;</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br
-        /><w:t xml:space="preserve">  )</w:t></w:r><w:r><w:rPr><w:noProof
-          /></w:rPr><w:br /><w:t xml:space="preserve">}</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t xml:space="preserve" /></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >      &lt;web-component&gt;{block}&lt;/web-component&gt;</w:t><w:br
+        /><w:t xml:space="preserve">    &lt;/div&gt;</w:t><w:br /><w:t
+          xml:space="preserve"
+        >  )</w:t><w:br /><w:t xml:space="preserve">}</w:t><w:br /><w:br /><w:t
           xml:space="preserve"
         >export  $initHighlight;</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"
@@ -6513,11 +6487,10 @@ exports[`e2e > characters 1`] = `
           xml:space="preserve"
         > amet</w:t></w:r></w:p><w:p><w:r><w:rPr><w:noProof /></w:rPr><w:t
           xml:space="preserve"
-        >cr 1</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >cr 1</w:t><w:br /><w:t xml:space="preserve">cr 2</w:t></w:r></w:p><w:p
+    ><w:r><w:rPr><w:noProof /></w:rPr><w:t
           xml:space="preserve"
-        >cr 2</w:t></w:r></w:p><w:p><w:r><w:rPr><w:noProof /></w:rPr><w:t
-          xml:space="preserve"
-        >crlf 1</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >crlf 1</w:t><w:br /><w:t
           xml:space="preserve"
         >crlf 2</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
@@ -6527,7 +6500,20 @@ exports[`e2e > characters 1`] = `
             w:val="lightGray"
           /></w:rPr><w:t xml:space="preserve">dolor sit</w:t></w:r><w:r><w:t
           xml:space="preserve"
-        > amet</w:t></w:r></w:p><w:sectPr><w:pgSz
+        > amet</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >Lorem</w:t></w:r><w:r><w:t xml:space="preserve">ipsum </w:t></w:r><w:r
+      ><w:rPr><w:noProof /><w:highlight w:val="lightGray" /></w:rPr><w:t
+          xml:space="preserve"
+        >dolor</w:t></w:r><w:r><w:rPr><w:noProof /><w:highlight
+            w:val="lightGray"
+          /></w:rPr><w:t xml:space="preserve">sit</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > amet</w:t></w:r></w:p><w:p><w:r><w:rPr><w:noProof /></w:rPr><w:t
+          xml:space="preserve"
+        >vt 1</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:t
+          xml:space="preserve"
+        >vt 2</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"
         w:h="16838"
         w:orient="portrait"
@@ -10757,11 +10743,8 @@ exports[`e2e > footnotes 3`] = `
           xml:space="preserve"
         >Indent paragraphs to include them in the footnote.</w:t></w:r></w:p><w:p
     ><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:noProof
-          /></w:rPr><w:t
-          xml:space="preserve"
-        >function add(a, b) {</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br
-        /><w:t xml:space="preserve">  return a + b;</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+          /></w:rPr><w:t xml:space="preserve">function add(a, b) {</w:t><w:br
+        /><w:t xml:space="preserve">  return a + b;</w:t><w:br /><w:t
           xml:space="preserve"
         >}</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="FootnoteText" /><w:ind
           w:left="720"
@@ -33549,51 +33532,38 @@ exports[`e2e > styles changing default styles in part 1`] = `
         /></w:r></w:p><w:p><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:r
       ><w:rPr><w:noProof /></w:rPr><w:t
           xml:space="preserve"
-        >function $initHighlight(block, cls) {</w:t></w:r><w:r><w:rPr><w:noProof
-          /></w:rPr><w:br /><w:t xml:space="preserve">  try {</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >function $initHighlight(block, cls) {</w:t><w:br /><w:t
           xml:space="preserve"
-        >    if (cls.search(/\\bno\\-highlight\\b/) != -1)</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+        >  try {</w:t><w:br /><w:t
           xml:space="preserve"
-        >      return process(block, true, 0x0F) +</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+        >    if (cls.search(/\\bno\\-highlight\\b/) != -1)</w:t><w:br /><w:t
           xml:space="preserve"
-        >             \` class=&quot;\${cls}&quot;\`;</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+        >      return process(block, true, 0x0F) +</w:t><w:br /><w:t
           xml:space="preserve"
-        >  } catch (e) {</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br
-        /><w:t xml:space="preserve">    /* handle exception */</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >             \` class=&quot;\${cls}&quot;\`;</w:t><w:br /><w:t
           xml:space="preserve"
-        >  }</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >  } catch (e) {</w:t><w:br /><w:t
           xml:space="preserve"
-        >  for (var i = 0 / 2; i &lt; classes.length; i++) {</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >    /* handle exception */</w:t><w:br /><w:t
           xml:space="preserve"
-        >    if (checkCondition(classes[i]) === undefined)</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >  }</w:t><w:br /><w:t
           xml:space="preserve"
-        >      console.log(&apos;undefined&apos;);</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t
+        >  for (var i = 0 / 2; i &lt; classes.length; i++) {</w:t><w:br /><w:t
           xml:space="preserve"
-        >  }</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >    if (checkCondition(classes[i]) === undefined)</w:t><w:br /><w:t
           xml:space="preserve"
-        /></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >      console.log(&apos;undefined&apos;);</w:t><w:br /><w:t
           xml:space="preserve"
-        >  return (</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >  }</w:t><w:br /><w:br /><w:t
           xml:space="preserve"
-        >    &lt;div&gt;</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br
-        /><w:t
+        >  return (</w:t><w:br /><w:t
           xml:space="preserve"
-        >      &lt;web-component&gt;{block}&lt;/web-component&gt;</w:t></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >    &lt;div&gt;</w:t><w:br /><w:t
           xml:space="preserve"
-        >    &lt;/div&gt;</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:br
-        /><w:t xml:space="preserve">  )</w:t></w:r><w:r><w:rPr><w:noProof
-          /></w:rPr><w:br /><w:t xml:space="preserve">}</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:br /><w:t xml:space="preserve" /></w:r><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:br /><w:t
+        >      &lt;web-component&gt;{block}&lt;/web-component&gt;</w:t><w:br
+        /><w:t xml:space="preserve">    &lt;/div&gt;</w:t><w:br /><w:t
+          xml:space="preserve"
+        >  )</w:t><w:br /><w:t xml:space="preserve">}</w:t><w:br /><w:br /><w:t
           xml:space="preserve"
         >export  $initHighlight;</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"

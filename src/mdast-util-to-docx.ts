@@ -32,7 +32,6 @@ import {
   type ISectionPropertiesOptions,
   type IStylesOptions,
   type IParagraphStyleOptions,
-  type IParagraphStylePropertiesOptions,
   ImageRun,
   type FileChild,
   type ParagraphChild,
@@ -475,8 +474,8 @@ export const docxTextRuns = (
     ...options
   }: Omit<IRunOptions, "text" | "children"> & { verbatim?: boolean },
 ): TextRun[] => {
-  // Code keeps soft hyphens as they are in the source
-  const texts = value.split(verbatim ? /(\t)/ : /([\t\u00ad])/);
+  // Characters Word can't show as text are written as its elements or left out, but code keeps soft hyphens as they are
+  const texts = value.split(verbatim ? /(\t)|\v/ : /([\t\u00ad])|\v/);
   // Splitting at the ends gives empty texts, which aren't in the value
   return texts
     .filter((text) => text || texts.length === 1)
@@ -498,14 +497,11 @@ export const docxTextRuns = (
 };
 
 const docxVerbatimRuns = (value: string): TextRun[] => {
-  return value.split(LINE_ENDING).flatMap((line, index) =>
-    docxTextRuns(line, {
-      break: index === 0 ? undefined : 1,
-      // The value is source code, not natural language to check spelling
-      noProof: true,
-      verbatim: true,
-    }),
-  );
+  return docxTextRuns(value, {
+    // The value is source code, not natural language to check spelling
+    noProof: true,
+    verbatim: true,
+  });
 };
 
 const docxMath = (
@@ -941,7 +937,7 @@ const buildFootnote = (
 };
 
 const buildText: NodeBuilder<"text"> = ({ value }, { style, direction }) => {
-  // Word turns line endings in text into spaces when it opens the file
+  // Soft line breaks are spaces
   return docxTextRuns(value.replace(LINE_ENDING, " "), {
     bold: style.bold,
     italics: style.italic,
@@ -1101,11 +1097,7 @@ const buildFootnoteReference: NodeBuilder<"footnoteReference"> = (
     return new SimpleField(
       // \h makes it a link, which can't be nested
       `NOTEREF _md_footnote_${number} \\f${ctx.style.link ? "" : " \\h"}`,
-      // HACK: docx.js passes this to TextRun, so it accepts the style at runtime
-      {
-        text: String(number),
-        style: FOOTNOTE_REFERENCE_STYLE_ID,
-      } as unknown as string,
+      { text: String(number), style: FOOTNOTE_REFERENCE_STYLE_ID },
     );
   }
   if (ctx.inFootnote) {
@@ -1760,8 +1752,7 @@ export const mdastToDocx = async (
               spacing: spacing ? { after: toTwip(spacing) } : undefined,
               // For paragraphs not from Markdown, such as the table of contents
               bidirectional: direction === "rtl" || undefined,
-              // docx.js writes bidirectional though its type doesn't have it
-            } as IParagraphStylePropertiesOptions,
+            },
           },
           title: { run: { size: 56 } },
           // keepNext as in Word's built-in heading styles, and outline levels for the navigation pane and the TOC
