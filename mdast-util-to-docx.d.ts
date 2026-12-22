@@ -226,7 +226,7 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
 }
 export declare const docxParagraph: ({ children, ...options }: Omit<IParagraphOptions, "text" | "indent" | "numbering">, ctx: Context) => Paragraph;
 export declare const LINE_ENDING: RegExp;
-export declare const docxTextRuns: (value: string, { verbatim, ...options }: Omit<IRunOptions, "text" | "children"> & {
+export declare const docxTextRuns: (value: string, { verbatim, ...options }: Omit<IRunOptions, "text" | "children" | "break"> & {
     verbatim?: boolean;
 }) => TextRun[];
 declare const supportedTypes: readonly ["png", "jpg", "gif", "bmp", "svg"];
