@@ -6,13 +6,13 @@
 
 > **RemarkDocxPlugin** = (`ctx`) => `Promise`\<`NodeBuilders`\>
 
-Defined in: [src/types.ts:96](https://github.com/inokawa/remark-docx/blob/30b204b24738cf85955a90b74bf3a08923daf289/src/types.ts#L96)
+Defined in: [src/mdast-util-to-docx.ts:158](https://github.com/inokawa/remark-docx/blob/7a07d5c0d6fafb3a2522c4d313ea5af8c914ad3e/src/mdast-util-to-docx.ts#L158)
 
 ## Parameters
 
 ### ctx
 
-`Readonly`\<\{ `root`: `mdast.Root`; `file`: `VFile`; `warn`: `WarnFn`; `images`: `Map`\<`string`, `DocxImageData` \| `null`\>; `readImage`: (`data`, `name`) => `Promise`\<`DocxImageData` \| `undefined`\>; \}\>
+`Readonly`\<\{ `root`: `mdast.Root`; `file`: `VFile`; `warn`: `WarnFn`; `images`: `Map`\<`string`, `DocxImageData`\>; `readImage`: (`data`, `name`) => `Promise`\<`DocxImageData` \| `undefined`\>; \}\>
 
 ## Returns
 
