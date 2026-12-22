@@ -26,7 +26,7 @@
 - [x] inlineCode
 - [x] break
 - [x] link / linkReference (links to headings like `[text](#heading-text)` are resolved by [github-slugger](https://github.com/Flet/github-slugger))
-- [x] footnoteReference / footnoteDefinition (requires [remark-gfm](https://github.com/remarkjs/remark-gfm))
+- [x] footnoteReference / footnoteDefinition (requires [remark-gfm](https://github.com/remarkjs/remark-gfm), rendered as Footnotes / Endnotes)
 - [x] image / imageReference (requires [`image` option](#image))
 - [x] html (see [supported HTML](https://docx.js.org/#/usage/html))
 - [x] code ([plugin](#code))
