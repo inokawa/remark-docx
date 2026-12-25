@@ -405,13 +405,13 @@ export const docxParagraph = (
   {
     children = [],
     ...options
-  }: Omit<IParagraphOptions, "text" | "indent" | "numbering">,
+  }: Omit<IParagraphOptions, "text" | "heading" | "indent" | "numbering">,
   ctx: Context,
 ): Paragraph => {
   const { quote, list, direction, inFootnote } = ctx;
   const { left, right } = textIndent(quote, list);
-  // Footnotes keep their text style in blockquotes, so indent them directly instead of the Quote style
-  const quoteStyle = quote > 0 && !options.heading && !inFootnote;
+  // Footnotes and paragraphs with their own style keep it in blockquotes, so indent them directly instead of the Quote style
+  const quoteStyle = quote > 0 && !options.style && !inFootnote;
   let indent: IParagraphOptions["indent"];
   let numbering: IParagraphOptions["numbering"];
   if (list && !list.continuation) {
@@ -455,8 +455,7 @@ export const docxParagraph = (
     children,
     style: quoteStyle
       ? QUOTE_STYLE_ID
-      : (options.style ??
-        (inFootnote && !options.heading ? FOOTNOTE_TEXT_STYLE_ID : undefined)),
+      : (options.style ?? (inFootnote ? FOOTNOTE_TEXT_STYLE_ID : undefined)),
     indent,
     numbering,
     bidirectional:
@@ -542,7 +541,7 @@ const buildHeading: NodeBuilder<"heading"> = (node, ctx) => {
   const children = ctx.render(node.children) as ParagraphChild[];
   return docxParagraph(
     {
-      heading:
+      style:
         ctx.inCover && node.depth === 1
           ? HeadingLevel.TITLE
           : HeadingLevel[`HEADING_${node.depth}`],
