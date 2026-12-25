@@ -580,14 +580,17 @@ const buildHeading: NodeBuilder<"heading"> = (node, ctx) => {
 };
 
 const buildThematicBreak: NodeBuilder<"thematicBreak"> = (node, ctx) => {
+  if (ctx.inFootnote && ctx.thematicBreak !== "line") {
+    ctx.warn(
+      `${ctx.thematicBreak === "page" ? "Page" : "Section"} breaks can't be in footnotes, leaving it out.`,
+      node,
+    );
+    return [];
+  }
   switch (ctx.thematicBreak) {
     case "page":
       return docxParagraph({ children: [new PageBreak()] }, ctx);
     case "section":
-      if (ctx.inFootnote) {
-        ctx.warn("Section breaks can't be in footnotes, leaving it out.", node);
-        return [];
-      }
       // Sections are split when rendering the root
       return ctx.sectionBreak;
     case "line":

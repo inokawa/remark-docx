@@ -167,6 +167,9 @@ describe("e2e", () => {
   it("break", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "break.md"));
     const file = await processor().process(md);
+    expect(file.messages.map(String)).toEqual([
+      "42:5-42:8: Page breaks can't be in footnotes, leaving it out.",
+    ]);
     for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }

@@ -4043,8 +4043,6 @@ exports[`e2e > break 3`] = `
           xml:space="preserve"
         >Before.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="FootnoteText"
-        /></w:pPr><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="FootnoteText"
         /></w:pPr><w:r><w:t
           xml:space="preserve"
         >After.</w:t></w:r></w:p></w:footnote></w:footnotes>
@@ -11293,8 +11291,6 @@ exports[`e2e > footnotes 3`] = `
       ><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="FootnoteText"
-        /></w:pPr><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="FootnoteText"
         /></w:pPr><w:r><w:t
           xml:space="preserve"
