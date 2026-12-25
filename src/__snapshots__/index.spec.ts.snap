@@ -60,12 +60,13 @@ exports[`e2e > article 1`] = `
           xml:space="preserve"
         >emphasis</w:t></w:r><w:r><w:rPr><w:strike /></w:rPr><w:t
           xml:space="preserve"
-        >delete</w:t></w:r><w:r><w:rPr><w:noProof /><w:highlight
-            w:val="lightGray"
-          /></w:rPr><w:t xml:space="preserve">inline code</w:t></w:r></w:p><w:p
-    ><w:pPr><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl
-            w:val="0"
-          /><w:numId w:val="2" /></w:numPr></w:pPr><w:r><w:t
+        >delete</w:t></w:r><w:r><w:rPr><w:rStyle w:val="HTMLCode" /></w:rPr><w:t
+          xml:space="preserve"
+        >inline code</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="ListParagraph"
+        /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="2"
+          /></w:numPr></w:pPr><w:r><w:t
           xml:space="preserve"
         >list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
@@ -207,25 +208,15 @@ exports[`e2e > article 1`] = `
         /></w:pPr><w:r><w:t xml:space="preserve">quote</w:t></w:r></w:p><w:p
     ><w:pPr><w:pStyle w:val="Quote" /><w:ind w:left="1440" /></w:pPr><w:r><w:t
           xml:space="preserve"
-        >quoted quote</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
-          w:type="auto"
-          w:w="0"
-        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
+        >quoted quote</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblStyle
+          w:val="TableGrid"
+        /><w:tblW w:type="auto" w:w="0" /><w:tblLook
+          w:firstRow="true"
+          w:noVBand="true"
+        /></w:tblPr><w:tblGrid><w:gridCol w:w="3008" /><w:gridCol
           w:w="3008"
-        /><w:gridCol w:w="3008" /><w:gridCol w:w="3008" /></w:tblGrid><w:tr
-      ><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
+        /><w:gridCol w:w="3008" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
+          /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
             /></w:tcPr><w:p><w:pPr><w:jc w:val="left" /></w:pPr><w:r><w:t
@@ -332,8 +323,9 @@ exports[`e2e > article 1`] = `
                 xml:space="preserve"
               >aligned</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:br
           w:type="page"
-        /></w:r></w:p><w:p><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:t
+        /></w:r></w:p><w:p><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /></w:pPr><w:r><w:rPr><w:noProof
+          /></w:rPr><w:t
           xml:space="preserve"
         >function $initHighlight(block, cls) {</w:t><w:br /><w:t
           xml:space="preserve"
@@ -604,10 +596,43 @@ exports[`e2e > article 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
-      w:val="Quote"
-    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
-    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
+    /></w:style><w:style w:type="paragraph" w:styleId="HTMLPreformatted"><w:name
+      w:val="HTML Preformatted"
+    /><w:basedOn w:val="Normal" /></w:style><w:style
+    w:type="paragraph"
+    w:styleId="Quote"
+  ><w:name w:val="Quote" /><w:basedOn w:val="Normal" /><w:next
+      w:val="Normal"
+    /><w:qFormat /><w:pPr><w:ind
+        w:left="720"
+        w:right="720"
+      /></w:pPr></w:style><w:style
+    w:type="character"
+    w:styleId="HTMLCode"
+  ><w:name w:val="HTML Code" /><w:basedOn
+      w:val="DefaultParagraphFont"
+    /><w:uiPriority w:val="99" /><w:unhideWhenUsed /><w:rPr><w:noProof /><w:shd
+        w:fill="BFBFBF"
+        w:val="clear"
+      /></w:rPr></w:style><w:style w:type="table" w:styleId="TableGrid"><w:name
+      w:val="Table Grid"
+    /><w:basedOn w:val="TableNormal" /><w:tblPr><w:tblBorders><w:top
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:insideV
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /></w:tblBorders></w:tblPr></w:style></w:styles>
 "
 `;
 
@@ -1345,24 +1370,20 @@ exports[`e2e > article rtl 1`] = `
           xml:space="preserve"
         >emphasis</w:t></w:r><w:r><w:rPr><w:strike /><w:rtl /></w:rPr><w:t
           xml:space="preserve"
-        >delete</w:t></w:r><w:r><w:rPr><w:noProof /><w:highlight
-            w:val="lightGray"
-          /><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >inline code</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="0" /><w:numId w:val="2" /></w:numPr><w:bidi
+        >delete</w:t></w:r><w:r><w:rPr><w:rStyle w:val="HTMLCode" /><w:rtl
+          /></w:rPr><w:t xml:space="preserve">inline code</w:t></w:r></w:p><w:p
+    ><w:pPr><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl
+            w:val="0"
+          /><w:numId w:val="2" /></w:numPr><w:bidi /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">list</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="1" /><w:numId
+            w:val="2"
+          /></w:numPr><w:bidi /><w:contextualSpacing /></w:pPr><w:r><w:rPr
+        ><w:rtl /></w:rPr><w:t xml:space="preserve">list</w:t></w:r></w:p><w:p
+    ><w:pPr><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl
+            w:val="2"
+          /><w:numId w:val="2" /></w:numPr><w:bidi /><w:contextualSpacing
         /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="1" /><w:numId w:val="2" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="2" /><w:numId w:val="2" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
         >list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
@@ -1488,25 +1509,15 @@ exports[`e2e > article rtl 1`] = `
         >quote</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Quote" /><w:bidi
         /><w:ind w:left="1440" /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
-        >quoted quote</w:t></w:r></w:p><w:tbl><w:tblPr><w:bidiVisual /><w:tblW
-          w:type="auto"
-          w:w="0"
-        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
+        >quoted quote</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblStyle
+          w:val="TableGrid"
+        /><w:bidiVisual /><w:tblW w:type="auto" w:w="0" /><w:tblLook
+          w:firstRow="true"
+          w:noVBand="true"
+        /></w:tblPr><w:tblGrid><w:gridCol w:w="3008" /><w:gridCol
           w:w="3008"
-        /><w:gridCol w:w="3008" /><w:gridCol w:w="3008" /></w:tblGrid><w:tr
-      ><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
+        /><w:gridCol w:w="3008" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
+          /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
             /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="right" /></w:pPr><w:r
@@ -1634,7 +1645,8 @@ exports[`e2e > article rtl 1`] = `
               >aligned</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:pPr
       ><w:bidi /></w:pPr><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:pPr
       ><w:bidi /></w:pPr><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:pPr
-      ><w:bidi w:val="false" /></w:pPr><w:r><w:rPr><w:noProof /></w:rPr><w:t
+      ><w:pStyle w:val="HTMLPreformatted" /><w:bidi w:val="false" /></w:pPr><w:r
+      ><w:rPr><w:noProof /></w:rPr><w:t
           xml:space="preserve"
         >function $initHighlight(block, cls) {</w:t><w:br /><w:t
           xml:space="preserve"
@@ -1906,10 +1918,43 @@ exports[`e2e > article rtl 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
-      w:val="Quote"
-    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
-    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
+    /></w:style><w:style w:type="paragraph" w:styleId="HTMLPreformatted"><w:name
+      w:val="HTML Preformatted"
+    /><w:basedOn w:val="Normal" /></w:style><w:style
+    w:type="paragraph"
+    w:styleId="Quote"
+  ><w:name w:val="Quote" /><w:basedOn w:val="Normal" /><w:next
+      w:val="Normal"
+    /><w:qFormat /><w:pPr><w:ind
+        w:left="720"
+        w:right="720"
+      /></w:pPr></w:style><w:style
+    w:type="character"
+    w:styleId="HTMLCode"
+  ><w:name w:val="HTML Code" /><w:basedOn
+      w:val="DefaultParagraphFont"
+    /><w:uiPriority w:val="99" /><w:unhideWhenUsed /><w:rPr><w:noProof /><w:shd
+        w:fill="BFBFBF"
+        w:val="clear"
+      /></w:rPr></w:style><w:style w:type="table" w:styleId="TableGrid"><w:name
+      w:val="Table Grid"
+    /><w:basedOn w:val="TableNormal" /><w:tblPr><w:tblBorders><w:top
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:insideV
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /></w:tblBorders></w:tblPr></w:style></w:styles>
 "
 `;
 
@@ -2680,8 +2725,9 @@ exports[`e2e > blockquote 1`] = `
         /></w:pPr><w:r><w:t
           xml:space="preserve"
         >Ordered item</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="Quote"
-        /></w:pPr><w:r><w:rPr><w:noProof /></w:rPr><w:t
+          w:val="HTMLPreformatted"
+        /><w:ind w:left="720" w:right="720" /></w:pPr><w:r><w:rPr><w:noProof
+          /></w:rPr><w:t
           xml:space="preserve"
         >code in a blockquote</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
@@ -2693,29 +2739,14 @@ exports[`e2e > blockquote 1`] = `
           w:left="1120"
         /></w:pPr><w:r><w:t
           xml:space="preserve"
-        >Blockquote in a list item.</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
-          w:type="auto"
-          w:w="0"
-        /><w:tblInd w:type="dxa" w:w="720" /><w:tblBorders><w:top
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
-          w:w="3793"
-        /><w:gridCol w:w="3793" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
-          /></w:trPr><w:tc><w:tcPr><w:tcW
+        >Blockquote in a list item.</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblStyle
+          w:val="TableGrid"
+        /><w:tblW w:type="auto" w:w="0" /><w:tblInd
+          w:type="dxa"
+          w:w="720"
+        /><w:tblLook w:firstRow="true" w:noVBand="true" /></w:tblPr><w:tblGrid
+      ><w:gridCol w:w="3793" /><w:gridCol w:w="3793" /></w:tblGrid><w:tr><w:trPr
+        ><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3793"
             /></w:tcPr><w:p><w:r><w:t
@@ -2970,10 +3001,35 @@ exports[`e2e > blockquote 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
-      w:val="Quote"
-    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
-    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
+    /></w:style><w:style w:type="paragraph" w:styleId="HTMLPreformatted"><w:name
+      w:val="HTML Preformatted"
+    /><w:basedOn w:val="Normal" /></w:style><w:style
+    w:type="paragraph"
+    w:styleId="Quote"
+  ><w:name w:val="Quote" /><w:basedOn w:val="Normal" /><w:next
+      w:val="Normal"
+    /><w:qFormat /><w:pPr><w:ind
+        w:left="720"
+        w:right="720"
+      /></w:pPr></w:style><w:style w:type="table" w:styleId="TableGrid"><w:name
+      w:val="Table Grid"
+    /><w:basedOn w:val="TableNormal" /><w:tblPr><w:tblBorders><w:top
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:insideV
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /></w:tblBorders></w:tblPr></w:style></w:styles>
 "
 `;
 
@@ -5853,10 +5909,17 @@ exports[`e2e > break with cover 2`] = `
       w:val="TOC Heading"
     /><w:basedOn w:val="Heading1" /><w:pPr><w:outlineLvl
         w:val="9"
-      /></w:pPr></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
-      w:val="Quote"
-    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
-    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
+      /></w:pPr></w:style><w:style w:type="paragraph" w:styleId="Footer"><w:name
+      w:val="footer"
+    /><w:basedOn w:val="Normal" /></w:style><w:style
+    w:type="paragraph"
+    w:styleId="Quote"
+  ><w:name w:val="Quote" /><w:basedOn w:val="Normal" /><w:next
+      w:val="Normal"
+    /><w:qFormat /><w:pPr><w:ind
+        w:left="720"
+        w:right="720"
+      /></w:pPr></w:style></w:styles>
 "
 `;
 
@@ -5879,9 +5942,8 @@ exports[`e2e > break with cover 3`] = `
   xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk"
   xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml"
   xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"
-><w:p><w:pPr><w:jc w:val="center" /></w:pPr><w:r><w:fldChar
-        w:fldCharType="begin"
-      /></w:r><w:r><w:instrText
+><w:p><w:pPr><w:pStyle w:val="Footer" /><w:jc w:val="center" /></w:pPr><w:r
+    ><w:fldChar w:fldCharType="begin" /></w:r><w:r><w:instrText
         xml:space="preserve"
       >PAGE</w:instrText></w:r><w:r><w:fldChar
         w:fldCharType="separate"
@@ -6505,47 +6567,50 @@ exports[`e2e > characters 1`] = `
           xml:space="preserve"
         >sum dolor</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >Lorem </w:t></w:r><w:r><w:rPr><w:noProof /><w:highlight
-            w:val="lightGray"
-          /></w:rPr><w:t xml:space="preserve">ip­sum</w:t></w:r><w:r><w:t
+        >Lorem </w:t></w:r><w:r><w:rPr><w:rStyle w:val="HTMLCode" /></w:rPr><w:t
+          xml:space="preserve"
+        >ip­sum</w:t></w:r><w:r><w:t
           xml:space="preserve"
         > dolor</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
         >Lorem</w:t></w:r><w:r><w:tab /></w:r><w:r><w:t
           xml:space="preserve"
-        >ipsum </w:t></w:r><w:r><w:rPr><w:noProof /><w:highlight
-            w:val="lightGray"
-          /></w:rPr><w:t xml:space="preserve">dolor</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:highlight w:val="lightGray" /></w:rPr><w:tab
-        /></w:r><w:r><w:rPr><w:noProof /><w:highlight
-            w:val="lightGray"
+        >ipsum </w:t></w:r><w:r><w:rPr><w:rStyle w:val="HTMLCode" /></w:rPr><w:t
+          xml:space="preserve"
+        >dolor</w:t></w:r><w:r><w:rPr><w:rStyle
+            w:val="HTMLCode"
+          /></w:rPr><w:tab /></w:r><w:r><w:rPr><w:rStyle
+            w:val="HTMLCode"
           /></w:rPr><w:t xml:space="preserve">sit</w:t></w:r><w:r><w:t
           xml:space="preserve"
-        > amet</w:t></w:r></w:p><w:p><w:r><w:rPr><w:noProof /></w:rPr><w:t
+        > amet</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /></w:pPr><w:r><w:rPr><w:noProof /></w:rPr><w:t
           xml:space="preserve"
         >cr 1</w:t><w:br /><w:t xml:space="preserve">cr 2</w:t></w:r></w:p><w:p
-    ><w:r><w:rPr><w:noProof /></w:rPr><w:t
-          xml:space="preserve"
-        >crlf 1</w:t><w:br /><w:t
+    ><w:pPr><w:pStyle w:val="HTMLPreformatted" /></w:pPr><w:r><w:rPr><w:noProof
+          /></w:rPr><w:t xml:space="preserve">crlf 1</w:t><w:br /><w:t
           xml:space="preserve"
         >crlf 2</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
         >paragraph with cr</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
-        >Lorem ipsum </w:t></w:r><w:r><w:rPr><w:noProof /><w:highlight
-            w:val="lightGray"
+        >Lorem ipsum </w:t></w:r><w:r><w:rPr><w:rStyle
+            w:val="HTMLCode"
           /></w:rPr><w:t xml:space="preserve">dolor sit</w:t></w:r><w:r><w:t
           xml:space="preserve"
         > amet</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
         >Lorem</w:t></w:r><w:r><w:t xml:space="preserve">ipsum </w:t></w:r><w:r
-      ><w:rPr><w:noProof /><w:highlight w:val="lightGray" /></w:rPr><w:t
+      ><w:rPr><w:rStyle w:val="HTMLCode" /></w:rPr><w:t
           xml:space="preserve"
-        >dolor</w:t></w:r><w:r><w:rPr><w:noProof /><w:highlight
-            w:val="lightGray"
-          /></w:rPr><w:t xml:space="preserve">sit</w:t></w:r><w:r><w:t
+        >dolor</w:t></w:r><w:r><w:rPr><w:rStyle w:val="HTMLCode" /></w:rPr><w:t
           xml:space="preserve"
-        > amet</w:t></w:r></w:p><w:p><w:r><w:rPr><w:noProof /></w:rPr><w:t
+        >sit</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > amet</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /></w:pPr><w:r><w:rPr><w:noProof /></w:rPr><w:t
           xml:space="preserve"
         >vt 1</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:t
           xml:space="preserve"
@@ -6785,7 +6850,17 @@ exports[`e2e > characters 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style></w:styles>
+    /></w:style><w:style w:type="paragraph" w:styleId="HTMLPreformatted"><w:name
+      w:val="HTML Preformatted"
+    /><w:basedOn w:val="Normal" /></w:style><w:style
+    w:type="character"
+    w:styleId="HTMLCode"
+  ><w:name w:val="HTML Code" /><w:basedOn
+      w:val="DefaultParagraphFont"
+    /><w:uiPriority w:val="99" /><w:unhideWhenUsed /><w:rPr><w:noProof /><w:shd
+        w:fill="BFBFBF"
+        w:val="clear"
+      /></w:rPr></w:style></w:styles>
 "
 `;
 
@@ -7361,7 +7436,7 @@ exports[`e2e > code 1`] = `
   xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml"
   xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash"
   xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex"
-><w:body><w:p><w:pPr><w:shd
+><w:body><w:p><w:pPr><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -7370,19 +7445,19 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t xml:space="preserve">@font-face</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        > {</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >font-family</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">: Chunkfive;</w:t></w:r></w:p><w:p
-    ><w:pPr><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+        >  </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">font-family</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >: Chunkfive;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
       ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >  </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
@@ -7402,14 +7477,18 @@ exports[`e2e > code 1`] = `
         >&quot;Chunkfive.otf&quot;</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">);</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >}</w:t></w:r></w:p><w:p><w:pPr><w:shd
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr></w:p><w:p><w:pPr><w:shd
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">}</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr></w:p><w:p><w:pPr><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -7418,16 +7497,15 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t xml:space="preserve">body</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >,</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="D7BA7D"
-          /></w:rPr><w:t xml:space="preserve">.usertext</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >,</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D7BA7D" /></w:rPr><w:t
           xml:space="preserve"
-        > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
+        >.usertext</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> {</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -7444,20 +7522,24 @@ exports[`e2e > code 1`] = `
         >#f0f0f0</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="9CDCFE"
-          /></w:rPr><w:t xml:space="preserve">background</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >background</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">: </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
           xml:space="preserve"
-        >: </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="CE9178"
-          /></w:rPr><w:t xml:space="preserve">#600</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
+        >#600</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -7470,46 +7552,48 @@ exports[`e2e > code 1`] = `
             w:val="D4D4D4"
           /></w:rPr><w:t
           xml:space="preserve"
-        >: Chunkfive, sans;</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+        >: Chunkfive, sans;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >--heading-1</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">: </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
-          xml:space="preserve"
-        >30px</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">/</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
-          xml:space="preserve"
-        >32px</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >Helvetica</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">, </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
-          xml:space="preserve"
-        >sans-serif</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        >  </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">--heading-1</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >}</w:t></w:r></w:p><w:p><w:pPr><w:shd
+        >: </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="B5CEA8"
+          /></w:rPr><w:t xml:space="preserve">30px</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >/</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="B5CEA8"
+          /></w:rPr><w:t xml:space="preserve">32px</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t xml:space="preserve">Helvetica</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >, </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="CE9178"
+          /></w:rPr><w:t xml:space="preserve">sans-serif</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >}</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr></w:p><w:p><w:pPr><w:shd
+        /></w:pPr></w:p><w:p><w:pPr><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -7528,21 +7612,20 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t xml:space="preserve">print.css</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >);</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="C586C0"
-          /></w:rPr><w:t xml:space="preserve">@media</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >);</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="CE9178"
-          /></w:rPr><w:t xml:space="preserve">print</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >@media</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
           xml:space="preserve"
-        > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
+        >print</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> {</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -7569,35 +7652,43 @@ exports[`e2e > code 1`] = `
         >::after</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve"> {</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">    </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="9CDCFE"
-          /></w:rPr><w:t xml:space="preserve">content</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >content</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">: </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
           xml:space="preserve"
-        >: </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="DCDCAA"
-          /></w:rPr><w:t xml:space="preserve">attr</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >attr</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">(</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >(</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="9CDCFE"
-          /></w:rPr><w:t xml:space="preserve">href</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >);</w:t></w:r></w:p><w:p><w:pPr><w:shd
+        >href</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">);</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
         /></w:pPr><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">  }</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >}</w:t></w:r></w:p><w:p><w:pPr><w:shd
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">}</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -7621,20 +7712,20 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t xml:space="preserve">cls</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >) {</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
+        >) {</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >try</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve"> {</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        >  </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="C586C0"
+          /></w:rPr><w:t xml:space="preserve">try</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > {</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="C586C0"
@@ -7676,40 +7767,40 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t xml:space="preserve">1</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >)</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">      </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
+        >)</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >return</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
-          xml:space="preserve"
-        >process</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">(</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >block</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">, </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >true</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">, </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
-          xml:space="preserve"
-        >0x0F</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">) +</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        >      </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="C586C0"
+          /></w:rPr><w:t xml:space="preserve">return</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="DCDCAA"
+          /></w:rPr><w:t xml:space="preserve">process</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >(</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">block</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >, </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">true</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >, </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="B5CEA8"
+          /></w:rPr><w:t xml:space="preserve">0x0F</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >) +</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >             </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="CE9178"
@@ -7726,39 +7817,39 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t xml:space="preserve">&quot;\`</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">  } </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
+        >;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >catch</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve"> (</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >e</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">) {</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        >  } </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="C586C0"
+          /></w:rPr><w:t xml:space="preserve">catch</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > (</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">e</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >) {</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="6A9955"
           /></w:rPr><w:t
           xml:space="preserve"
-        >/* handle exception */</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">  }</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >/* handle exception */</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >  }</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >  </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="C586C0"
@@ -7805,40 +7896,40 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t xml:space="preserve">i</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >++) {</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">    </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="C586C0" /></w:rPr><w:t
+        >++) {</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >if</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve"> (</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
-          xml:space="preserve"
-        >checkCondition</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">(</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >classes</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">[</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >i</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">]) === </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >undefined</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">)</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
+        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="C586C0"
+          /></w:rPr><w:t xml:space="preserve">if</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        > (</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="DCDCAA"
+          /></w:rPr><w:t xml:space="preserve">checkCondition</w:t></w:r><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >(</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">classes</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >[</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">i</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >]) === </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">undefined</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >)</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >      </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="9CDCFE"
@@ -7857,14 +7948,18 @@ exports[`e2e > code 1`] = `
         >&apos;undefined&apos;</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">);</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >  }</w:t></w:r></w:p><w:p><w:pPr><w:shd
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
-        /></w:pPr></w:p><w:p><w:pPr><w:shd
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  }</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr></w:p><w:p><w:pPr><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -7876,19 +7971,24 @@ exports[`e2e > code 1`] = `
         >return</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve"> (</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">    </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="808080" /></w:rPr><w:t
           xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="808080"
-          /></w:rPr><w:t xml:space="preserve">&lt;</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
+        >&lt;</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">div</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="808080" /></w:rPr><w:t
           xml:space="preserve"
-        >div</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="808080"
-          /></w:rPr><w:t xml:space="preserve">&gt;</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >&gt;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
         >      </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="808080"
@@ -7913,41 +8013,54 @@ exports[`e2e > code 1`] = `
         >web-component</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="808080"
           /></w:rPr><w:t xml:space="preserve">&gt;</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="808080"
-          /></w:rPr><w:t xml:space="preserve">&lt;/</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >div</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="808080"
-          /></w:rPr><w:t xml:space="preserve">&gt;</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >  )</w:t></w:r></w:p><w:p><w:pPr><w:shd
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
         /></w:pPr><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">}</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr></w:p><w:p
-    ><w:pPr><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+          /></w:rPr><w:t xml:space="preserve">    </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="808080" /></w:rPr><w:t
+          xml:space="preserve"
+        >&lt;/</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">div</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="808080" /></w:rPr><w:t
+          xml:space="preserve"
+        >&gt;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >  )</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >}</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr></w:p><w:p><w:pPr><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="569CD6"
+          /></w:rPr><w:t xml:space="preserve">export</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >  </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="9CDCFE"
+          /></w:rPr><w:t xml:space="preserve">$initHighlight</w:t></w:r><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          xml:space="preserve"
+        >;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
       ><w:rPr><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
-          xml:space="preserve"
-        >export</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
-          xml:space="preserve"
-        >$initHighlight</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
         >class</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
@@ -7957,30 +8070,34 @@ exports[`e2e > code 1`] = `
         >MyClass</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve"> {</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">  </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        >  </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="569CD6"
-          /></w:rPr><w:t xml:space="preserve">public</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >public</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="569CD6"
-          /></w:rPr><w:t xml:space="preserve">static</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >static</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="9CDCFE"
-          /></w:rPr><w:t xml:space="preserve">myValue</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >myValue</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">: </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
           xml:space="preserve"
-        >: </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="4EC9B0"
-          /></w:rPr><w:t xml:space="preserve">string</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
+        >string</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -8002,35 +8119,43 @@ exports[`e2e > code 1`] = `
         >string</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">) {</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">    </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="569CD6"
-          /></w:rPr><w:t xml:space="preserve">this</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >this</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">.</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >.</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="9CDCFE"
-          /></w:rPr><w:t xml:space="preserve">myValue</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >myValue</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> = </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        > = </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="9CDCFE"
-          /></w:rPr><w:t xml:space="preserve">init</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
+        >init</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
         /></w:pPr><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">  }</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >}</w:t></w:r></w:p><w:p><w:pPr><w:shd
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">}</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -8054,21 +8179,20 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t xml:space="preserve">&quot;fs&quot;</w:t></w:r><w:r
       ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >);</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="569CD6"
-          /></w:rPr><w:t xml:space="preserve">module</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >);</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="4EC9B0"
-          /></w:rPr><w:t xml:space="preserve">MyModule</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >module</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
           xml:space="preserve"
-        > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
+        >MyModule</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> {</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -8100,30 +8224,38 @@ exports[`e2e > code 1`] = `
         >Other</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve"> {</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">    </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >    </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="9CDCFE"
-          /></w:rPr><w:t xml:space="preserve">myProperty</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >myProperty</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">: </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="4EC9B0" /></w:rPr><w:t
           xml:space="preserve"
-        >: </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="4EC9B0"
-          /></w:rPr><w:t xml:space="preserve">any</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
+        >any</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
         /></w:pPr><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">  }</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >}</w:t></w:r></w:p><w:p><w:pPr><w:shd
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">}</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -8142,40 +8274,42 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t xml:space="preserve">number</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="9CDCFE"
-          /></w:rPr><w:t xml:space="preserve">myArray</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
           xml:space="preserve"
-        >.</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="DCDCAA"
-          /></w:rPr><w:t xml:space="preserve">forEach</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >myArray</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">.</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
           xml:space="preserve"
-        >(() </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="569CD6"
-          /></w:rPr><w:t xml:space="preserve">=&gt;</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >forEach</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">(() </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        > { }); </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="6A9955"
-          /></w:rPr><w:t
+        >=&gt;</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> { }); </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="6A9955" /></w:rPr><w:t
           xml:space="preserve"
-        >// fat arrow syntax</w:t></w:r></w:p><w:p><w:r><w:rPr><w:noProof
-          /></w:rPr><w:t xml:space="preserve">unknown</w:t></w:r><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:tab /></w:r><w:r><w:rPr><w:noProof
-          /></w:rPr><w:t xml:space="preserve">lang</w:t></w:r></w:p><w:p><w:pPr
-      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="0" /><w:numId
+        >// fat arrow syntax</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /></w:pPr><w:r><w:rPr><w:noProof /></w:rPr><w:t
+          xml:space="preserve"
+        >unknown</w:t></w:r><w:r><w:rPr><w:noProof /></w:rPr><w:tab /></w:r><w:r
+      ><w:rPr><w:noProof /></w:rPr><w:t
+          xml:space="preserve"
+        >lang</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="ListParagraph"
+        /><w:numPr><w:ilvl w:val="0" /><w:numId
             w:val="2"
-          /></w:numPr></w:pPr></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /><w:ind w:left="400" /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+          /></w:numPr></w:pPr></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /><w:ind
+          w:left="400"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
             w:val="569CD6"
           /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
@@ -8196,11 +8330,11 @@ exports[`e2e > code 1`] = `
             w:val="2"
           /></w:numPr></w:pPr><w:r><w:t
           xml:space="preserve"
-        >Text</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /><w:ind w:left="400" /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+        >Text</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /><w:ind
+          w:left="400"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
             w:val="569CD6"
           /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
@@ -8217,9 +8351,11 @@ exports[`e2e > code 1`] = `
         >&quot;in a list item&quot;</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /><w:ind
-          w:left="400"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /><w:ind w:left="400" /></w:pPr><w:r><w:rPr><w:noProof /><w:color
             w:val="569CD6"
           /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
@@ -8234,10 +8370,11 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t xml:space="preserve">2</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Quote" /><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
+        >;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /><w:ind
+          w:left="720"
+          w:right="720"
         /></w:pPr><w:r><w:rPr><w:noProof /><w:color
             w:val="569CD6"
           /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr
@@ -8255,29 +8392,25 @@ exports[`e2e > code 1`] = `
         >&quot;in a blockquote&quot;</w:t></w:r><w:r><w:rPr><w:noProof
           /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="6A9955"
-          /></w:rPr><w:t
+        >;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="6A9955" /></w:rPr><w:t
           xml:space="preserve"
-        >// soft­hyphen</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="569CD6"
-          /></w:rPr><w:t xml:space="preserve">func</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >// soft­hyphen</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="DCDCAA"
-          /></w:rPr><w:t xml:space="preserve">main</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >func</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
           xml:space="preserve"
-        >() {</w:t></w:r></w:p><w:p><w:pPr><w:shd
+        >main</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">() {</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -8293,35 +8426,32 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t xml:space="preserve">true</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        > {</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+        > {</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:tab /></w:r><w:r
+      ><w:rPr><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:tab /></w:r><w:r
+      ><w:rPr><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+          xml:space="preserve"
+        >fmt</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
-          /></w:rPr><w:tab /></w:r><w:r><w:rPr><w:noProof /><w:color
+          /></w:rPr><w:t xml:space="preserve">.</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="DCDCAA" /></w:rPr><w:t
+          xml:space="preserve"
+        >Println</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
-          /></w:rPr><w:tab /></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="9CDCFE"
-          /></w:rPr><w:t xml:space="preserve">fmt</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+          /></w:rPr><w:t xml:space="preserve">(</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
           xml:space="preserve"
-        >.</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="DCDCAA"
-          /></w:rPr><w:t xml:space="preserve">Println</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >&quot;a</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D7BA7D"
+          /></w:rPr><w:t xml:space="preserve">\\t</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="CE9178" /></w:rPr><w:t
           xml:space="preserve"
-        >(</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="CE9178"
-          /></w:rPr><w:t xml:space="preserve">&quot;a</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D7BA7D" /></w:rPr><w:t
-          xml:space="preserve"
-        >\\t</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="CE9178"
-          /></w:rPr><w:t xml:space="preserve">b&quot;</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >)</w:t></w:r></w:p><w:p><w:pPr><w:shd
+        >b&quot;</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">)</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -8330,10 +8460,14 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:tab /></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
           /></w:rPr><w:t xml:space="preserve">}</w:t></w:r></w:p><w:p><w:pPr
-      ><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
-          xml:space="preserve"
-        >}</w:t></w:r></w:p><w:p><w:pPr><w:shd
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">}</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
           w:fill="1E1E1E"
           w:color="auto"
           w:val="clear"
@@ -8352,30 +8486,25 @@ exports[`e2e > code 1`] = `
           /></w:rPr><w:t xml:space="preserve">1</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
           xml:space="preserve"
-        >;</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="1E1E1E"
-          w:color="auto"
-          w:val="clear"
-        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
-            w:val="569CD6"
-          /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="1E1E1E" w:color="auto" w:val="clear" /></w:pPr><w:r
+      ><w:rPr><w:noProof /><w:color w:val="569CD6" /></w:rPr><w:t
           xml:space="preserve"
-        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="4FC1FF"
-          /></w:rPr><w:t xml:space="preserve">lines</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >const</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="4FC1FF" /></w:rPr><w:t
           xml:space="preserve"
-        > = </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
-            w:val="B5CEA8"
-          /></w:rPr><w:t xml:space="preserve">2</w:t></w:r><w:r><w:rPr
-        ><w:noProof /><w:color w:val="D4D4D4" /></w:rPr><w:t
+        >lines</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> = </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
           xml:space="preserve"
-        >;</w:t></w:r></w:p><w:sectPr><w:pgSz
-        w:w="11906"
-        w:h="16838"
-        w:orient="portrait"
-      /><w:pgMar
+        >2</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:sectPr
+    ><w:pgSz w:w="11906" w:h="16838" w:orient="portrait" /><w:pgMar
         w:top="1440"
         w:right="1440"
         w:bottom="1440"
@@ -8607,10 +8736,17 @@ exports[`e2e > code 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
-      w:val="Quote"
-    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
-    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
+    /></w:style><w:style w:type="paragraph" w:styleId="HTMLPreformatted"><w:name
+      w:val="HTML Preformatted"
+    /><w:basedOn w:val="Normal" /></w:style><w:style
+    w:type="paragraph"
+    w:styleId="Quote"
+  ><w:name w:val="Quote" /><w:basedOn w:val="Normal" /><w:next
+      w:val="Normal"
+    /><w:qFormat /><w:pPr><w:ind
+        w:left="720"
+        w:right="720"
+      /></w:pPr></w:style></w:styles>
 "
 `;
 
@@ -9274,9 +9410,9 @@ exports[`e2e > decoration 1`] = `
           xml:space="preserve"
         >aaaaaaa</w:t></w:r><w:r><w:t
           xml:space="preserve"
-        > aaaa </w:t></w:r><w:r><w:rPr><w:noProof /><w:highlight
-            w:val="lightGray"
-          /></w:rPr><w:t xml:space="preserve">aaaaaaaa</w:t></w:r><w:r><w:t
+        > aaaa </w:t></w:r><w:r><w:rPr><w:rStyle w:val="HTMLCode" /></w:rPr><w:t
+          xml:space="preserve"
+        >aaaaaaaa</w:t></w:r><w:r><w:t
           xml:space="preserve"
         > aaa aaa</w:t></w:r><w:r><w:rPr><w:b /><w:bCs /><w:i /><w:iCs
           /></w:rPr><w:t xml:space="preserve">aa</w:t></w:r><w:r><w:rPr><w:b
@@ -9291,15 +9427,15 @@ exports[`e2e > decoration 1`] = `
           /></w:rPr><w:t xml:space="preserve">aa</w:t></w:r><w:r><w:rPr><w:b
           /><w:bCs /><w:i /><w:iCs /></w:rPr><w:t
           xml:space="preserve"
-        > aa </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /><w:i /><w:iCs /><w:noProof
-          /><w:highlight w:val="lightGray" /></w:rPr><w:t
+        > aa </w:t></w:r><w:r><w:rPr><w:rStyle w:val="HTMLCode" /><w:b /><w:bCs
+          /><w:i /><w:iCs /></w:rPr><w:t
           xml:space="preserve"
         >aaa</w:t></w:r><w:r><w:rPr><w:b /><w:bCs /><w:i /><w:iCs /></w:rPr><w:t
           xml:space="preserve"
         > aaaaa</w:t></w:r><w:r><w:rPr><w:i /><w:iCs /></w:rPr><w:t
           xml:space="preserve"
         > aaaa</w:t></w:r><w:r><w:t xml:space="preserve"> aa</w:t></w:r><w:r
-      ><w:rPr><w:noProof /><w:highlight w:val="lightGray" /></w:rPr><w:t
+      ><w:rPr><w:rStyle w:val="HTMLCode" /></w:rPr><w:t
           xml:space="preserve"
         >a*aa*aa_aa_a~~aa~~a</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="Heading1"
@@ -9323,8 +9459,7 @@ exports[`e2e > decoration 1`] = `
           >link to GitHub.com</w:t></w:r></w:hyperlink></w:p><w:p><w:hyperlink
         w:history="1"
         r:id="rIdqqqqqqqqqqqqqqqqqqqqq"
-      ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /><w:b /><w:bCs /><w:noProof
-            /><w:highlight w:val="lightGray" /></w:rPr><w:t
+      ><w:r><w:rPr><w:rStyle w:val="HTMLCode" /><w:b /><w:bCs /></w:rPr><w:t
             xml:space="preserve"
           >link</w:t></w:r><w:r><w:rPr><w:rStyle w:val="Hyperlink" /><w:b
             /><w:bCs /></w:rPr><w:t xml:space="preserve"> </w:t></w:r><w:r
@@ -9602,7 +9737,15 @@ exports[`e2e > decoration 2`] = `
     /></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
       w:val="Quote"
     /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
-    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
+    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style><w:style
+    w:type="character"
+    w:styleId="HTMLCode"
+  ><w:name w:val="HTML Code" /><w:basedOn
+      w:val="DefaultParagraphFont"
+    /><w:uiPriority w:val="99" /><w:unhideWhenUsed /><w:rPr><w:noProof /><w:shd
+        w:fill="BFBFBF"
+        w:val="clear"
+      /></w:rPr></w:style></w:styles>
 "
 `;
 
@@ -10715,10 +10858,35 @@ exports[`e2e > footnotes 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
-      w:val="Quote"
-    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
-    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
+    /></w:style><w:style w:type="paragraph" w:styleId="HTMLPreformatted"><w:name
+      w:val="HTML Preformatted"
+    /><w:basedOn w:val="Normal" /></w:style><w:style
+    w:type="paragraph"
+    w:styleId="Quote"
+  ><w:name w:val="Quote" /><w:basedOn w:val="Normal" /><w:next
+      w:val="Normal"
+    /><w:qFormat /><w:pPr><w:ind
+        w:left="720"
+        w:right="720"
+      /></w:pPr></w:style><w:style w:type="table" w:styleId="TableGrid"><w:name
+      w:val="Table Grid"
+    /><w:basedOn w:val="TableNormal" /><w:tblPr><w:tblBorders><w:top
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:insideV
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /></w:tblBorders></w:tblPr></w:style></w:styles>
 "
 `;
 
@@ -10888,25 +11056,14 @@ exports[`e2e > footnotes 3`] = `
           xml:space="preserve"
         > </w:t></w:r><w:r><w:t
           xml:space="preserve"
-        >Before the table.</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
-          w:type="auto"
-          w:w="0"
-        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
+        >Before the table.</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblStyle
+          w:val="TableGrid"
+        /><w:tblW w:type="auto" w:w="0" /><w:tblLook
+          w:firstRow="true"
+          w:noVBand="true"
+        /></w:tblPr><w:tblGrid><w:gridCol w:w="4513" /><w:gridCol
           w:w="4513"
-        /><w:gridCol w:w="4513" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
-          /></w:trPr><w:tc><w:tcPr><w:tcW
+        /></w:tblGrid><w:tr><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="4513"
             /></w:tcPr><w:p><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r
@@ -10932,24 +11089,13 @@ exports[`e2e > footnotes 3`] = `
     w:id="14"
   ><w:p><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
-          /></w:rPr><w:footnoteRef /></w:r></w:p><w:tbl><w:tblPr><w:tblW
-          w:type="auto"
-          w:w="0"
-        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
-          w:w="9026"
-        /></w:tblGrid><w:tr><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
+          /></w:rPr><w:footnoteRef /></w:r></w:p><w:tbl><w:tblPr><w:tblStyle
+          w:val="TableGrid"
+        /><w:tblW w:type="auto" w:w="0" /><w:tblLook
+          w:firstRow="true"
+          w:noVBand="true"
+        /></w:tblPr><w:tblGrid><w:gridCol w:w="9026" /></w:tblGrid><w:tr><w:trPr
+        ><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="9026"
             /></w:tcPr><w:p><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r
@@ -10959,24 +11105,12 @@ exports[`e2e > footnotes 3`] = `
                 xml:space="preserve"
               >b</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:pPr><w:pStyle
           w:val="FootnoteText"
-        /></w:pPr></w:p><w:tbl><w:tblPr><w:tblW
+        /></w:pPr></w:p><w:tbl><w:tblPr><w:tblStyle w:val="TableGrid" /><w:tblW
           w:type="auto"
           w:w="0"
-        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
-          w:w="9026"
-        /></w:tblGrid><w:tr><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
+        /><w:tblLook w:firstRow="true" w:noVBand="true" /></w:tblPr><w:tblGrid
+      ><w:gridCol w:w="9026" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
+          /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="9026"
             /></w:tcPr><w:p><w:pPr><w:pStyle w:val="FootnoteText" /></w:pPr><w:r
@@ -15831,8 +15965,8 @@ exports[`e2e > html 1`] = `
           /></w:rPr><w:t xml:space="preserve">strong</w:t></w:r><w:r><w:rPr
         ><w:color w:val="FF0000" /></w:rPr><w:t
           xml:space="preserve"
-        > and </w:t></w:r><w:r><w:rPr><w:color w:val="FF0000" /><w:highlight
-            w:val="lightGray"
+        > and </w:t></w:r><w:r><w:rPr><w:rStyle w:val="HTMLCode" /><w:color
+            w:val="FF0000"
           /></w:rPr><w:t xml:space="preserve">code</w:t></w:r><w:r><w:t
           xml:space="preserve"
         >,</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
@@ -16066,25 +16200,14 @@ exports[`e2e > html 1`] = `
         >item</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr
         ><w:b /><w:bCs /></w:rPr><w:t
           xml:space="preserve"
-        >bold</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
-          w:type="auto"
-          w:w="0"
-        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
+        >bold</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblStyle
+          w:val="TableGrid"
+        /><w:tblW w:type="auto" w:w="0" /><w:tblLook
+          w:firstRow="true"
+          w:noVBand="true"
+        /></w:tblPr><w:tblGrid><w:gridCol w:w="4513" /><w:gridCol
           w:w="4513"
-        /><w:gridCol w:w="4513" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
-          /></w:trPr><w:tc><w:tcPr><w:tcW
+        /></w:tblGrid><w:tr><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="4513"
             /></w:tcPr><w:p><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
@@ -16357,7 +16480,33 @@ exports[`e2e > html 2`] = `
     /></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
       w:val="Quote"
     /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
-    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
+    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style><w:style
+    w:type="character"
+    w:styleId="HTMLCode"
+  ><w:name w:val="HTML Code" /><w:basedOn
+      w:val="DefaultParagraphFont"
+    /><w:uiPriority w:val="99" /><w:unhideWhenUsed /><w:rPr><w:noProof /><w:shd
+        w:fill="BFBFBF"
+        w:val="clear"
+      /></w:rPr></w:style><w:style w:type="table" w:styleId="TableGrid"><w:name
+      w:val="Table Grid"
+    /><w:basedOn w:val="TableNormal" /><w:tblPr><w:tblBorders><w:top
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:insideV
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /></w:tblBorders></w:tblPr></w:style></w:styles>
 "
 `;
 
@@ -20003,7 +20152,7 @@ exports[`e2e > link heading 1`] = `
       /><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
           xml:space="preserve"
         >Hello</w:t></w:r><w:r><w:t xml:space="preserve">, </w:t></w:r><w:r
-      ><w:rPr><w:noProof /><w:highlight w:val="lightGray" /></w:rPr><w:t
+      ><w:rPr><w:rStyle w:val="HTMLCode" /></w:rPr><w:t
           xml:space="preserve"
         >world</w:t></w:r><w:r><w:t
           xml:space="preserve"
@@ -20262,7 +20411,14 @@ exports[`e2e > link heading 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style></w:styles>
+    /></w:style><w:style w:type="character" w:styleId="HTMLCode"><w:name
+      w:val="HTML Code"
+    /><w:basedOn w:val="DefaultParagraphFont" /><w:uiPriority
+      w:val="99"
+    /><w:unhideWhenUsed /><w:rPr><w:noProof /><w:shd
+        w:fill="BFBFBF"
+        w:val="clear"
+      /></w:rPr></w:style></w:styles>
 "
 `;
 
@@ -21808,7 +21964,8 @@ exports[`e2e > list multiple blocks 1`] = `
           xml:space="preserve"
         >Apple</w:t></w:r></w:p><w:p><w:pPr><w:ind w:left="400" /></w:pPr><w:r
       ><w:t xml:space="preserve">Apple paragraph.</w:t></w:r></w:p><w:p><w:pPr
-      ><w:ind w:left="400" /></w:pPr><w:r><w:rPr><w:noProof /></w:rPr><w:t
+      ><w:pStyle w:val="HTMLPreformatted" /><w:ind w:left="400" /></w:pPr><w:r
+      ><w:rPr><w:noProof /></w:rPr><w:t
           xml:space="preserve"
         >Apple code</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
@@ -21862,24 +22019,12 @@ exports[`e2e > list multiple blocks 1`] = `
       ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="0" /><w:numId
             w:val="5"
           /></w:numPr><w:contextualSpacing /></w:pPr></w:p><w:tbl><w:tblPr
-      ><w:tblW w:type="auto" w:w="0" /><w:tblInd
+      ><w:tblStyle w:val="TableGrid" /><w:tblW w:type="auto" w:w="0" /><w:tblInd
           w:type="dxa"
           w:w="400"
-        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
-          w:w="8626"
-        /></w:tblGrid><w:tr><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
+        /><w:tblLook w:firstRow="true" w:noVBand="true" /></w:tblPr><w:tblGrid
+      ><w:gridCol w:w="8626" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
+          /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="8626"
             /></w:tcPr><w:p><w:r><w:t
@@ -21933,8 +22078,9 @@ exports[`e2e > list multiple blocks 1`] = `
           w:type="page"
         /></w:r></w:p><w:p><w:pPr><w:pStyle w:val="ListParagraph" /><w:numPr
         ><w:ilvl w:val="0" /><w:numId w:val="6" /></w:numPr><w:contextualSpacing
-        /></w:pPr></w:p><w:p><w:pPr><w:ind w:left="400" /></w:pPr><w:r><w:rPr
-        ><w:noProof /></w:rPr><w:t
+        /></w:pPr></w:p><w:p><w:pPr><w:pStyle w:val="HTMLPreformatted" /><w:ind
+          w:left="400"
+        /></w:pPr><w:r><w:rPr><w:noProof /></w:rPr><w:t
           xml:space="preserve"
         >code at the start of an item</w:t></w:r></w:p><w:sectPr><w:pgSz
         w:w="11906"
@@ -22172,10 +22318,35 @@ exports[`e2e > list multiple blocks 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
-      w:val="Quote"
-    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
-    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
+    /></w:style><w:style w:type="paragraph" w:styleId="HTMLPreformatted"><w:name
+      w:val="HTML Preformatted"
+    /><w:basedOn w:val="Normal" /></w:style><w:style
+    w:type="paragraph"
+    w:styleId="Quote"
+  ><w:name w:val="Quote" /><w:basedOn w:val="Normal" /><w:next
+      w:val="Normal"
+    /><w:qFormat /><w:pPr><w:ind
+        w:left="720"
+        w:right="720"
+      /></w:pPr></w:style><w:style w:type="table" w:styleId="TableGrid"><w:name
+      w:val="Table Grid"
+    /><w:basedOn w:val="TableNormal" /><w:tblPr><w:tblBorders><w:top
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:insideV
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /></w:tblBorders></w:tblPr></w:style></w:styles>
 "
 `;
 
@@ -30966,10 +31137,17 @@ exports[`e2e > mermaid 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
-      w:val="Quote"
-    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
-    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
+    /></w:style><w:style w:type="paragraph" w:styleId="HTMLPreformatted"><w:name
+      w:val="HTML Preformatted"
+    /><w:basedOn w:val="Normal" /></w:style><w:style
+    w:type="paragraph"
+    w:styleId="Quote"
+  ><w:name w:val="Quote" /><w:basedOn w:val="Normal" /><w:next
+      w:val="Normal"
+    /><w:qFormat /><w:pPr><w:ind
+        w:left="720"
+        w:right="720"
+      /></w:pPr></w:style></w:styles>
 "
 `;
 
@@ -32417,11 +32595,11 @@ exports[`e2e > rtl 1`] = `
         w:id="1"
       /></w:p><w:p><w:pPr><w:bidi /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
-        >نص</w:t></w:r></w:p><w:p><w:pPr><w:shd
-          w:fill="ffffff"
-          w:color="auto"
-          w:val="clear"
-        /><w:bidi w:val="false" /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+        >نص</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="ffffff" w:color="auto" w:val="clear" /><w:bidi
+          w:val="false"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
             w:val="D73A49"
           /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr
         ><w:noProof /><w:color w:val="24292E" /></w:rPr><w:t
@@ -32724,7 +32902,12 @@ exports[`e2e > rtl 2`] = `
       w:val="TOC Heading"
     /><w:basedOn w:val="Heading1" /><w:pPr><w:outlineLvl
         w:val="9"
-      /></w:pPr></w:style></w:styles>
+      /></w:pPr></w:style><w:style
+    w:type="paragraph"
+    w:styleId="HTMLPreformatted"
+  ><w:name w:val="HTML Preformatted" /><w:basedOn
+      w:val="Normal"
+    /></w:style></w:styles>
 "
 `;
 
@@ -33431,12 +33614,13 @@ exports[`e2e > styles changing default styles in part 1`] = `
           xml:space="preserve"
         >emphasis</w:t></w:r><w:r><w:rPr><w:strike /></w:rPr><w:t
           xml:space="preserve"
-        >delete</w:t></w:r><w:r><w:rPr><w:noProof /><w:highlight
-            w:val="lightGray"
-          /></w:rPr><w:t xml:space="preserve">inline code</w:t></w:r></w:p><w:p
-    ><w:pPr><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl
-            w:val="0"
-          /><w:numId w:val="2" /></w:numPr></w:pPr><w:r><w:t
+        >delete</w:t></w:r><w:r><w:rPr><w:rStyle w:val="HTMLCode" /></w:rPr><w:t
+          xml:space="preserve"
+        >inline code</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="ListParagraph"
+        /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="2"
+          /></w:numPr></w:pPr><w:r><w:t
           xml:space="preserve"
         >list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
@@ -33578,25 +33762,15 @@ exports[`e2e > styles changing default styles in part 1`] = `
         /></w:pPr><w:r><w:t xml:space="preserve">quote</w:t></w:r></w:p><w:p
     ><w:pPr><w:pStyle w:val="Quote" /><w:ind w:left="1440" /></w:pPr><w:r><w:t
           xml:space="preserve"
-        >quoted quote</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW
-          w:type="auto"
-          w:w="0"
-        /><w:tblBorders><w:top w:val="single" w:color="auto" w:sz="4" /><w:left
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:bottom w:val="single" w:color="auto" w:sz="4" /><w:right
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideH w:val="single" w:color="auto" w:sz="4" /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
+        >quoted quote</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblStyle
+          w:val="TableGrid"
+        /><w:tblW w:type="auto" w:w="0" /><w:tblLook
+          w:firstRow="true"
+          w:noVBand="true"
+        /></w:tblPr><w:tblGrid><w:gridCol w:w="3008" /><w:gridCol
           w:w="3008"
-        /><w:gridCol w:w="3008" /><w:gridCol w:w="3008" /></w:tblGrid><w:tr
-      ><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
+        /><w:gridCol w:w="3008" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
+          /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
             /></w:tcPr><w:p><w:pPr><w:jc w:val="left" /></w:pPr><w:r><w:t
@@ -33703,8 +33877,9 @@ exports[`e2e > styles changing default styles in part 1`] = `
                 xml:space="preserve"
               >aligned</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:br
           w:type="page"
-        /></w:r></w:p><w:p><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:r
-      ><w:rPr><w:noProof /></w:rPr><w:t
+        /></w:r></w:p><w:p><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /></w:pPr><w:r><w:rPr><w:noProof
+          /></w:rPr><w:t
           xml:space="preserve"
         >function $initHighlight(block, cls) {</w:t><w:br /><w:t
           xml:space="preserve"
@@ -34017,10 +34192,43 @@ exports[`e2e > styles changing default styles in part 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style><w:style w:type="paragraph" w:styleId="Quote"><w:name
-      w:val="Quote"
-    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:pPr
-    ><w:ind w:left="720" w:right="720" /></w:pPr></w:style></w:styles>
+    /></w:style><w:style w:type="paragraph" w:styleId="HTMLPreformatted"><w:name
+      w:val="HTML Preformatted"
+    /><w:basedOn w:val="Normal" /></w:style><w:style
+    w:type="paragraph"
+    w:styleId="Quote"
+  ><w:name w:val="Quote" /><w:basedOn w:val="Normal" /><w:next
+      w:val="Normal"
+    /><w:qFormat /><w:pPr><w:ind
+        w:left="720"
+        w:right="720"
+      /></w:pPr></w:style><w:style
+    w:type="character"
+    w:styleId="HTMLCode"
+  ><w:name w:val="HTML Code" /><w:basedOn
+      w:val="DefaultParagraphFont"
+    /><w:uiPriority w:val="99" /><w:unhideWhenUsed /><w:rPr><w:noProof /><w:shd
+        w:fill="BFBFBF"
+        w:val="clear"
+      /></w:rPr></w:style><w:style w:type="table" w:styleId="TableGrid"><w:name
+      w:val="Table Grid"
+    /><w:basedOn w:val="TableNormal" /><w:tblPr><w:tblBorders><w:top
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:insideV
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /></w:tblBorders></w:tblPr></w:style></w:styles>
 "
 `;
 
@@ -35539,27 +35747,14 @@ exports[`e2e > table align 1`] = `
   xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml"
   xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash"
   xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex"
-><w:body><w:tbl><w:tblPr><w:tblW w:type="auto" w:w="0" /><w:tblBorders><w:top
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
+><w:body><w:tbl><w:tblPr><w:tblStyle w:val="TableGrid" /><w:tblW
+          w:type="auto"
+          w:w="0"
+        /><w:tblLook w:firstRow="true" w:noVBand="true" /></w:tblPr><w:tblGrid
+      ><w:gridCol w:w="2256" /><w:gridCol w:w="2256" /><w:gridCol
           w:w="2256"
-        /><w:gridCol w:w="2256" /><w:gridCol w:w="2256" /><w:gridCol
-          w:w="2256"
-        /></w:tblGrid><w:tr><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
+        /><w:gridCol w:w="2256" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
+          /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="2256"
             /></w:tcPr><w:p><w:r><w:t
@@ -35600,26 +35795,12 @@ exports[`e2e > table align 1`] = `
             /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:t
                 xml:space="preserve"
               >d</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p /><w:tbl><w:tblPr
-      ><w:tblW w:type="auto" w:w="0" /><w:tblBorders><w:top
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
-          w:w="4513"
-        /><w:gridCol w:w="4513" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
-          /></w:trPr><w:tc><w:tcPr><w:tcW
+      ><w:tblStyle w:val="TableGrid" /><w:tblW
+          w:type="auto"
+          w:w="0"
+        /><w:tblLook w:firstRow="true" w:noVBand="true" /></w:tblPr><w:tblGrid
+      ><w:gridCol w:w="4513" /><w:gridCol w:w="4513" /></w:tblGrid><w:tr><w:trPr
+        ><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="4513"
             /></w:tcPr><w:p><w:r><w:t
@@ -35640,26 +35821,12 @@ exports[`e2e > table align 1`] = `
             /></w:tcPr><w:p><w:r><w:t
                 xml:space="preserve"
               >f</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p /><w:tbl><w:tblPr
-      ><w:tblW w:type="auto" w:w="0" /><w:tblBorders><w:top
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
-          w:w="4513"
-        /><w:gridCol w:w="4513" /></w:tblGrid><w:tr><w:trPr><w:tblHeader
-          /></w:trPr><w:tc><w:tcPr><w:tcW
+      ><w:tblStyle w:val="TableGrid" /><w:tblW
+          w:type="auto"
+          w:w="0"
+        /><w:tblLook w:firstRow="true" w:noVBand="true" /></w:tblPr><w:tblGrid
+      ><w:gridCol w:w="4513" /><w:gridCol w:w="4513" /></w:tblGrid><w:tr><w:trPr
+        ><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="4513"
             /></w:tcPr><w:p><w:pPr><w:jc w:val="left" /></w:pPr><w:r><w:t
@@ -35690,23 +35857,11 @@ exports[`e2e > table align 1`] = `
             /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:t
                 xml:space="preserve"
               >i</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p /><w:tbl><w:tblPr
-      ><w:tblW w:type="auto" w:w="0" /><w:tblBorders><w:top
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /><w:insideV
-            w:val="single"
-            w:color="auto"
-            w:sz="4"
-          /></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol
+      ><w:tblStyle w:val="TableGrid" /><w:tblW
+          w:type="auto"
+          w:w="0"
+        /><w:tblLook w:firstRow="true" w:noVBand="true" /></w:tblPr><w:tblGrid
+      ><w:gridCol w:w="143" /><w:gridCol w:w="143" /><w:gridCol
           w:w="143"
         /><w:gridCol w:w="143" /><w:gridCol w:w="143" /><w:gridCol
           w:w="143"
@@ -35748,8 +35903,7 @@ exports[`e2e > table align 1`] = `
           w:w="143"
         /><w:gridCol w:w="143" /><w:gridCol w:w="143" /><w:gridCol
           w:w="143"
-        /><w:gridCol w:w="143" /><w:gridCol w:w="143" /></w:tblGrid><w:tr
-      ><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
+        /></w:tblGrid><w:tr><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="143"
             /></w:tcPr><w:p><w:r><w:t
@@ -36300,7 +36454,25 @@ exports[`e2e > table align 2`] = `
   ><w:name w:val="line number" /><w:basedOn
       w:val="DefaultParagraphFont"
     /><w:uiPriority w:val="99" /><w:semiHidden /><w:unhideWhenUsed
-    /></w:style></w:styles>
+    /></w:style><w:style w:type="table" w:styleId="TableGrid"><w:name
+      w:val="Table Grid"
+    /><w:basedOn w:val="TableNormal" /><w:tblPr><w:tblBorders><w:top
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:left w:val="single" w:color="auto" w:sz="4" /><w:bottom
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:right w:val="single" w:color="auto" w:sz="4" /><w:insideH
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /><w:insideV
+          w:val="single"
+          w:color="auto"
+          w:sz="4"
+        /></w:tblBorders></w:tblPr></w:style></w:styles>
 "
 `;
 

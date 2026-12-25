@@ -31,7 +31,9 @@ import {
   CheckBox,
   type ISectionPropertiesOptions,
   type IStylesOptions,
+  type ICharacterStyleOptions,
   type IParagraphStyleOptions,
+  type ITableStyleOptions,
   ImageRun,
   type FileChild,
   type ParagraphChild,
@@ -57,11 +59,26 @@ import { toString } from "mdast-util-to-string";
 const BULLET_LIST_REF = "bullet";
 const ORDERED_LIST_REF = "ordered";
 const TASK_LIST_REF = "task";
+
+// https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/716e4d7c-3b23-4210-9617-2b8324486a3b
+const DEFAULT_PARAGRAPH_STYLE_ID = "Normal";
+const DEFAULT_CHARACTER_STYLE_ID = "DefaultParagraphFont";
+const DEFAULT_TABLE_STYLE_ID = "TableNormal";
 const HYPERLINK_STYLE_ID = "Hyperlink";
 const TOC_HEADING_STYLE_ID = "TOCHeading";
+const TOC_HEADING_STYLE_NAME = "TOC Heading";
 const QUOTE_STYLE_ID = "Quote";
+const QUOTE_STYLE_NAME = "Quote";
 const FOOTNOTE_TEXT_STYLE_ID = "FootnoteText";
 const FOOTNOTE_REFERENCE_STYLE_ID = "FootnoteReference";
+const FOOTER_STYLE_ID = "Footer";
+const FOOTER_STYLE_NAME = "footer";
+export const CODE_STYLE_ID = "HTMLPreformatted";
+const CODE_STYLE_NAME = "HTML Preformatted";
+const INLINE_CODE_STYLE_ID = "HTMLCode";
+const INLINE_CODE_STYLE_NAME = "HTML Code";
+const TABLE_STYLE_ID = "TableGrid";
+const TABLE_STYLE_NAME = "Table Grid";
 
 const COLUMN_SPACE = 720;
 /** Left and right margins of cells in the default table style of docx.js */
@@ -685,6 +702,10 @@ const buildTable: NodeBuilder<"table"> = (node, ctx) => {
   };
 
   return new Table({
+    style: TABLE_STYLE_ID,
+    // The default of Word, but the first column has no meaning in Markdown
+    // https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/90f075ce-b16d-422a-b1b0-39c9777a594e
+    tableLook: { firstRow: true, noVBand: true },
     // Word writes 0 for the auto width, where docx.js writes 100
     width: { size: 0, type: "auto" },
     indent: indented && left ? { size: left, type: "dxa" } : undefined,
@@ -808,8 +829,7 @@ const htmlSerializers: {
   emphasis: ({ children }, ctx) => `<i>${toHtml(children, ctx)}</i>`,
   delete: ({ children }, ctx) => `<s>${toHtml(children, ctx)}</s>`,
   inlineCode: ({ value }) =>
-    // Converted to lightGray highlight by docx.js
-    `<span style="background-color:#c0c0c0">${escapeHtml(value)}</span>`,
+    `<span class="${INLINE_CODE_STYLE_ID}">${escapeHtml(value)}</span>`,
   link: linkToHtml,
   linkReference: linkToHtml,
   image: imageToHtml,
@@ -841,7 +861,9 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
 
   // Paragraphs from docx.js can't be indented or numbered afterwards, so wrap runs with a paragraph instead.
   const paragraph = !element && (!!ctx.quote || !!ctx.list);
-  const styleMap: Record<string, string> = {};
+  const styleMap: Record<string, string> = {
+    [`.${INLINE_CODE_STYLE_ID}`]: INLINE_CODE_STYLE_ID,
+  };
   if (style.link) {
     styleMap["span"] = HYPERLINK_STYLE_ID;
   }
@@ -880,6 +902,8 @@ const buildCode: NodeBuilder<"code"> = (node, ctx) => {
   );
   return docxParagraph(
     {
+      // Footnotes keep their text style
+      style: ctx.inFootnote ? undefined : CODE_STYLE_ID,
       children: docxVerbatimRuns(node.value),
       // Code is written from left to right in any language
       bidirectional: false,
@@ -940,12 +964,13 @@ const buildText: NodeBuilder<"text"> = ({ value }, { style, direction }) => {
     bold: style.bold,
     italics: style.italic,
     strike: style.strike,
-    highlight: style.inlineCode ? "lightGray" : undefined,
-    // https://docx.js.org/#/usage/hyperlinks?id=styling-hyperlinks
-    style: style.link ? HYPERLINK_STYLE_ID : undefined,
+    // Runs can't have two styles, and only the style tells that it is code
+    style: style.inlineCode
+      ? INLINE_CODE_STYLE_ID
+      : style.link
+        ? HYPERLINK_STYLE_ID
+        : undefined,
     rightToLeft: direction === "rtl" || undefined,
-    // The value is source code, not natural language to check spelling
-    noProof: style.inlineCode,
     verbatim: style.inlineCode,
   });
 };
@@ -1229,7 +1254,7 @@ export const mdastToDocx = async (
   // Slugs are unique, so headings can be keyed by them
   const headings = new Map<string, mdast.Heading>();
   const fragments = new Map<string, string>();
-  let hasBlockquote = false;
+  const nodeTypes = new Set<mdast.Nodes["type"]>();
   const imageUrls = new Map<string, mdast.Nodes>();
   const footnoteDefinitions = new Map<string, mdast.FootnoteDefinition>();
   const footnoteReferences = new Map<
@@ -1245,10 +1270,8 @@ export const mdastToDocx = async (
     mdast.RootContent[]
   >();
   visitParents(node, (n, ancestors) => {
+    nodeTypes.add(n.type);
     switch (n.type) {
-      case "blockquote":
-        hasBlockquote = true;
-        break;
       case "footnoteDefinition":
         // The first definition takes precedence, like in HTML
         if (!footnoteDefinitions.has(n.identifier)) {
@@ -1643,6 +1666,8 @@ export const mdastToDocx = async (
   }
 
   const paragraphStyles: IParagraphStyleOptions[] = [];
+  const characterStyles: ICharacterStyleOptions[] = [];
+  const tableStyles: ITableStyleOptions[] = [];
 
   const tocOptions: TocOptions | undefined =
     toc === true ? {} : toc || undefined;
@@ -1676,28 +1701,69 @@ export const mdastToDocx = async (
         ),
       );
       if (!styles.paragraphStyles?.some((s) => s.id === TOC_HEADING_STYLE_ID)) {
-        // Word's built-in "TOC Heading" style.
         // Outline level 9 (body text) keeps it out of the navigation pane.
         paragraphStyles.push({
           id: TOC_HEADING_STYLE_ID,
-          name: "TOC Heading",
-          basedOn: "Heading1",
+          name: TOC_HEADING_STYLE_NAME,
+          basedOn: HeadingLevel.HEADING_1,
           paragraph: { outlineLevel: 9 },
         });
       }
     }
   }
-
-  if (hasBlockquote) {
-    // Word's built-in "Quote" style.
+  if (pageNumbers) {
+    paragraphStyles.push({
+      id: FOOTER_STYLE_ID,
+      name: FOOTER_STYLE_NAME,
+      basedOn: DEFAULT_PARAGRAPH_STYLE_ID,
+    });
+  }
+  if (nodeTypes.has("code")) {
+    paragraphStyles.push({
+      id: CODE_STYLE_ID,
+      name: CODE_STYLE_NAME,
+      basedOn: DEFAULT_PARAGRAPH_STYLE_ID,
+    });
+  }
+  if (nodeTypes.has("blockquote")) {
     paragraphStyles.push({
       id: QUOTE_STYLE_ID,
-      name: "Quote",
-      basedOn: "Normal",
-      next: "Normal",
+      name: QUOTE_STYLE_NAME,
+      basedOn: DEFAULT_PARAGRAPH_STYLE_ID,
+      next: DEFAULT_PARAGRAPH_STYLE_ID,
       quickFormat: true,
       paragraph: {
         indent: { left: QUOTE_INDENT, right: QUOTE_INDENT },
+      },
+    });
+  }
+  if (nodeTypes.has("inlineCode")) {
+    characterStyles.push({
+      id: INLINE_CODE_STYLE_ID,
+      name: INLINE_CODE_STYLE_NAME,
+      basedOn: DEFAULT_CHARACTER_STYLE_ID,
+      run: {
+        // The value is source code, not natural language to check spelling
+        noProof: true,
+        shading: { type: "clear", fill: "BFBFBF" },
+      },
+    });
+  }
+  if (nodeTypes.has("table")) {
+    const border = { style: "single", size: 4, color: "auto" } as const;
+    tableStyles.push({
+      id: TABLE_STYLE_ID,
+      name: TABLE_STYLE_NAME,
+      basedOn: DEFAULT_TABLE_STYLE_ID,
+      table: {
+        borders: {
+          top: border,
+          left: border,
+          bottom: border,
+          right: border,
+          insideHorizontal: border,
+          insideVertical: border,
+        },
       },
     });
   }
@@ -1790,6 +1856,8 @@ export const mdastToDocx = async (
           },
         },
         paragraphStyles,
+        characterStyles,
+        tableStyles,
       },
       styles,
     ),
@@ -1808,6 +1876,7 @@ export const mdastToDocx = async (
                 default: new Footer({
                   children: [
                     new Paragraph({
+                      style: FOOTER_STYLE_ID,
                       alignment: AlignmentType.CENTER,
                       children: [
                         new TextRun({ children: [PageNumber.CURRENT] }),
