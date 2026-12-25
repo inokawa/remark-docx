@@ -28,6 +28,7 @@ type StyleContext = Readonly<{
 }>;
 type ListContext = Readonly<{
     numbers: readonly number[];
+    markerLeft: number;
     checked: boolean | null;
     continuation?: boolean;
     tight?: boolean;
