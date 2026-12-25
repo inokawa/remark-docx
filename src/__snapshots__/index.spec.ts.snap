@@ -16016,7 +16016,7 @@ exports[`e2e > html 1`] = `
                         noChangeAspect="1"
                         noChangeArrowheads="1"
                       /></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip
-                      r:embed="rId18"
+                      r:embed="rId19"
                       cstate="none"
                     /><a:srcRect /><a:stretch><a:fillRect
                       /></a:stretch></pic:blipFill><pic:spPr
@@ -16058,7 +16058,7 @@ exports[`e2e > html 1`] = `
                         noChangeAspect="1"
                         noChangeArrowheads="1"
                       /></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip
-                      r:embed="rId18"
+                      r:embed="rId19"
                       cstate="none"
                     /><a:srcRect /><a:stretch><a:fillRect
                       /></a:stretch></pic:blipFill><pic:spPr
@@ -16162,17 +16162,58 @@ exports[`e2e > html 1`] = `
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteReference w:id="1" /></w:r><w:bookmarkEnd
         w:id="2"
-      /><w:r><w:t xml:space="preserve"> in </w:t></w:r><w:r><w:t
+      /><w:hyperlink w:history="1" r:id="rIdqqqqqqqqqqqqqqqqqqqqq"><w:r><w:rPr
+          ><w:rStyle w:val="Hyperlink" /></w:rPr><w:t
+            xml:space="preserve"
+          > in</w:t></w:r></w:hyperlink><w:r><w:t
           xml:space="preserve"
-        >it and</w:t></w:r><w:r><w:t xml:space="preserve"> “</w:t></w:r><w:r
-      ><w:br /><w:t xml:space="preserve">quote with footnote</w:t></w:r><w:r
-      ><w:br /><w:t xml:space="preserve">”</w:t></w:r><w:fldSimple
-        w:instr="NOTEREF _md_footnote_1 \\f \\h"
-      ><w:r><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:t
+        > </w:t></w:r><w:r><w:t xml:space="preserve">it and</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > “</w:t></w:r><w:r><w:br /><w:t
+          xml:space="preserve"
+        >quote with footnote</w:t></w:r><w:r><w:br /><w:t
+          xml:space="preserve"
+        >”</w:t></w:r><w:fldSimple w:instr="NOTEREF _md_footnote_1 \\f \\h"><w:r
+        ><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:t
             xml:space="preserve"
           >1</w:t></w:r></w:fldSimple><w:r><w:t
           xml:space="preserve"
         >.</w:t></w:r></w:p><w:p><w:r><w:t
+          xml:space="preserve"
+        >Footnotes in</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+          xml:space="preserve"
+        >bold</w:t></w:r><w:fldSimple
+        w:instr="NOTEREF _md_footnote_1 \\f \\h"
+      ><w:r><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:t
+            xml:space="preserve"
+          >1</w:t></w:r></w:fldSimple><w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t
+          xml:space="preserve"
+        > text</w:t></w:r><w:r><w:t xml:space="preserve">,</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:i /><w:iCs /><w:color
+            w:val="FF0000"
+          /></w:rPr><w:t xml:space="preserve">red</w:t></w:r><w:fldSimple
+        w:instr="NOTEREF _md_footnote_1 \\f \\h"
+      ><w:r><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:t
+            xml:space="preserve"
+          >1</w:t></w:r></w:fldSimple><w:r><w:rPr><w:color
+            w:val="FF0000"
+          /></w:rPr><w:t xml:space="preserve"> text</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:t xml:space="preserve">and </w:t></w:r><w:r><w:rPr
+        ><w:b /><w:bCs /><w:u w:val="single" /></w:rPr><w:t
+          xml:space="preserve"
+        >strong</w:t></w:r><w:fldSimple
+        w:instr="NOTEREF _md_footnote_1 \\f \\h"
+      ><w:r><w:rPr><w:rStyle w:val="FootnoteReference" /></w:rPr><w:t
+            xml:space="preserve"
+          >1</w:t></w:r></w:fldSimple><w:r><w:rPr><w:b /><w:bCs /><w:u
+            w:val="single"
+          /></w:rPr><w:t xml:space="preserve"> underline</w:t></w:r><w:r><w:t
+          xml:space="preserve"
+        > keep it.</w:t></w:r></w:p><w:p><w:r><w:t
           xml:space="preserve"
         >Blocks</w:t></w:r><w:r><w:br /><w:t
           xml:space="preserve"
