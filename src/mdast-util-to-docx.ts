@@ -125,13 +125,13 @@ type StyleContext = Readonly<{
 }>;
 
 type ListContext = Readonly<{
+  meta: Readonly<{ type: "bullet" } | { type: "ordered"; reference: string }>;
+  left: number;
   numbers: readonly number[];
-  markerLeft: number;
   checked: boolean | null;
   continuation?: boolean;
   tight?: boolean;
   end?: boolean;
-  orderedId?: string;
 }>;
 
 type ThematicBreakType = "page" | "section" | "line";
@@ -433,16 +433,20 @@ export const docxParagraph = (
   let indent: IParagraphOptions["indent"];
   let numbering: IParagraphOptions["numbering"];
   if (list && !list.continuation) {
-    const { numbers, orderedId, checked } = list;
+    const { numbers, meta, checked } = list;
     const level = numbers.length - 1;
     // Levels deeper than the ones of Word have the marker of the deepest one, at their own indent
     if (quote || level >= LIST_LEVELS) {
       // Blockquotes in the item indent only its text, so keep the marker in line with the other items
-      indent = { left, hanging: left - list.markerLeft };
+      indent = { left, hanging: left - list.left };
     }
     numbering = {
       reference:
-        orderedId ?? (checked !== null ? TASK_LIST_REF : BULLET_LIST_REF),
+        meta.type === "ordered"
+          ? meta.reference
+          : checked != null
+            ? TASK_LIST_REF
+            : BULLET_LIST_REF,
       level: Math.min(level, LIST_LEVELS - 1),
     };
     if (checked !== null) {
@@ -455,7 +459,7 @@ export const docxParagraph = (
           uncheckedState: { value: "2610", font },
         }),
         new TextRun({
-          children: [orderedId ? " " : new Tab()],
+          children: [meta.type === "ordered" ? " " : new Tab()],
           rightToLeft: direction === "rtl" || undefined,
         }),
         ...children,
@@ -637,29 +641,32 @@ const buildList: NodeBuilder<"list"> = (
   ctx,
 ) => {
   const parentNumbers = ctx.list?.numbers ?? [];
+  const parentMeta = ctx.list?.meta;
   // https://spec.commonmark.org/0.31.2/#loose
   const tight = !spread && !children.some((c) => c.spread);
   // Deeper lists than the levels of Word are numbered apart, as they share the deepest level
-  let orderedId =
-    ordered && parentNumbers.length < LIST_LEVELS
-      ? ctx.list?.orderedId
+  let reference =
+    parentMeta?.type === "ordered" && parentNumbers.length < LIST_LEVELS
+      ? parentMeta.reference
       : undefined;
 
   const end = !ctx.list || !!ctx.list.end;
 
   return children.flatMap((child, i) => {
     const numbers = [...parentNumbers, ordered ? (start ?? 1) + i : 1];
+    let meta: ListContext["meta"] = { type: "bullet" };
     if (ordered) {
-      orderedId = ctx.orderedId(numbers.slice(-LIST_LEVELS), orderedId);
+      reference = ctx.orderedId(numbers.slice(-LIST_LEVELS), reference);
+      meta = { type: "ordered", reference };
     }
     return ctx.render([child], {
       ...ctx,
       list: {
-        numbers,
-        markerLeft: textIndent(ctx.quote, ctx.list).left,
-        orderedId,
-        checked: child.checked ?? null,
+        meta,
         tight,
+        left: textIndent(ctx.quote, ctx.list).left,
+        numbers,
+        checked: child.checked ?? null,
         end: end && i === children.length - 1,
       },
     });
