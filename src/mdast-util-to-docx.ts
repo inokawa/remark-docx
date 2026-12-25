@@ -126,6 +126,7 @@ type StyleContext = Readonly<{
 
 type ListContext = Readonly<{
   numbers: readonly number[];
+  markerLeft: number;
   checked: boolean | null;
   continuation?: boolean;
   tight?: boolean;
@@ -436,7 +437,8 @@ export const docxParagraph = (
     const level = numbers.length - 1;
     // Levels deeper than the ones of Word have the marker of the deepest one, at their own indent
     if (quote || level >= LIST_LEVELS) {
-      indent = { ...listIndent(level), left };
+      // Blockquotes in the item indent only its text, so keep the marker in line with the other items
+      indent = { left, hanging: left - list.markerLeft };
     }
     numbering = {
       reference:
@@ -654,6 +656,7 @@ const buildList: NodeBuilder<"list"> = (
       ...ctx,
       list: {
         numbers,
+        markerLeft: textIndent(ctx.quote, ctx.list).left,
         orderedId,
         checked: child.checked ?? null,
         tight,
