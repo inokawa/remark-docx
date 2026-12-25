@@ -27,13 +27,18 @@ type StyleContext = Readonly<{
     link?: boolean;
 }>;
 type ListContext = Readonly<{
+    meta: Readonly<{
+        type: "bullet";
+    } | {
+        type: "ordered";
+        reference: string;
+    }>;
+    left: number;
     numbers: readonly number[];
-    markerLeft: number;
     checked: boolean | null;
     continuation?: boolean;
     tight?: boolean;
     end?: boolean;
-    orderedId?: string;
 }>;
 type ThematicBreakType = "page" | "section" | "line";
 type DirectionType = "ltr" | "rtl" | "vertical";
