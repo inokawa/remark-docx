@@ -3,6 +3,7 @@ import { VFile } from 'vfile';
 import { ToPngFn } from './shared.js';
 import { GetDefinition } from 'mdast-util-definitions';
 import type * as mdast from "mdast";
+export declare const CODE_STYLE_ID = "HTMLPreformatted";
 type DocxContent = Paragraph | Table | TableOfContents | ParagraphChild;
 type KnownNodeType = mdast.RootContent["type"];
 type MdastNode<T extends KnownNodeType> = Extract<mdast.RootContent, {
