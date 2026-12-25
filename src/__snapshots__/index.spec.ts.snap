@@ -32654,7 +32654,31 @@ exports[`e2e > rtl 1`] = `
           xml:space="preserve"
         > </w:t></w:r><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
-        >مهمة</w:t></w:r></w:p><w:p><w:pPr><w:bidi /></w:pPr><w:bookmarkStart
+        >مهمة</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="HTMLPreformatted"
+        /><w:shd w:fill="ffffff" w:color="auto" w:val="clear" /><w:bidi
+          w:val="false"
+        /><w:ind w:right="400" /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D73A49"
+          /></w:rPr><w:t xml:space="preserve">const</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="24292E" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="005CC5"
+          /></w:rPr><w:t xml:space="preserve">b</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="24292E" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D73A49"
+          /></w:rPr><w:t xml:space="preserve">=</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="24292E" /></w:rPr><w:t
+          xml:space="preserve"
+        > </w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="005CC5"
+          /></w:rPr><w:t xml:space="preserve">2</w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="24292E" /></w:rPr><w:t
+          xml:space="preserve"
+        >;</w:t></w:r></w:p><w:p><w:pPr><w:bidi /></w:pPr><w:bookmarkStart
         w:name="_md_footnote_1"
         w:id="2"
       /><w:r><w:rPr><w:rStyle

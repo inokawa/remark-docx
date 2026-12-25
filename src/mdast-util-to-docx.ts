@@ -422,6 +422,8 @@ const numberingLevels = (
 export const docxParagraph = (
   {
     children = [],
+    style,
+    bidirectional = true,
     ...options
   }: Omit<IParagraphOptions, "text" | "heading" | "indent" | "numbering">,
   ctx: Context,
@@ -429,7 +431,7 @@ export const docxParagraph = (
   const { quote, list, direction, inFootnote } = ctx;
   const { left, right } = textIndent(quote, list);
   // Footnotes and paragraphs with their own style keep it in blockquotes, so indent them directly instead of the Quote style
-  const quoteStyle = quote > 0 && !options.style && !inFootnote;
+  const quoteStyle = quote > 0 && !style && !inFootnote;
   let indent: IParagraphOptions["indent"];
   let numbering: IParagraphOptions["numbering"];
   if (list && !list.continuation) {
@@ -472,17 +474,20 @@ export const docxParagraph = (
   if (quote && !quoteStyle) {
     indent = { ...indent, right };
   }
+  if (direction === "rtl" && !bidirectional && indent) {
+    // Left and right are of the text direction, but lists and blockquotes around it are indented from the right
+    indent = { left: indent.right, right: indent.left };
+  }
 
   return new Paragraph({
     ...options,
     children,
     style: quoteStyle
       ? QUOTE_STYLE_ID
-      : (options.style ?? (inFootnote ? FOOTNOTE_TEXT_STYLE_ID : undefined)),
+      : (style ?? (inFootnote ? FOOTNOTE_TEXT_STYLE_ID : undefined)),
     indent,
     numbering,
-    bidirectional:
-      direction === "rtl" ? (options.bidirectional ?? true) : undefined,
+    bidirectional: direction === "rtl" ? bidirectional : undefined,
   });
 };
 
