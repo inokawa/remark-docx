@@ -22048,7 +22048,7 @@ exports[`e2e > list multiple blocks 1`] = `
           w:val="Quote"
         /><w:numPr><w:ilvl w:val="0" /><w:numId w:val="5" /></w:numPr><w:ind
           w:left="1120"
-          w:hanging="400"
+          w:hanging="1120"
         /></w:pPr><w:r><w:t
           xml:space="preserve"
         >Grape quote.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
