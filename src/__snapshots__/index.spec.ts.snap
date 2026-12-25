@@ -1310,34 +1310,22 @@ exports[`e2e > article rtl 1`] = `
   xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml"
   xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash"
   xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex"
-><w:body><w:p><w:pPr><w:pStyle w:val="Heading1" /><w:bidi /></w:pPr><w:r><w:rPr
-        ><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >heading 1</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="Heading2"
-        /><w:bidi /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >heading 2</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="Heading3"
-        /><w:bidi /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >heading 3</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="Heading4"
-        /><w:bidi /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >heading 4</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="Heading5"
-        /><w:bidi /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >heading 5</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="Heading6"
-        /><w:bidi /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >heading 6</w:t></w:r></w:p><w:p><w:pPr><w:bidi /></w:pPr><w:r><w:rPr
-        ><w:rtl /></w:rPr><w:t
+><w:body><w:p><w:pPr><w:pStyle w:val="Heading1" /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">heading 1</w:t></w:r></w:p><w:p
+    ><w:pPr><w:pStyle w:val="Heading2" /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">heading 2</w:t></w:r></w:p><w:p
+    ><w:pPr><w:pStyle w:val="Heading3" /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">heading 3</w:t></w:r></w:p><w:p
+    ><w:pPr><w:pStyle w:val="Heading4" /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">heading 4</w:t></w:r></w:p><w:p
+    ><w:pPr><w:pStyle w:val="Heading5" /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">heading 5</w:t></w:r></w:p><w:p
+    ><w:pPr><w:pStyle w:val="Heading6" /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">heading 6</w:t></w:r></w:p><w:p
+    ><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
         >aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</w:t></w:r></w:p><w:p
-    ><w:pPr><w:bidi /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
+    ><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
         >aaaaaaaa</w:t></w:r><w:r><w:rPr><w:b /><w:bCs /><w:rtl /></w:rPr><w:t
           xml:space="preserve"
@@ -1351,33 +1339,31 @@ exports[`e2e > article rtl 1`] = `
           xml:space="preserve"
         >inline code</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="0" /><w:numId w:val="2" /></w:numPr><w:bidi
-        /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
+        /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="2"
+          /></w:numPr></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
         >list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="1" /><w:numId w:val="2" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="2" /><w:numId w:val="2" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="1" /><w:numId w:val="2" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="1" /><w:numId w:val="2" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="0" /><w:numId w:val="3" /></w:numPr><w:bidi
-        /></w:pPr><w:sdt><w:sdtPr><w14:checkbox><w14:checked
+        /><w:numPr><w:ilvl w:val="1" /><w:numId
+            w:val="2"
+          /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">list</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="2" /><w:numId
+            w:val="2"
+          /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">list</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="1" /><w:numId
+            w:val="2"
+          /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">list</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="1" /><w:numId
+            w:val="2"
+          /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">list</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="3"
+          /></w:numPr></w:pPr><w:sdt><w:sdtPr><w14:checkbox><w14:checked
               w14:val="0"
             /><w14:checkedState
               w14:val="2611"
@@ -1393,8 +1379,9 @@ exports[`e2e > article rtl 1`] = `
           xml:space="preserve"
         >not checked</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="0" /><w:numId w:val="3" /></w:numPr><w:bidi
-        /></w:pPr><w:sdt><w:sdtPr><w14:checkbox><w14:checked
+        /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="3"
+          /></w:numPr></w:pPr><w:sdt><w:sdtPr><w14:checkbox><w14:checked
               w14:val="1"
             /><w14:checkedState
               w14:val="2611"
@@ -1410,51 +1397,49 @@ exports[`e2e > article rtl 1`] = `
           xml:space="preserve"
         >checked</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="0" /><w:numId w:val="4" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
+        /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="4"
+          /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">ordered list</w:t></w:r></w:p><w:p
+    ><w:pPr><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl
+            w:val="0"
+          /><w:numId w:val="4" /></w:numPr><w:contextualSpacing /></w:pPr><w:r
+      ><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
         >ordered list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="0" /><w:numId w:val="4" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >ordered list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="0" /><w:numId w:val="4" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >ordered list</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="1" /><w:numId w:val="4" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
+        /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="4"
+          /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">ordered list</w:t></w:r></w:p><w:p
+    ><w:pPr><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl
+            w:val="1"
+          /><w:numId w:val="4" /></w:numPr><w:contextualSpacing /></w:pPr><w:r
+      ><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
         >aaa</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="1" /><w:numId w:val="4" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
+        /><w:numPr><w:ilvl w:val="1" /><w:numId
+            w:val="4"
+          /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">aaa</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="2" /><w:numId
+            w:val="4"
+          /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">eeeee</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="2" /><w:numId
+            w:val="4"
+          /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">eeeee</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="1" /><w:numId
+            w:val="4"
+          /></w:numPr><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">aaa</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="ListParagraph" /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="4"
+          /></w:numPr></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
-        >aaa</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="2" /><w:numId w:val="4" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >eeeee</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="2" /><w:numId w:val="4" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >eeeee</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="1" /><w:numId w:val="4" /></w:numPr><w:bidi
-        /><w:contextualSpacing /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >aaa</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
-          w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="0" /><w:numId w:val="4" /></w:numPr><w:bidi
-        /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >ordered list</w:t></w:r></w:p><w:p><w:pPr><w:bidi /></w:pPr><w:r><w:rPr
-        ><w:rtl /></w:rPr><w:t
+        >ordered list</w:t></w:r></w:p><w:p><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
         >This is </w:t></w:r><w:hyperlink
         w:history="1"
@@ -1462,8 +1447,8 @@ exports[`e2e > article rtl 1`] = `
       ><w:r><w:rPr><w:rStyle w:val="Hyperlink" /><w:rtl /></w:rPr><w:t
             xml:space="preserve"
           >link to GitHub.com</w:t></w:r></w:hyperlink><w:r><w:rPr><w:rtl
-          /></w:rPr><w:t xml:space="preserve">.</w:t></w:r></w:p><w:p><w:pPr
-      ><w:bidi /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
+          /></w:rPr><w:t xml:space="preserve">.</w:t></w:r></w:p><w:p><w:r
+      ><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
         >This is a footnote.</w:t></w:r><w:bookmarkStart
         w:name="_md_footnote_1"
@@ -1472,21 +1457,22 @@ exports[`e2e > article rtl 1`] = `
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteReference w:id="1" /></w:r><w:bookmarkEnd
         w:id="1"
-      /></w:p><w:p><w:pPr><w:bidi /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
+      /></w:p><w:p><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
         >This is </w:t></w:r><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
         >image</w:t></w:r><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
-        >.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Quote" /><w:bidi
-        /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
+        >.</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Quote" /></w:pPr><w:r
+      ><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
         >quote quote quote quote</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="Quote"
-        /><w:bidi /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
+        /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
-        >quote</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Quote" /><w:bidi
-        /><w:ind w:left="1440" /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
+        >quote</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Quote" /><w:ind
+          w:left="1440"
+        /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
         >quoted quote</w:t></w:r></w:p><w:tbl><w:tblPr><w:bidiVisual /><w:tblW
           w:type="auto"
@@ -1509,131 +1495,131 @@ exports[`e2e > article rtl 1`] = `
       ><w:trPr><w:tblHeader /></w:trPr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="right" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="left" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >Left align</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="left" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >Right align</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="center" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="center" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >Center align</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:tcPr
-          ><w:tcW w:type="dxa" w:w="3008" /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc
-                w:val="right"
+          ><w:tcW w:type="dxa" w:w="3008" /></w:tcPr><w:p><w:pPr><w:jc
+                w:val="left"
               /></w:pPr><w:r><w:rPr><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >This</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="left" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >This</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="center" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="center" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >This</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="right" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="left" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >column</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="left" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >column</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="center" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="center" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >column</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="right" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="left" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >will</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="left" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >will</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="center" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="center" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >will</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="right" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="left" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >be</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="left" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >be</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="center" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="center" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >be</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="right" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="left" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >left</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="left" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >right</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="center" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="center" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >center</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="right" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="left" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >aligned</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="left" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="right" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
               >aligned</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW
               w:type="dxa"
               w:w="3008"
-            /></w:tcPr><w:p><w:pPr><w:bidi /><w:jc w:val="center" /></w:pPr><w:r
-            ><w:rPr><w:rtl /></w:rPr><w:t
+            /></w:tcPr><w:p><w:pPr><w:jc w:val="center" /></w:pPr><w:r><w:rPr
+              ><w:rtl /></w:rPr><w:t
                 xml:space="preserve"
-              >aligned</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:pPr
-      ><w:bidi /></w:pPr><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:pPr
-      ><w:bidi /></w:pPr><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:pPr
+              >aligned</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:br
+          w:type="page"
+        /></w:r></w:p><w:p><w:r><w:br w:type="page" /></w:r></w:p><w:p><w:pPr
       ><w:bidi w:val="false" /></w:pPr><w:r><w:rPr><w:noProof /></w:rPr><w:t
           xml:space="preserve"
         >function $initHighlight(block, cls) {</w:t><w:br /><w:t
@@ -1952,7 +1938,7 @@ exports[`e2e > article rtl 3`] = `
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:continuationSeparator
         /></w:r></w:p></w:footnote><w:footnote w:id="1"><w:p><w:pPr><w:pStyle
           w:val="FootnoteText"
-        /><w:bidi /></w:pPr><w:r><w:rPr><w:rStyle
+        /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
@@ -32379,15 +32365,13 @@ exports[`e2e > rtl 1`] = `
   xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml"
   xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash"
   xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex"
-><w:body><w:p><w:pPr><w:pStyle w:val="TOCHeading" /><w:bidi /></w:pPr><w:r
-      ><w:rPr><w:rtl /></w:rPr><w:t
-          xml:space="preserve"
-        >المحتويات</w:t></w:r></w:p><w:sdt><w:sdtPr><w:alias
-          w:val="Table of Contents"
-        /><w:docPartObj><w:docPartGallery
-            w:val="Table of Contents"
-          /><w:docPartUnique /></w:docPartObj></w:sdtPr><w:sdtContent><w:p
-        ><w:pPr><w:pStyle w:val="TOC1" /><w:tabs><w:tab
+><w:body><w:p><w:pPr><w:pStyle w:val="TOCHeading" /></w:pPr><w:r><w:rPr><w:rtl
+          /></w:rPr><w:t xml:space="preserve">المحتويات</w:t></w:r></w:p><w:sdt
+    ><w:sdtPr><w:alias w:val="Table of Contents" /><w:docPartObj
+        ><w:docPartGallery w:val="Table of Contents" /><w:docPartUnique
+          /></w:docPartObj></w:sdtPr><w:sdtContent><w:p><w:pPr><w:pStyle
+              w:val="TOC1"
+            /><w:tabs><w:tab
                 w:val="right"
                 w:pos="9026"
                 w:leader="dot"
@@ -32411,7 +32395,8 @@ exports[`e2e > rtl 1`] = `
               w:fldCharType="end"
             /></w:r></w:p></w:sdtContent></w:sdt><w:p><w:r><w:br
           w:type="page"
-        /></w:r></w:p><w:p><w:pPr><w:pStyle w:val="Heading1" /><w:bidi
+        /></w:r></w:p><w:p><w:pPr><w:pStyle
+          w:val="Heading1"
         /></w:pPr><w:bookmarkStart w:name="_Toc1" w:id="1" /><w:r><w:rPr><w:rtl
           /></w:rPr><w:t xml:space="preserve">عنوان</w:t></w:r><w:bookmarkEnd
         w:id="1"
@@ -32443,8 +32428,9 @@ exports[`e2e > rtl 1`] = `
           xml:space="preserve"
         >;</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="0" /><w:numId w:val="2" /></w:numPr><w:bidi
-        /></w:pPr><w:sdt><w:sdtPr><w14:checkbox><w14:checked
+        /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="2"
+          /></w:numPr></w:pPr><w:sdt><w:sdtPr><w14:checkbox><w14:checked
               w14:val="0"
             /><w14:checkedState
               w14:val="2611"
@@ -32460,8 +32446,9 @@ exports[`e2e > rtl 1`] = `
           xml:space="preserve"
         >مهمة</w:t></w:r></w:p><w:p><w:pPr><w:pStyle
           w:val="ListParagraph"
-        /><w:numPr><w:ilvl w:val="0" /><w:numId w:val="3" /></w:numPr><w:bidi
-        /></w:pPr><w:sdt><w:sdtPr><w14:checkbox><w14:checked
+        /><w:numPr><w:ilvl w:val="0" /><w:numId
+            w:val="3"
+          /></w:numPr></w:pPr><w:sdt><w:sdtPr><w14:checkbox><w14:checked
               w14:val="0"
             /><w14:checkedState
               w14:val="2611"
@@ -32476,7 +32463,7 @@ exports[`e2e > rtl 1`] = `
           xml:space="preserve"
         > </w:t></w:r><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
-        >مهمة</w:t></w:r></w:p><w:p><w:pPr><w:bidi /></w:pPr><w:bookmarkStart
+        >مهمة</w:t></w:r></w:p><w:p><w:bookmarkStart
         w:name="_md_footnote_1"
         w:id="2"
       /><w:r><w:rPr><w:rStyle
@@ -32767,7 +32754,7 @@ exports[`e2e > rtl 3`] = `
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:continuationSeparator
         /></w:r></w:p></w:footnote><w:footnote w:id="1"><w:p><w:pPr><w:pStyle
           w:val="FootnoteText"
-        /><w:bidi /></w:pPr><w:r><w:rPr><w:rStyle
+        /></w:pPr><w:r><w:rPr><w:rStyle
             w:val="FootnoteReference"
           /></w:rPr><w:footnoteRef /></w:r><w:r><w:rPr><w:rtl /></w:rPr><w:t
           xml:space="preserve"
