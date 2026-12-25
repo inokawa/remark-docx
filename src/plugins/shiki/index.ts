@@ -1,5 +1,6 @@
 import type * as mdast from "mdast";
 import {
+  CODE_STYLE_ID,
   docxParagraph,
   docxTextRuns,
   LINE_ENDING,
@@ -107,6 +108,8 @@ export const shikiPlugin = ({
         return res.tokens.map((r) => {
           return docxParagraph(
             {
+              // Footnotes keep their text style
+              style: ctx.inFootnote ? undefined : CODE_STYLE_ID,
               shading: {
                 type: "clear",
                 color: "auto",
