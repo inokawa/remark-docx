@@ -46,6 +46,8 @@ This is <u>[link with <https://example.com> in HTML](https://github.com/)</u> an
 
 This is <a href="https://example.com">link with footnote[^1] in</a> it and <q><p>quote with footnote[^1].
 
+Footnotes in <b>bold[^1] text</b>, <span style="color:red">*red*[^1] text</span> and **<u>strong[^1] underline</u>** keep it.
+
 Blocks <p>in paragraph</p> and <q><p>unclosed
 
 > <div>quoted html</div>

@@ -789,6 +789,10 @@ const escapeHtml = (value: string): string =>
 const HTML_TAG =
   /<(\/?)(?!(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)[\s/>])([a-z][^\s/>]*)/gi;
 
+/** Elements that only format texts or link them, which can be divided */
+const HTML_FORMATTING_TAG =
+  /^(a|abbr|b|bd[io]|big|cite|code|del|dfn|em|font|i|ins|kbd|mark|s|samp|small|span|strike|strong|su[bp]|tt|u|var)$/;
+
 /** Stands for markdown next to HTML, because docx.js trims whitespaces and line breaks at the edges */
 const HTML_NEIGHBOR: mdast.Html = {
   type: "html",
@@ -1366,7 +1370,7 @@ export const mdastToDocx = async (
     ) {
       const results: mdast.RootContent[] = [];
       // From the innermost
-      const openTags: string[] = [];
+      const openTags: { name: string; html: mdast.Html }[] = [];
       let run: mdast.RootContent[] = [];
       const flush = (next?: mdast.RootContent) => {
         if (!run.length) return;
@@ -1394,7 +1398,10 @@ export const mdastToDocx = async (
         if (next || (last.type === "html" && /^<br[\s/>]/i.test(last.value))) {
           run.push(
             // Keep the neighbor out of tags not closed yet
-            { type: "html", value: openTags.map((t) => `</${t}>`).join("") },
+            {
+              type: "html",
+              value: openTags.map((t) => `</${t.name}>`).join(""),
+            },
             HTML_NEIGHBOR,
           );
         }
@@ -1403,21 +1410,29 @@ export const mdastToDocx = async (
         run = [];
       };
       for (let c of n.children) {
-        if (isHtmlPhrasing(c)) {
-          const opened = openTags.length;
-          visit(c, "html", ({ value }) => {
-            for (const [, close, name] of value.matchAll(HTML_TAG)) {
-              const tag = name!.toLowerCase();
-              if (!close) {
-                openTags.unshift(tag);
-                continue;
-              }
-              const i = openTags.indexOf(tag);
-              if (i !== -1) {
-                openTags.splice(i, 1);
-              }
+        const opened = openTags.length;
+        const phrasing = isHtmlPhrasing(c);
+        if (phrasing && !run.length) {
+          // Nodes that can't be in HTML close the tags before them, so open them again to keep the formatting
+          run = openTags
+            .filter((t) => HTML_FORMATTING_TAG.test(t.name))
+            .map((t) => t.html)
+            .reverse();
+        }
+        visit(c, "html", (html) => {
+          for (const [, close, name] of html.value.matchAll(HTML_TAG)) {
+            const tag = name!.toLowerCase();
+            if (!close) {
+              openTags.unshift({ name: tag, html });
+              continue;
             }
-          });
+            const i = openTags.findIndex((t) => t.name === tag);
+            if (i !== -1) {
+              openTags.splice(i, 1);
+            }
+          }
+        });
+        if (phrasing) {
           if (c.type === "html" || opened || openTags.length) {
             nodesInHtml.add(c);
             run.push(c);
