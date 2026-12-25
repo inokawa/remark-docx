@@ -294,6 +294,10 @@ describe("e2e", () => {
   it("link heading", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "link-heading.md"));
     const file = await processor().process(md);
+    expect(file.messages.map(String)).toEqual([
+      "13:3-13:22: No heading for link to #missing is found, falling back to text.",
+      "14:3-14:25: No heading for link to #%E0%A4%A is found, falling back to text.",
+    ]);
     for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }

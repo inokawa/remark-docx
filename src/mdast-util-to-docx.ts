@@ -798,6 +798,9 @@ const HTML_NEIGHBOR: mdast.Html = {
   value: "<math><mi>x</mi></math>",
 };
 
+const missingTargetMessage = (url: string): string =>
+  `No heading for link to ${url} is found, falling back to text.`;
+
 const linkToHtml = (
   node: mdast.Link | mdast.LinkReference,
   ctx: Context,
@@ -806,6 +809,9 @@ const linkToHtml = (
   let href = link?.url;
   if (href?.startsWith("#")) {
     const anchor = ctx.bookmarks.get(href);
+    if (!anchor) {
+      ctx.warn(missingTargetMessage(href), node);
+    }
     href = anchor && (anchor === "_top" ? "#" : `#${anchor}`);
   }
   // Hyperlinks can't be nested
@@ -1025,9 +1031,11 @@ const buildBreak: NodeBuilder<"break"> = () => {
   return new TextRun({ break: 1 });
 };
 
-const buildLink: NodeBuilder<"link"> = ({ children, url, title }, ctx) => {
+const buildLink: NodeBuilder<"link"> = (node, ctx) => {
+  const { children, url, title } = node;
   const anchor = ctx.bookmarks.get(url);
   if (url.startsWith("#") && !anchor) {
+    ctx.warn(missingTargetMessage(url), node);
     return ctx.render(children);
   }
   const link = (runs: ParagraphChild[]) =>
