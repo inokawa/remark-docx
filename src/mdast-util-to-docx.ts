@@ -458,8 +458,8 @@ export const docxParagraph = (
       : (options.style ?? (inFootnote ? FOOTNOTE_TEXT_STYLE_ID : undefined)),
     indent,
     numbering,
-    // RTL is set in the default styles, so only exceptions such as code are set here
-    bidirectional: direction === "rtl" ? options.bidirectional : undefined,
+    bidirectional:
+      direction === "rtl" ? (options.bidirectional ?? true) : undefined,
   });
 };
 
@@ -1748,6 +1748,7 @@ export const mdastToDocx = async (
           document: {
             paragraph: {
               spacing: spacing ? { after: toTwip(spacing) } : undefined,
+              // For paragraphs not from Markdown, such as the table of contents
               bidirectional: direction === "rtl" || undefined,
             },
           },
