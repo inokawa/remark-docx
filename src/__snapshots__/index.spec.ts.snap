@@ -1073,59 +1073,88 @@ exports[`e2e > article 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -2403,59 +2432,88 @@ exports[`e2e > article rtl 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -3478,59 +3536,88 @@ exports[`e2e > blockquote 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -4461,59 +4548,88 @@ exports[`e2e > break 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -5420,59 +5536,88 @@ exports[`e2e > break section 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -6437,59 +6582,88 @@ exports[`e2e > break with cover 9`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -7339,59 +7513,88 @@ exports[`e2e > characters 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -9233,59 +9436,88 @@ exports[`e2e > code 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -10240,59 +10472,88 @@ exports[`e2e > decoration 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -11758,59 +12019,88 @@ exports[`e2e > footnotes 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -12787,59 +13077,88 @@ exports[`e2e > frontmatter 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -13640,59 +13959,88 @@ exports[`e2e > heading 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -13908,7 +14256,7 @@ exports[`e2e > heading toc 1`] = `
               /></w:tabs></w:pPr><w:hyperlink
             w:history="1"
             w:anchor="_Toc6"
-          ><w:r><w:t xml:space="preserve">•</w:t></w:r><w:r><w:tab /></w:r><w:r
+          ><w:r><w:t xml:space="preserve"></w:t></w:r><w:r><w:tab /></w:r><w:r
             ><w:t xml:space="preserve">listed heading</w:t></w:r><w:r><w:tab
               /></w:r><w:r><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
@@ -14651,59 +14999,88 @@ exports[`e2e > heading toc 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -14970,7 +15347,7 @@ exports[`e2e > heading toc with options 1`] = `
               /></w:tabs></w:pPr><w:hyperlink
             w:history="1"
             w:anchor="_Toc9"
-          ><w:r><w:t xml:space="preserve">•</w:t></w:r><w:r><w:tab /></w:r><w:r
+          ><w:r><w:t xml:space="preserve"></w:t></w:r><w:r><w:tab /></w:r><w:r
             ><w:t xml:space="preserve">listed heading</w:t></w:r><w:r><w:tab
               /></w:r><w:r><w:fldChar w:fldCharType="begin" /><w:instrText
                 xml:space="preserve"
@@ -15723,59 +16100,88 @@ exports[`e2e > heading toc with options 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -17096,59 +17502,88 @@ exports[`e2e > html 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -18008,59 +18443,88 @@ exports[`e2e > image 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -19062,59 +19526,88 @@ exports[`e2e > latex 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -20052,59 +20545,88 @@ exports[`e2e > link 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -21032,59 +21554,88 @@ exports[`e2e > link heading 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -21984,59 +22535,88 @@ exports[`e2e > list bullet 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -22976,59 +23556,88 @@ exports[`e2e > list multiple blocks 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -24185,59 +24794,88 @@ exports[`e2e > list ordered 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -25430,59 +26068,88 @@ exports[`e2e > list ordered start 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -27101,59 +27768,88 @@ exports[`e2e > list spread 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -28543,59 +29239,88 @@ exports[`e2e > list task 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -29509,59 +30234,88 @@ exports[`e2e > math 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -31825,59 +32579,88 @@ exports[`e2e > mermaid 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -32667,59 +33450,88 @@ exports[`e2e > paragraph 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -33633,59 +34445,88 @@ exports[`e2e > rtl 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -34960,59 +35801,88 @@ exports[`e2e > styles changing default styles in part 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -35903,59 +36773,88 @@ exports[`e2e > svg 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
@@ -37212,59 +38111,88 @@ exports[`e2e > table align 8`] = `
       w:ilvl="0"
       w:tentative="1"
     ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
+        w:val=""
       /><w:lvlJc w:val="left" /><w:pPr><w:ind
           w:left="720"
           w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
+        /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="1" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="2"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="2160"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="1440" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="2" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="•" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="4"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="○"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="3600"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2160" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="3" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="▪" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="6"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="•"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="5040"
-          w:hanging="360"
-        /></w:pPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+      /><w:pPr><w:ind w:left="2880" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="4" w:tentative="1"><w:start
         w:val="1"
-      /><w:numFmt w:val="bullet" /><w:lvlText w:val="○" /><w:lvlJc
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
         w:val="left"
-      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr></w:lvl><w:lvl
-      w:ilvl="8"
-      w:tentative="1"
-    ><w:start w:val="1" /><w:numFmt w:val="bullet" /><w:lvlText
-        w:val="▪"
-      /><w:lvlJc w:val="left" /><w:pPr><w:ind
-          w:left="6480"
-          w:hanging="360"
-        /></w:pPr></w:lvl></w:abstractNum><w:abstractNum
+      /><w:pPr><w:ind w:left="3600" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="5" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="4320" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="6" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5040" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Symbol"
+          w:cs="Symbol"
+          w:eastAsia="Symbol"
+          w:hAnsi="Symbol"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="7" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="o" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="5760" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Courier New"
+          w:cs="Courier New"
+          w:eastAsia="Courier New"
+          w:hAnsi="Courier New"
+        /></w:rPr></w:lvl><w:lvl w:ilvl="8" w:tentative="1"><w:start
+        w:val="1"
+      /><w:numFmt w:val="bullet" /><w:lvlText w:val="" /><w:lvlJc
+        w:val="left"
+      /><w:pPr><w:ind w:left="6480" w:hanging="360" /></w:pPr><w:rPr><w:rFonts
+          w:ascii="Wingdings"
+          w:cs="Wingdings"
+          w:eastAsia="Wingdings"
+          w:hAnsi="Wingdings"
+        /></w:rPr></w:lvl></w:abstractNum><w:abstractNum
     w:abstractNumId="3"
     w15:restartNumberingAfterBreak="0"
   ><w:multiLevelType w:val="hybridMultilevel" /><w:lvl
