@@ -6,7 +6,7 @@
 
 > **RemarkDocxPlugin** = (`ctx`) => `Promise`\<`NodeBuilders`\>
 
-Defined in: [src/mdast-util-to-docx.ts:176](https://github.com/inokawa/remark-docx/blob/e28d1085ed75fad517ef00a3d231be3edae22068/src/mdast-util-to-docx.ts#L176)
+Defined in: [src/mdast-util-to-docx.ts:186](https://github.com/inokawa/remark-docx/blob/14e7d8617e599ca632d3b4880de31c4c2f2d5c53/src/mdast-util-to-docx.ts#L186)
 
 ## Parameters
 
