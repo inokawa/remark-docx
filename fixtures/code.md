@@ -89,3 +89,7 @@ func main() {
 ```
 
 ```jsconst cr = 1;const lines = 2;```
+
+```JSON
+{ "a": 1 }
+```

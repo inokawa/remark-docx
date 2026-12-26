@@ -9001,7 +9001,24 @@ exports[`e2e > code 1`] = `
           xml:space="preserve"
         >2</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
             w:val="D4D4D4"
-          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:sectPr
+          /></w:rPr><w:t xml:space="preserve">;</w:t></w:r></w:p><w:p><w:pPr
+      ><w:pStyle w:val="HTMLPreformatted" /><w:shd
+          w:fill="1E1E1E"
+          w:color="auto"
+          w:val="clear"
+        /></w:pPr><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">{ </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="9CDCFE" /></w:rPr><w:t
+          xml:space="preserve"
+        >&quot;a&quot;</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve">: </w:t></w:r><w:r><w:rPr
+        ><w:noProof /><w:color w:val="B5CEA8" /></w:rPr><w:t
+          xml:space="preserve"
+        >1</w:t></w:r><w:r><w:rPr><w:noProof /><w:color
+            w:val="D4D4D4"
+          /></w:rPr><w:t xml:space="preserve"> }</w:t></w:r></w:p><w:sectPr
     ><w:pgSz w:w="11906" w:h="16838" w:orient="portrait" /><w:pgMar
         w:top="1440"
         w:right="1440"
