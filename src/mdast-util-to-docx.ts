@@ -1812,7 +1812,7 @@ export const mdastToDocx = async (
       id: CODE_STYLE_ID,
       name: CODE_STYLE_NAME,
       basedOn: DEFAULT_PARAGRAPH_STYLE_ID,
-      paragraph: { spacing: { line: 240 } },
+      paragraph: { spacing: { after: 0, line: 240 } },
     });
   }
   if (nodeTypes.has("blockquote")) {
