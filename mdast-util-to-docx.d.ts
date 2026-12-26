@@ -29,6 +29,7 @@ type StyleContext = Readonly<{
 type ListMarker = Readonly<{
     format: Readonly<ListFormat>;
     hanging: number;
+    font?: string;
     suffix?: ILevelsOptions["suffix"];
 }>;
 type ListContext = Readonly<{
