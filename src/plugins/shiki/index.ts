@@ -41,6 +41,11 @@ const formatHex = (str: string, base = "#ffffff"): string => {
   return str;
 };
 
+/**
+ * Shiki's language ids and aliases are lowercase, but fence info strings like "JSON" and "JavaScript" are common.
+ */
+const normalizeLang = (lang: string): string => lang.toLowerCase();
+
 export interface ShikiPluginOptions {
   /**
    * https://shiki.style/themes
@@ -62,7 +67,7 @@ export const shikiPlugin = ({
 
     visit(root, "code", (node) => {
       if (node.lang) {
-        langs.set(node.lang, node);
+        langs.set(normalizeLang(node.lang), node);
       }
     });
 
@@ -85,7 +90,8 @@ export const shikiPlugin = ({
     );
 
     return {
-      code: ({ value, lang }, ctx) => {
+      code: ({ value, lang: rawLang }, ctx) => {
+        const lang = rawLang && normalizeLang(rawLang);
         if (!lang || failedLangs.has(lang)) {
           return null;
         }
