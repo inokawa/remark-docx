@@ -43,6 +43,12 @@ Loose list in tight list:
   - Banana inner 2
 - Cherry
 
+Loose list of HTML:
+
+- <div>Apple</div>
+
+- <div>Banana</div>
+
 Tight task list:
 
 - [ ] Apple

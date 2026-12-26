@@ -69,6 +69,7 @@ const TOC_HEADING_STYLE_ID = "TOCHeading";
 const TOC_HEADING_STYLE_NAME = "TOC Heading";
 const QUOTE_STYLE_ID = "Quote";
 const QUOTE_STYLE_NAME = "Quote";
+const LIST_PARAGRAPH_STYLE_ID = "ListParagraph";
 const FOOTNOTE_TEXT_STYLE_ID = "FootnoteText";
 const FOOTNOTE_REFERENCE_STYLE_ID = "FootnoteReference";
 const FOOTER_STYLE_ID = "Footer";
@@ -308,7 +309,7 @@ export interface DocxOptions extends Pick<
   columns?: number;
   /**
    * Spacing after Paragraphs in twip (1 twip == 1/1440 inch) or with a unit.
-   * @default 0
+   * @default 160
    */
   spacing?: Length;
   /**
@@ -493,11 +494,18 @@ export const docxParagraph = (
   }
 
   return new Paragraph({
+    // Blocks with their own style stay apart
+    contextualSpacing: list && !style ? !!list.tight && !list.end : undefined,
     ...options,
     children,
     style: quoteStyle
       ? QUOTE_STYLE_ID
-      : (style ?? (inFootnote ? FOOTNOTE_TEXT_STYLE_ID : undefined)),
+      : (style ??
+        (inFootnote
+          ? FOOTNOTE_TEXT_STYLE_ID
+          : list?.continuation
+            ? LIST_PARAGRAPH_STYLE_ID
+            : undefined)),
     indent,
     numbering,
     bidirectional: direction === "rtl" ? bidirectional : undefined,
@@ -565,14 +573,7 @@ const noop = () => {
 
 const buildParagraph: NodeBuilder<"paragraph"> = ({ children }, ctx) => {
   return docxParagraph(
-    {
-      children: ctx.render(children) as ParagraphChild[],
-      // Not for later paragraphs of an item, as they have the same style as the text after the list and would lose the space before it
-      // Nor for the end of a list, to space it apart from a list that may follow
-      contextualSpacing:
-        (ctx.list?.tight && !ctx.list.continuation && !ctx.list.end) ||
-        undefined,
-    },
+    { children: ctx.render(children) as ParagraphChild[] },
     ctx,
   );
 };
@@ -611,6 +612,11 @@ const buildThematicBreak: NodeBuilder<"thematicBreak"> = (node, ctx) => {
   }
 };
 
+const buildMarkerLine = (ctx: Context): Paragraph => {
+  // Not apart from its content
+  return docxParagraph({ spacing: { after: 0 } }, ctx);
+};
+
 const renderContainer = (
   children: (mdast.Blockquote | mdast.ListItem)["children"],
   ctx: Context,
@@ -623,27 +629,28 @@ const renderContainer = (
   const results: DocxContent[] = [];
   for (const [i, child] of children.entries()) {
     // Nested lists have their own numbering and code can have a background, so put an empty paragraph for the marker before them
-    if (
+    const needsMarkerLine =
       !results.length &&
       ctx.list &&
       !ctx.list.continuation &&
-      (child.type === "list" || child.type === "code")
-    ) {
-      results.push(
-        buildParagraph(
-          { type: "paragraph", children: [] },
-          { ...ctx, list: { ...ctx.list, end: false } },
-        ) as Paragraph,
-      );
-    }
-    let childCtx = results.length ? restCtx : ctx;
+      (child.type === "list" || child.type === "code");
+    let childCtx = results.length || needsMarkerLine ? restCtx : ctx;
     if (childCtx.list && i < children.length - 1) {
       childCtx = {
         ...childCtx,
-        list: { ...childCtx.list, end: child.type === "list" },
+        list: {
+          ...childCtx.list,
+          // Only nested lists are next to the text before them in tight items
+          end: child.type !== "paragraph" || children[i + 1]!.type !== "list",
+        },
       };
     }
-    results.push(...ctx.render([child], childCtx));
+    const contents = ctx.render([child], childCtx);
+    // Plugins can leave code out
+    if (needsMarkerLine && contents.length) {
+      results.push(buildMarkerLine(ctx));
+    }
+    results.push(...contents);
   }
   return results;
 };
@@ -671,7 +678,7 @@ const buildList: NodeBuilder<"list"> = (
       ? parentMeta.reference
       : undefined;
 
-  const end = !ctx.list || !!ctx.list.end;
+  const end = !ctx.list?.tight || !!ctx.list.end;
 
   return children.flatMap((child, i) => {
     const numbers = [...parentNumbers, ordered ? (start ?? 1) + i : 1];
@@ -688,7 +695,10 @@ const buildList: NodeBuilder<"list"> = (
         outerQuote: ctx.quote,
         numbers,
         checked: child.checked ?? null,
-        end: end && i === children.length - 1,
+        end:
+          i < children.length - 1
+            ? children[i + 1]!.children[0]?.type === "blockquote"
+            : end,
       },
     });
   });
@@ -702,7 +712,7 @@ const buildListItem: NodeBuilder<"listItem"> = ({ children }, ctx) => {
     (!(results.at(0) instanceof Paragraph) || results[0] === ctx.sectionBreak)
   ) {
     results.unshift(
-      buildParagraph({ type: "paragraph", children: [] }, ctx) as Paragraph,
+      results.length ? buildMarkerLine(ctx) : docxParagraph({}, ctx),
     );
   }
   return results;
@@ -904,6 +914,7 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
   const paragraph = !element && (!!ctx.quote || !!ctx.list);
   const styleMap: Record<string, string> = {
     [`.${INLINE_CODE_STYLE_ID}`]: INLINE_CODE_STYLE_ID,
+    table: TABLE_STYLE_ID,
   };
   if (style.link) {
     styleMap["span"] = HYPERLINK_STYLE_ID;
@@ -1273,7 +1284,7 @@ export const mdastToDocx = async (
     margin,
     orientation,
     columns,
-    spacing,
+    spacing = 160,
     direction,
     background,
     thematicBreak = "page",
@@ -1793,6 +1804,7 @@ export const mdastToDocx = async (
       id: FOOTER_STYLE_ID,
       name: FOOTER_STYLE_NAME,
       basedOn: DEFAULT_PARAGRAPH_STYLE_ID,
+      paragraph: { spacing: { after: 0, line: 240 } },
     });
   }
   if (nodeTypes.has("code")) {
@@ -1800,6 +1812,7 @@ export const mdastToDocx = async (
       id: CODE_STYLE_ID,
       name: CODE_STYLE_NAME,
       basedOn: DEFAULT_PARAGRAPH_STYLE_ID,
+      paragraph: { spacing: { line: 240 } },
     });
   }
   if (nodeTypes.has("blockquote")) {
@@ -1826,12 +1839,14 @@ export const mdastToDocx = async (
       },
     });
   }
-  if (nodeTypes.has("table")) {
+  // HTML can have tables
+  if (nodeTypes.has("table") || nodeTypes.has("html")) {
     const border = { style: "single", size: 4, color: "auto" } as const;
     tableStyles.push({
       id: TABLE_STYLE_ID,
       name: TABLE_STYLE_NAME,
       basedOn: DEFAULT_TABLE_STYLE_ID,
+      paragraph: { spacing: { after: 0, line: 240 } },
       table: {
         borders: {
           top: border,
@@ -1888,21 +1903,31 @@ export const mdastToDocx = async (
         default: {
           document: {
             paragraph: {
-              spacing: spacing ? { after: toTwip(spacing) } : undefined,
+              // The line spacing of Word's default template (2013 - 2023)
+              spacing: { after: toTwip(spacing), line: 259 },
               // For paragraphs not from Markdown, such as the table of contents
               bidirectional: direction === "rtl" || undefined,
             },
             // The size of Word's default template (2007 - 2023), as Word shows texts in 10pt without it
             run: { size: 22 },
           },
-          title: { run: { size: 56 } },
+          title: {
+            run: { size: 56 },
+            paragraph: { spacing: { after: 0, line: 240 } },
+          },
+          listParagraph: {
+            paragraph: {
+              indent: { left: LIST_INDENT },
+              contextualSpacing: true,
+            },
+          },
           // keepNext and keepLines as in Word's built-in heading styles, and outline levels for the navigation pane and the TOC
-          // The space before headings is of Word's default template (2013 - 2023)
+          // The spacing of headings is of Word's default template (2013 - 2023)
           heading1: {
             paragraph: {
               keepNext: true,
               keepLines: true,
-              spacing: { before: 240 },
+              spacing: { before: 240, after: 0 },
               outlineLevel: 0,
             },
             run: { color: "2E74B5", size: 32 },
@@ -1911,7 +1936,7 @@ export const mdastToDocx = async (
             paragraph: {
               keepNext: true,
               keepLines: true,
-              spacing: { before: 40 },
+              spacing: { before: 40, after: 0 },
               outlineLevel: 1,
             },
             run: { color: "2E74B5", size: 26 },
@@ -1920,7 +1945,7 @@ export const mdastToDocx = async (
             paragraph: {
               keepNext: true,
               keepLines: true,
-              spacing: { before: 40 },
+              spacing: { before: 40, after: 0 },
               outlineLevel: 2,
             },
             run: { color: "1F4D78", size: 24 },
@@ -1929,7 +1954,7 @@ export const mdastToDocx = async (
             paragraph: {
               keepNext: true,
               keepLines: true,
-              spacing: { before: 40 },
+              spacing: { before: 40, after: 0 },
               outlineLevel: 3,
             },
             run: { color: "2E74B5", italics: true },
@@ -1938,7 +1963,7 @@ export const mdastToDocx = async (
             paragraph: {
               keepNext: true,
               keepLines: true,
-              spacing: { before: 40 },
+              spacing: { before: 40, after: 0 },
               outlineLevel: 4,
             },
             run: { color: "2E74B5" },
@@ -1947,7 +1972,7 @@ export const mdastToDocx = async (
             paragraph: {
               keepNext: true,
               keepLines: true,
-              spacing: { before: 40 },
+              spacing: { before: 40, after: 0 },
               outlineLevel: 5,
             },
             run: { color: "1F4D78" },

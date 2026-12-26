@@ -191,6 +191,7 @@ describe("e2e", () => {
       pageNumbers: true,
       lineNumbers: true,
       columns: 2,
+      spacing: 0,
       thematicBreak: "line",
     }).process(md);
     for await (const xml of readDocx(file.value)) {
@@ -380,7 +381,7 @@ describe("e2e", () => {
         footer: "10mm",
         gutter: "5mm",
       },
-      spacing: "8pt",
+      spacing: "12pt",
     }).process(md);
     const expected = await processor({
       size: { width: 8391, height: 11906 },
@@ -393,7 +394,7 @@ describe("e2e", () => {
         footer: 567,
         gutter: 283,
       },
-      spacing: 160,
+      spacing: 240,
     }).process(md);
     for (const name of ["word/document.xml", "word/styles.xml"]) {
       expect(readXml(file.value, name)).toBe(readXml(expected.value, name));
@@ -834,7 +835,11 @@ describe("e2e", () => {
     const md = await fs.readFile(
       path.join(fixturesDir, "list-multiple-blocks.md"),
     );
-    const file = await processor().process(md);
+    const file = await processor({
+      plugins: [
+        async () => ({ code: ({ lang }) => (lang === "none" ? [] : null) }),
+      ],
+    }).process(md);
     for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }

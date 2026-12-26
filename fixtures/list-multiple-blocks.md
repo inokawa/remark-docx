@@ -41,3 +41,37 @@
 1. ```
    code at the start of an item
    ```
+
+Tight items with blocks other than paragraphs:
+
+- # Heading in an item
+  Text after the heading.
+- ```
+  code in an item
+  ```
+  Text after the code.
+- Text before a line, math and HTML
+  ***
+  $$
+  x
+  $$
+  <div>HTML</div>
+- ```none
+  code left out
+  ```
+- ```none
+  code left out
+  ```
+  Text after it.
+
+Items starting with a list or a table, and one without content:
+
+- - Nested item
+
+- | Table |
+  | ----- |
+  | cell  |
+
+-
+
+Text after the list.
