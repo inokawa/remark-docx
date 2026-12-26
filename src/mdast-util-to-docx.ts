@@ -128,6 +128,7 @@ type StyleContext = Readonly<{
 type ListMarker = Readonly<{
   format: Readonly<ListFormat>;
   hanging: number;
+  font?: string;
   suffix?: ILevelsOptions["suffix"];
 }>;
 
@@ -406,7 +407,7 @@ const numberingLevels = (
   markerOf: (level: number) => ListMarker,
 ): ILevelsOptions[] => {
   return Array.from({ length: LIST_LEVELS }, (_, i) => {
-    const { format, hanging, suffix } = markerOf(i);
+    const { format, hanging, font, suffix } = markerOf(i);
     return {
       level: i,
       format: LevelFormat[format.format],
@@ -415,6 +416,7 @@ const numberingLevels = (
       alignment:
         hanging === LIST_HANGING ? AlignmentType.LEFT : AlignmentType.RIGHT,
       style: {
+        run: font ? { font } : undefined,
         paragraph: {
           indent: { left: LIST_INDENT * (i + 1), hanging },
         },
@@ -1978,13 +1980,28 @@ export const mdastToDocx = async (
       config: [
         {
           reference: BULLET_LIST_REF,
-          levels: numberingLevels((i) => ({
-            format: {
-              text: i % 3 === 0 ? "•" : i % 3 === 1 ? "○" : "▪",
-              format: "BULLET",
-            },
-            hanging: LIST_HANGING,
-          })),
+          // The characters and fonts of bullets of Word
+          levels: numberingLevels((i) => {
+            if (i % 3 === 0) {
+              return {
+                format: { text: "\uF0B7", format: "BULLET" },
+                hanging: LIST_HANGING,
+                font: "Symbol",
+              };
+            } else if (i % 3 === 1) {
+              return {
+                format: { text: "o", format: "BULLET" },
+                hanging: LIST_HANGING,
+                font: "Courier New",
+              };
+            } else {
+              return {
+                format: { text: "\uF0A7", format: "BULLET" },
+                hanging: LIST_HANGING,
+                font: "Wingdings",
+              };
+            }
+          }),
         },
         ...Array.from(numberings, ([reference, { starts }]) => ({
           reference,
