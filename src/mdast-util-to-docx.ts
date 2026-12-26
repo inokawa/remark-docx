@@ -83,7 +83,6 @@ const TABLE_STYLE_NAME = "Table Grid";
 const COLUMN_SPACE = 720;
 /** Left and right margins of cells in the default table style of docx.js */
 const TABLE_CELL_MARGIN = 108;
-const INDENT_UNIT = 10 * 40;
 /**
  * Word can't open documents with more columns in a table
  * https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/cc8ad504-f84b-4d8b-ac1d-808e6f7b2a31
@@ -91,6 +90,8 @@ const INDENT_UNIT = 10 * 40;
 const TABLE_COLUMNS = 63;
 /** Word has 9 levels of lists */
 const LIST_LEVELS = 9;
+const LIST_INDENT = 720;
+const LIST_HANGING = 360;
 const QUOTE_INDENT = 720;
 
 type DocxContent = Paragraph | Table | TableOfContents | ParagraphChild;
@@ -124,9 +125,15 @@ type StyleContext = Readonly<{
   link?: boolean;
 }>;
 
+type ListMarker = Readonly<{
+  format: Readonly<ListFormat>;
+  hanging: number;
+  suffix?: ILevelsOptions["suffix"];
+}>;
+
 type ListContext = Readonly<{
   meta: Readonly<{ type: "bullet" } | { type: "ordered"; reference: string }>;
-  left: number;
+  outerQuote: number;
   numbers: readonly number[];
   checked: boolean | null;
   continuation?: boolean;
@@ -158,6 +165,7 @@ type Context = Readonly<{
     add: (identifier: string) => number[];
   }>;
   orderedId: (numbers: readonly number[], id?: string) => string;
+  orderedMarkers: readonly ListMarker[];
   bookmarks: ReadonlyMap<mdast.Heading | string, string>;
   sectionBreak: Paragraph;
   inlineHtml: ReadonlyMap<mdast.Html, readonly mdast.RootContent[]>;
@@ -308,8 +316,9 @@ export interface DocxOptions extends Pick<
    */
   direction?: DirectionType;
   /**
-   * An option to override the text format of ordered list.
+   * An option to override the text format of ordered list for each level.
    * See https://docx.js.org/#/usage/numbering?id=level-options for more details.
+   * @default `1.`, `a.` and `i.` in turn
    */
   orderedListFormat?: ListFormat[];
   /**
@@ -360,19 +369,13 @@ export interface DocxOptions extends Pick<
   plugins?: RemarkDocxPlugin[];
 }
 
-const listIndent = (i: number): { hanging: number; left: number } => {
-  return { hanging: INDENT_UNIT, left: INDENT_UNIT * (i + 1) };
-};
-
 /** Indents of texts in blockquotes and lists */
 const textIndent = (
   quote: number,
   list: ListContext | undefined,
 ): { left: number; right: number } => {
   return {
-    left:
-      QUOTE_INDENT * quote +
-      (list ? listIndent(list.numbers.length - 1).left : 0),
+    left: QUOTE_INDENT * quote + LIST_INDENT * (list?.numbers.length ?? 0),
     right: quote ? QUOTE_INDENT : 0,
   };
 };
@@ -400,19 +403,20 @@ const imageTransformation = (
 };
 
 const numberingLevels = (
-  formatOf: (level: number) => ListFormat & Pick<ILevelsOptions, "suffix">,
+  markerOf: (level: number) => ListMarker,
 ): ILevelsOptions[] => {
   return Array.from({ length: LIST_LEVELS }, (_, i) => {
-    const { format, text, suffix } = formatOf(i);
+    const { format, hanging, suffix } = markerOf(i);
     return {
       level: i,
-      format: LevelFormat[format],
-      text,
+      format: LevelFormat[format.format],
+      text: format.text,
       suffix,
-      alignment: AlignmentType.LEFT,
+      alignment:
+        hanging === LIST_HANGING ? AlignmentType.LEFT : AlignmentType.RIGHT,
       style: {
         paragraph: {
-          indent: listIndent(i),
+          indent: { left: LIST_INDENT * (i + 1), hanging },
         },
       },
     };
@@ -436,11 +440,18 @@ export const docxParagraph = (
   let numbering: IParagraphOptions["numbering"];
   if (list && !list.continuation) {
     const { numbers, meta, checked } = list;
-    const level = numbers.length - 1;
     // Levels deeper than the ones of Word have the marker of the deepest one, at their own indent
-    if (quote || level >= LIST_LEVELS) {
-      // Blockquotes in the item indent only its text, so keep the marker in line with the other items
-      indent = { left, hanging: left - list.left };
+    const level = Math.min(numbers.length, LIST_LEVELS) - 1;
+    if (quote || numbers.length > LIST_LEVELS) {
+      indent = {
+        left,
+        hanging:
+          (meta.type === "ordered"
+            ? ctx.orderedMarkers[level]!.hanging
+            : LIST_HANGING) +
+          // Blockquotes in the item indent only its text, so keep the marker in line with the other items
+          QUOTE_INDENT * (quote - list.outerQuote),
+      };
     }
     numbering = {
       reference:
@@ -449,7 +460,7 @@ export const docxParagraph = (
           : checked != null
             ? TASK_LIST_REF
             : BULLET_LIST_REF,
-      level: Math.min(level, LIST_LEVELS - 1),
+      level,
     };
     if (checked !== null) {
       // Has the glyphs of both states, so the size doesn't change when checked
@@ -672,7 +683,7 @@ const buildList: NodeBuilder<"list"> = (
       list: {
         meta,
         tight,
-        left: textIndent(ctx.quote, ctx.list).left,
+        outerQuote: ctx.quote,
         numbers,
         checked: child.checked ?? null,
         end: end && i === children.length - 1,
@@ -1593,6 +1604,28 @@ export const mdastToDocx = async (
     { starts: number[]; last: readonly number[] }
   >();
 
+  const orderedMarkers = Array.from(
+    { length: LIST_LEVELS },
+    (_, i): ListMarker => {
+      const format = orderedListFormat?.[i];
+      if (format) {
+        return { format, hanging: LIST_HANGING };
+      }
+      const text = `%${i + 1}.`;
+      if (i % 3 === 0) {
+        return { format: { text, format: "DECIMAL" }, hanging: LIST_HANGING };
+      } else if (i % 3 === 1) {
+        return {
+          format: { text, format: "LOWER_LETTER" },
+          hanging: LIST_HANGING,
+        };
+      } else {
+        // Word aligns roman numerals to the right, closer to the text
+        return { format: { text, format: "LOWER_ROMAN" }, hanging: 180 };
+      }
+    },
+  );
+
   const ctx: Context = {
     render(nodes, c) {
       const results: DocxContent[] = [];
@@ -1660,6 +1693,7 @@ export const mdastToDocx = async (
       numberings.set(newId, { starts: [...numbers], last: numbers });
       return newId;
     },
+    orderedMarkers,
     bookmarks,
     sectionBreak: new Paragraph({}),
     inlineHtml,
@@ -1809,9 +1843,7 @@ export const mdastToDocx = async (
     });
   }
 
-  const orderedLevels = numberingLevels(
-    (i) => orderedListFormat?.[i] ?? { text: `%${i + 1}.`, format: "DECIMAL" },
-  );
+  const orderedLevels = numberingLevels((i) => orderedMarkers[i]!);
 
   const sectionProperties: ISectionPropertiesOptions = {
     column: columns ? { count: columns } : undefined,
@@ -1947,8 +1979,11 @@ export const mdastToDocx = async (
         {
           reference: BULLET_LIST_REF,
           levels: numberingLevels((i) => ({
-            text: i % 3 === 0 ? "●" : i % 3 === 1 ? "○" : "■",
-            format: "BULLET",
+            format: {
+              text: i % 3 === 0 ? "•" : i % 3 === 1 ? "○" : "▪",
+              format: "BULLET",
+            },
+            hanging: LIST_HANGING,
           })),
         },
         ...Array.from(numberings, ([reference, { starts }]) => ({
@@ -1960,8 +1995,8 @@ export const mdastToDocx = async (
         {
           reference: TASK_LIST_REF,
           levels: numberingLevels(() => ({
-            text: "",
-            format: "BULLET",
+            format: { text: "", format: "BULLET" },
+            hanging: LIST_HANGING,
             suffix: LevelSuffix.NOTHING,
           })),
         },
