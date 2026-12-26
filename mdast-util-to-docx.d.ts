@@ -179,7 +179,7 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
     columns?: number;
     /**
      * Spacing after Paragraphs in twip (1 twip == 1/1440 inch) or with a unit.
-     * @default 0
+     * @default 160
      */
     spacing?: Length;
     /**

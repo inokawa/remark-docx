@@ -857,7 +857,7 @@ const Controls = ({
       &lt;input
         type=&quot;number&quot;
         min={0}
-        value={universalMeasureToTwips(o.spacing ?? 0) / 20}
+        value={universalMeasureToTwips(o.spacing ?? 160) / 20}
         onChange={(e) =&gt;
           onChange({ ...o, spacing: `${e.target.valueAsNumber || 0}pt` })
         }
@@ -1404,7 +1404,7 @@ const Controls = ({
       &lt;input
         type=&quot;number&quot;
         min={0}
-        value={universalMeasureToTwips(o.spacing ?? 0) / 20}
+        value={universalMeasureToTwips(o.spacing ?? 160) / 20}
         onChange={(e) =&gt;
           onChange({ ...o, spacing: `${e.target.valueAsNumber || 0}pt` })
         }
