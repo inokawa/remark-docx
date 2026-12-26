@@ -1,4 +1,4 @@
-import { Paragraph, Table, TextRun, LevelFormat, IPropertiesOptions, DocumentProtectionType, UniversalMeasure, IParagraphOptions, ParagraphChild, IRunOptions, TableOfContents } from 'docx';
+import { Paragraph, Table, TextRun, LevelFormat, ILevelsOptions, IPropertiesOptions, DocumentProtectionType, UniversalMeasure, IParagraphOptions, ParagraphChild, IRunOptions, TableOfContents } from 'docx';
 import { VFile } from 'vfile';
 import { ToPngFn } from './shared.js';
 import { GetDefinition } from 'mdast-util-definitions';
@@ -26,6 +26,11 @@ type StyleContext = Readonly<{
     inlineCode?: boolean;
     link?: boolean;
 }>;
+type ListMarker = Readonly<{
+    format: Readonly<ListFormat>;
+    hanging: number;
+    suffix?: ILevelsOptions["suffix"];
+}>;
 type ListContext = Readonly<{
     meta: Readonly<{
         type: "bullet";
@@ -33,7 +38,7 @@ type ListContext = Readonly<{
         type: "ordered";
         reference: string;
     }>;
-    left: number;
+    outerQuote: number;
     numbers: readonly number[];
     checked: boolean | null;
     continuation?: boolean;
@@ -61,6 +66,7 @@ type Context = Readonly<{
         add: (identifier: string) => number[];
     }>;
     orderedId: (numbers: readonly number[], id?: string) => string;
+    orderedMarkers: readonly ListMarker[];
     bookmarks: ReadonlyMap<mdast.Heading | string, string>;
     sectionBreak: Paragraph;
     inlineHtml: ReadonlyMap<mdast.Html, readonly mdast.RootContent[]>;
@@ -181,8 +187,9 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
      */
     direction?: DirectionType;
     /**
-     * An option to override the text format of ordered list.
+     * An option to override the text format of ordered list for each level.
      * See https://docx.js.org/#/usage/numbering?id=level-options for more details.
+     * @default `1.`, `a.` and `i.` in turn
      */
     orderedListFormat?: ListFormat[];
     /**
