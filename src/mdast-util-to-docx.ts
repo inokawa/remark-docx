@@ -1897,28 +1897,59 @@ export const mdastToDocx = async (
           },
           title: { run: { size: 56 } },
           // keepNext and keepLines as in Word's built-in heading styles, and outline levels for the navigation pane and the TOC
+          // The space before headings is of Word's default template (2013 - 2023)
           heading1: {
-            paragraph: { keepNext: true, keepLines: true, outlineLevel: 0 },
+            paragraph: {
+              keepNext: true,
+              keepLines: true,
+              spacing: { before: 240 },
+              outlineLevel: 0,
+            },
             run: { color: "2E74B5", size: 32 },
           },
           heading2: {
-            paragraph: { keepNext: true, keepLines: true, outlineLevel: 1 },
+            paragraph: {
+              keepNext: true,
+              keepLines: true,
+              spacing: { before: 40 },
+              outlineLevel: 1,
+            },
             run: { color: "2E74B5", size: 26 },
           },
           heading3: {
-            paragraph: { keepNext: true, keepLines: true, outlineLevel: 2 },
+            paragraph: {
+              keepNext: true,
+              keepLines: true,
+              spacing: { before: 40 },
+              outlineLevel: 2,
+            },
             run: { color: "1F4D78", size: 24 },
           },
           heading4: {
-            paragraph: { keepNext: true, keepLines: true, outlineLevel: 3 },
+            paragraph: {
+              keepNext: true,
+              keepLines: true,
+              spacing: { before: 40 },
+              outlineLevel: 3,
+            },
             run: { color: "2E74B5", italics: true },
           },
           heading5: {
-            paragraph: { keepNext: true, keepLines: true, outlineLevel: 4 },
+            paragraph: {
+              keepNext: true,
+              keepLines: true,
+              spacing: { before: 40 },
+              outlineLevel: 4,
+            },
             run: { color: "2E74B5" },
           },
           heading6: {
-            paragraph: { keepNext: true, keepLines: true, outlineLevel: 5 },
+            paragraph: {
+              keepNext: true,
+              keepLines: true,
+              spacing: { before: 40 },
+              outlineLevel: 5,
+            },
             run: { color: "1F4D78" },
           },
           hyperlink: {

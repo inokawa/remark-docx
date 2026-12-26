@@ -425,57 +425,59 @@ exports[`e2e > article 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -1786,57 +1788,59 @@ exports[`e2e > article rtl 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -2908,57 +2912,59 @@ exports[`e2e > blockquote 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -3935,57 +3941,59 @@ exports[`e2e > break 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -4925,57 +4933,59 @@ exports[`e2e > break section 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -5927,57 +5937,59 @@ exports[`e2e > break with cover 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -6911,57 +6923,59 @@ exports[`e2e > characters 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -8836,57 +8850,59 @@ exports[`e2e > code 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -9873,57 +9889,59 @@ exports[`e2e > decoration 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -11036,57 +11054,59 @@ exports[`e2e > footnotes 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -12493,57 +12513,59 @@ exports[`e2e > frontmatter 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -13374,57 +13396,59 @@ exports[`e2e > heading 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -14416,57 +14440,59 @@ exports[`e2e > heading toc 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -15515,57 +15541,59 @@ exports[`e2e > heading toc with options 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -16889,57 +16917,59 @@ exports[`e2e > html 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -17869,57 +17899,59 @@ exports[`e2e > image 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -18954,57 +18986,59 @@ exports[`e2e > latex 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -19975,57 +20009,59 @@ exports[`e2e > link 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -20979,57 +21015,59 @@ exports[`e2e > link heading 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -21969,57 +22007,59 @@ exports[`e2e > list bullet 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -22964,57 +23004,59 @@ exports[`e2e > list multiple blocks 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -24232,57 +24274,59 @@ exports[`e2e > list ordered 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -25508,57 +25552,59 @@ exports[`e2e > list ordered start 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -27207,57 +27253,59 @@ exports[`e2e > list spread 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -28683,57 +28731,59 @@ exports[`e2e > list task 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -29680,57 +29730,59 @@ exports[`e2e > math 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -32017,57 +32069,59 @@ exports[`e2e > mermaid 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -32900,57 +32954,59 @@ exports[`e2e > paragraph 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -33880,57 +33936,59 @@ exports[`e2e > rtl 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -35174,9 +35232,9 @@ exports[`e2e > styles changing default styles in part 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:rFonts
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:rFonts
         w:ascii="Arial"
         w:cs="Arial"
         w:eastAsia="Arial"
@@ -35188,9 +35246,9 @@ exports[`e2e > styles changing default styles in part 2`] = `
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:rFonts
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:rFonts
         w:ascii="Arial"
         w:cs="Arial"
         w:eastAsia="Arial"
@@ -35202,9 +35260,9 @@ exports[`e2e > styles changing default styles in part 2`] = `
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:rFonts
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:rFonts
         w:ascii="Arial"
         w:cs="Arial"
         w:eastAsia="Arial"
@@ -35216,9 +35274,9 @@ exports[`e2e > styles changing default styles in part 2`] = `
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:rFonts
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:rFonts
         w:ascii="Arial"
         w:cs="Arial"
         w:eastAsia="Arial"
@@ -35228,9 +35286,9 @@ exports[`e2e > styles changing default styles in part 2`] = `
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:rFonts
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:rFonts
         w:ascii="Arial"
         w:cs="Arial"
         w:eastAsia="Arial"
@@ -35240,9 +35298,9 @@ exports[`e2e > styles changing default styles in part 2`] = `
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:rFonts
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:rFonts
         w:ascii="Arial"
         w:cs="Arial"
         w:eastAsia="Arial"
@@ -36229,57 +36287,59 @@ exports[`e2e > svg 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
@@ -37551,57 +37611,59 @@ exports[`e2e > table align 2`] = `
     w:styleId="Heading1"
   ><w:name w:val="heading 1" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="0"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="32" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="240"
+      /><w:outlineLvl w:val="0" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="32"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="32" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading2"
   ><w:name w:val="heading 2" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="1"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz w:val="26" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="1" /></w:pPr><w:rPr><w:color w:val="2E74B5" /><w:sz
         w:val="26"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="26" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading3"
   ><w:name w:val="heading 3" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="2"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz w:val="24" /><w:szCs
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="2" /></w:pPr><w:rPr><w:color w:val="1F4D78" /><w:sz
         w:val="24"
-      /></w:rPr></w:style><w:style
+      /><w:szCs w:val="24" /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading4"
   ><w:name w:val="heading 4" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="3"
-      /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="3" /></w:pPr><w:rPr><w:i /><w:iCs /><w:color
         w:val="2E74B5"
       /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading5"
   ><w:name w:val="heading 5" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="4"
-      /></w:pPr><w:rPr><w:color w:val="2E74B5" /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="4" /></w:pPr><w:rPr><w:color
+        w:val="2E74B5"
+      /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="Heading6"
   ><w:name w:val="heading 6" /><w:basedOn w:val="Normal" /><w:next
       w:val="Normal"
-    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:outlineLvl
-        w:val="5"
-      /></w:pPr><w:rPr><w:color w:val="1F4D78" /></w:rPr></w:style><w:style
-    w:type="paragraph"
-    w:styleId="Strong"
-  ><w:name w:val="Strong" /><w:basedOn w:val="Normal" /><w:next
-      w:val="Normal"
-    /><w:qFormat /><w:rPr><w:b /><w:bCs /></w:rPr></w:style><w:style
+    /><w:qFormat /><w:pPr><w:keepNext /><w:keepLines /><w:spacing
+        w:before="40"
+      /><w:outlineLvl w:val="5" /></w:pPr><w:rPr><w:color
+        w:val="1F4D78"
+      /></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Strong"><w:name
+      w:val="Strong"
+    /><w:basedOn w:val="Normal" /><w:next w:val="Normal" /><w:qFormat /><w:rPr
+    ><w:b /><w:bCs /></w:rPr></w:style><w:style
     w:type="paragraph"
     w:styleId="ListParagraph"
   ><w:name w:val="List Paragraph" /><w:basedOn w:val="Normal" /><w:qFormat
