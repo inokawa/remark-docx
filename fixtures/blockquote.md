@@ -23,6 +23,8 @@ Paragraph between blockquotes.
 > 1. Ordered item
 > 2. Ordered item
 >
+> Paragraph after a list in a blockquote.
+>
 > ```
 > code in a blockquote
 > ```
@@ -30,6 +32,18 @@ Paragraph between blockquotes.
 - List item
 
   > Blockquote in a list item.
+
+- > - List in a blockquote in a list item
+  >
+  > Paragraph after it.
+
+> - List in a blockquote
+>   > Blockquote in its item
+> - Item before a blockquote
+> - > Blockquote as an item
+> - Item at the end of a blockquote
+
+> Blockquote after it.
 
 > | Table | in a blockquote |
 > | ----- | --------------- |

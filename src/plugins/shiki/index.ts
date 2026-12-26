@@ -105,7 +105,7 @@ export const shikiPlugin = ({
           fg = formatHex(fg, bg);
         }
 
-        return res.tokens.map((r) => {
+        return res.tokens.map((r, i) => {
           return docxParagraph(
             {
               // Footnotes keep their text style
@@ -148,6 +148,8 @@ export const shikiPlugin = ({
                   verbatim: true,
                 });
               }),
+              // Only the last line is apart from the next block
+              contextualSpacing: i < res.tokens.length - 1,
               // Code is written from left to right in any language
               bidirectional: false,
             },

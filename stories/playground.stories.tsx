@@ -176,7 +176,7 @@ const Controls = ({
       <input
         type="number"
         min={0}
-        value={universalMeasureToTwips(o.spacing ?? 0) / 20}
+        value={universalMeasureToTwips(o.spacing ?? 160) / 20}
         onChange={(e) =>
           onChange({ ...o, spacing: `${e.target.valueAsNumber || 0}pt` })
         }

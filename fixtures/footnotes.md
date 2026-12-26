@@ -37,7 +37,7 @@ Paragraphs, a blockquote, a list and code in HTML[^html].
 
 ### Empty Footnotes
 
-No content[^empty].
+No content[^empty]. List between paragraphs[^list].
 
 ### Repeated and Nested References
 
@@ -129,6 +129,13 @@ A list[^start-list], a task list[^start-task], a heading[^start-heading], code[^
 [^start-break]: ***
 
     Text.
+
+[^list]: Before the list.
+
+    - a
+    - b
+
+    After the list.
 
 [^refer]: Refers to a footnote in the body[^1], itself[^refer] and one only in footnotes[^nested].
 
