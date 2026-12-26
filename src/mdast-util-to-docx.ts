@@ -1892,6 +1892,8 @@ export const mdastToDocx = async (
               // For paragraphs not from Markdown, such as the table of contents
               bidirectional: direction === "rtl" || undefined,
             },
+            // The size of Word's default template (2007 - 2023), as Word shows texts in 10pt without it
+            run: { size: 22 },
           },
           title: { run: { size: 56 } },
           // keepNext and keepLines as in Word's built-in heading styles, and outline levels for the navigation pane and the TOC
