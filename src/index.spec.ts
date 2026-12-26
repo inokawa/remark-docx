@@ -969,6 +969,18 @@ describe("e2e", () => {
     }
   });
 
+  it("code with a language in mixed case", async () => {
+    const plugins = [shikiPlugin({ theme: "dark-plus" })];
+    const file = await processor({ plugins }).process(
+      "```JSON\n{}\n```\n\n```JavaScript\nlet a = 1;\n```",
+    );
+    expect(file.messages.map(String)).toEqual([]);
+    // Highlighted by shiki
+    expect(readXml(file.value as Uint8Array, "word/document.xml")).toContain(
+      "<w:color ",
+    );
+  });
+
   it("frontmatter", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "frontmatter.md"));
     const file = await processor().process(md);
