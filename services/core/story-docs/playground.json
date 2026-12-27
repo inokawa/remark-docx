@@ -14,6 +14,14 @@
             "const Readme = () => <Component text={readmeMd} />;"
           ]
         },
+        "playground--directive": {
+          "id": "playground--directive",
+          "name": "Directive",
+          "snippet": "const Directive = () => (\n  <Component text={directiveMd} options={directiveOptions} directives />\n);",
+          "template": [
+            "const Directive = () => (\n  <Component text={directiveMd} options={directiveOptions} directives />\n);"
+          ]
+        },
         "playground--cover": {
           "id": "playground--cover",
           "name": "Cover",

@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/1 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">1/1 info</a><span class="filter-pill ok" aria-disabled="true">6 stories ok</span></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/1 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">1/1 info</a><span class="filter-pill ok" aria-disabled="true">7 stories ok</span></div>
   </div>
 </header>
 <main>
@@ -648,7 +648,7 @@
       <div class="badges">
         <label for="c-0-playground-err" class="badge err as-toggle">API error</label>
         <label for="c-0-playground-info" class="badge info as-toggle">1 info</label>
-        <label for="c-0-playground-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-0-playground-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -674,8 +674,8 @@
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/playground.stories.tsx: (72:0)
-&gt; 72 | export default {
+stories/playground.stories.tsx: (85:0)
+&gt; 85 | export default {
      | ^
 
 ./stories/playground.stories.tsx:
@@ -685,6 +685,7 @@ import { unified } from &quot;unified&quot;;
 import markdown from &quot;remark-parse&quot;;
 import gfm from &quot;remark-gfm&quot;;
 import math from &quot;remark-math&quot;;
+import directive from &quot;remark-directive&quot;;
 import {
   sectionMarginDefaults,
   sectionPageSizeDefaults,
@@ -693,6 +694,7 @@ import {
 import docx, { browserToPng, type DocxOptions } from &quot;../src&quot;;
 import { shikiPlugin } from &quot;../src/plugins/shiki&quot;;
 import { mermaidPlugin } from &quot;../src/plugins/mermaid&quot;;
+import { directiveOptions, directivePlugins } from &quot;./directive&quot;;
 // @ts-expect-error no type definition
 import readmeMd from &quot;../README.md?raw&quot;;
 // @ts-expect-error no type definition
@@ -705,18 +707,29 @@ import codeTs from &quot;../src/mdast-util-to-docx.ts?raw&quot;;
 import latexMd from &quot;../fixtures/latex.md?raw&quot;;
 // @ts-expect-error no type definition
 import mermaidMd from &quot;../fixtures/mermaid.md?raw&quot;;
+// @ts-expect-error no type definition
+import directiveMd from &quot;../fixtures/directive.md?raw&quot;;
 import { saveAs } from &quot;file-saver&quot;;
 import { renderAsync } from &quot;docx-preview&quot;;
 import debounce from &quot;lodash.debounce&quot;;
 
 const plugins = [mermaidPlugin(), shikiPlugin({ theme: &quot;everforest-dark&quot; })];
 
-const toDocx = async (text: string, options: DocxOptions) =&gt; {
+const toDocx = async (
+  text: string,
+  options: DocxOptions,
+  directives?: boolean,
+) =&gt; {
   const file = await unified()
     .use(markdown)
     .use(gfm)
     .use(math)
-    .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
+    .use(directives ? [directive] : [])
+    .use(docx, {
+      ...options,
+      image: { toPng: browserToPng },
+      plugins: directives ? [...plugins, ...directivePlugins] : plugins,
+    })
     .process(text);
   for (const message of file.messages) {
     console.warn(String(message));
@@ -947,9 +960,20 @@ const Controls = ({
   );
 };
 
-const Component = ({ text: initialText }: { text: string }) =&gt; {
+const Component = ({
+  text: initialText,
+  options: initialOptions,
+  directives,
+}: {
+  text: string;
+  options?: DocxOptions;
+  directives?: boolean;
+}) =&gt; {
   const [text, setText] = useState(initialText);
-  const [options, setOptions] = useState&lt;DocxOptions&gt;({ title: &quot;example&quot; });
+  const [options, setOptions] = useState&lt;DocxOptions&gt;({
+    title: &quot;example&quot;,
+    ...initialOptions,
+  });
   const [pane, setPane] = useState(&quot;preview&quot;);
   const previewRef = useRef&lt;HTMLDivElement&gt;(null);
 
@@ -958,9 +982,13 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
       debounce(async (text: string, options: DocxOptions) =&gt; {
         const el = previewRef.current;
         if (!el) return;
-        const buffer = await toDocx(text, options);
+        const buffer = await toDocx(text, options, directives);
         // Blob URLs of images are never revoked by docx-preview
-        await renderAsync(buffer, el, undefined, { useBase64URL: true });
+        await renderAsync(buffer, el, undefined, {
+          useBase64URL: true,
+          renderComments: true,
+          renderChanges: true,
+        });
         // Measure the natural width without zoom. It&#39;s synchronous so it won&#39;t flicker.
         // scrollWidth can&#39;t be used because docx-preview centers pages and they overflow on both sides.
         el.style.removeProperty(&quot;--width&quot;);
@@ -1009,7 +1037,7 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
           className=&quot;download&quot;
           disabled={!options.title}
           onClick={async () =&gt; {
-            const buffer = await toDocx(text, options);
+            const buffer = await toDocx(text, options, directives);
             saveAs(new Blob([buffer as BlobPart]), `${options.title}.docx`);
           }}
         &gt;
@@ -1057,6 +1085,12 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
 
 export const Readme: StoryObj = {
   render: () =&gt; &lt;Component text={readmeMd} /&gt;,
+};
+
+export const Directive: StoryObj = {
+  render: () =&gt; (
+    &lt;Component text={directiveMd} options={directiveOptions} directives /&gt;
+  ),
 };
 
 export const Cover: StoryObj = {
@@ -1111,6 +1145,18 @@ export const Mermaid: StoryObj = {
               
               
               <pre><code>const Readme = () =&gt; &lt;Component text={readmeMd} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Directive</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Directive = () =&gt; (
+  &lt;Component text={directiveMd} options={directiveOptions} directives /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1195,7 +1241,7 @@ export const Mermaid: StoryObj = {
       <div class="badges">
         <label for="c-error-0-playground-err" class="badge err as-toggle">API error</label>
         <label for="c-error-0-playground-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-0-playground-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-error-0-playground-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -1221,8 +1267,8 @@ export const Mermaid: StoryObj = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/playground.stories.tsx: (72:0)
-&gt; 72 | export default {
+stories/playground.stories.tsx: (85:0)
+&gt; 85 | export default {
      | ^
 
 ./stories/playground.stories.tsx:
@@ -1232,6 +1278,7 @@ import { unified } from &quot;unified&quot;;
 import markdown from &quot;remark-parse&quot;;
 import gfm from &quot;remark-gfm&quot;;
 import math from &quot;remark-math&quot;;
+import directive from &quot;remark-directive&quot;;
 import {
   sectionMarginDefaults,
   sectionPageSizeDefaults,
@@ -1240,6 +1287,7 @@ import {
 import docx, { browserToPng, type DocxOptions } from &quot;../src&quot;;
 import { shikiPlugin } from &quot;../src/plugins/shiki&quot;;
 import { mermaidPlugin } from &quot;../src/plugins/mermaid&quot;;
+import { directiveOptions, directivePlugins } from &quot;./directive&quot;;
 // @ts-expect-error no type definition
 import readmeMd from &quot;../README.md?raw&quot;;
 // @ts-expect-error no type definition
@@ -1252,18 +1300,29 @@ import codeTs from &quot;../src/mdast-util-to-docx.ts?raw&quot;;
 import latexMd from &quot;../fixtures/latex.md?raw&quot;;
 // @ts-expect-error no type definition
 import mermaidMd from &quot;../fixtures/mermaid.md?raw&quot;;
+// @ts-expect-error no type definition
+import directiveMd from &quot;../fixtures/directive.md?raw&quot;;
 import { saveAs } from &quot;file-saver&quot;;
 import { renderAsync } from &quot;docx-preview&quot;;
 import debounce from &quot;lodash.debounce&quot;;
 
 const plugins = [mermaidPlugin(), shikiPlugin({ theme: &quot;everforest-dark&quot; })];
 
-const toDocx = async (text: string, options: DocxOptions) =&gt; {
+const toDocx = async (
+  text: string,
+  options: DocxOptions,
+  directives?: boolean,
+) =&gt; {
   const file = await unified()
     .use(markdown)
     .use(gfm)
     .use(math)
-    .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
+    .use(directives ? [directive] : [])
+    .use(docx, {
+      ...options,
+      image: { toPng: browserToPng },
+      plugins: directives ? [...plugins, ...directivePlugins] : plugins,
+    })
     .process(text);
   for (const message of file.messages) {
     console.warn(String(message));
@@ -1494,9 +1553,20 @@ const Controls = ({
   );
 };
 
-const Component = ({ text: initialText }: { text: string }) =&gt; {
+const Component = ({
+  text: initialText,
+  options: initialOptions,
+  directives,
+}: {
+  text: string;
+  options?: DocxOptions;
+  directives?: boolean;
+}) =&gt; {
   const [text, setText] = useState(initialText);
-  const [options, setOptions] = useState&lt;DocxOptions&gt;({ title: &quot;example&quot; });
+  const [options, setOptions] = useState&lt;DocxOptions&gt;({
+    title: &quot;example&quot;,
+    ...initialOptions,
+  });
   const [pane, setPane] = useState(&quot;preview&quot;);
   const previewRef = useRef&lt;HTMLDivElement&gt;(null);
 
@@ -1505,9 +1575,13 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
       debounce(async (text: string, options: DocxOptions) =&gt; {
         const el = previewRef.current;
         if (!el) return;
-        const buffer = await toDocx(text, options);
+        const buffer = await toDocx(text, options, directives);
         // Blob URLs of images are never revoked by docx-preview
-        await renderAsync(buffer, el, undefined, { useBase64URL: true });
+        await renderAsync(buffer, el, undefined, {
+          useBase64URL: true,
+          renderComments: true,
+          renderChanges: true,
+        });
         // Measure the natural width without zoom. It&#39;s synchronous so it won&#39;t flicker.
         // scrollWidth can&#39;t be used because docx-preview centers pages and they overflow on both sides.
         el.style.removeProperty(&quot;--width&quot;);
@@ -1556,7 +1630,7 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
           className=&quot;download&quot;
           disabled={!options.title}
           onClick={async () =&gt; {
-            const buffer = await toDocx(text, options);
+            const buffer = await toDocx(text, options, directives);
             saveAs(new Blob([buffer as BlobPart]), `${options.title}.docx`);
           }}
         &gt;
@@ -1604,6 +1678,12 @@ const Component = ({ text: initialText }: { text: string }) =&gt; {
 
 export const Readme: StoryObj = {
   render: () =&gt; &lt;Component text={readmeMd} /&gt;,
+};
+
+export const Directive: StoryObj = {
+  render: () =&gt; (
+    &lt;Component text={directiveMd} options={directiveOptions} directives /&gt;
+  ),
 };
 
 export const Cover: StoryObj = {
@@ -1658,6 +1738,18 @@ export const Mermaid: StoryObj = {
               
               
               <pre><code>const Readme = () =&gt; &lt;Component text={readmeMd} /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Directive</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Directive = () =&gt; (
+  &lt;Component text={directiveMd} options={directiveOptions} directives /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">

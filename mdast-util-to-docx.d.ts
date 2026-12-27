@@ -1,10 +1,10 @@
-import { Paragraph, Table, TextRun, LevelFormat, ILevelsOptions, IPropertiesOptions, DocumentProtectionType, UniversalMeasure, IParagraphOptions, ParagraphChild, IRunOptions, TableOfContents } from 'docx';
+import { Paragraph, TextRun, LevelFormat, ILevelsOptions, IPropertiesOptions, DocumentProtectionType, UniversalMeasure, IParagraphOptions, FileChild, ParagraphChild, IRunOptions } from 'docx';
 import { VFile } from 'vfile';
 import { ToPngFn } from './shared.js';
 import { GetDefinition } from 'mdast-util-definitions';
 import type * as mdast from "mdast";
 export declare const CODE_STYLE_ID = "HTMLPreformatted";
-type DocxContent = Paragraph | Table | TableOfContents | ParagraphChild;
+type DocxContent = FileChild | ParagraphChild;
 type KnownNodeType = mdast.RootContent["type"];
 type MdastNode<T extends KnownNodeType> = Extract<mdast.RootContent, {
     type: T;
@@ -83,7 +83,9 @@ export type RemarkDocxPlugin = (ctx: Readonly<{
     warn: WarnFn;
     images: Map<string, DocxImageData>;
     readImage: (data: ArrayBuffer | Uint8Array, name: string) => Promise<DocxImageData | undefined>;
-}>) => Promise<NodeBuilders>;
+}>) => Promise<NodeBuilders & {
+    $document?: (options: IPropertiesOptions) => IPropertiesOptions;
+}>;
 type LoadFn = (url: string, file: VFile) => Promise<ArrayBuffer | Uint8Array>;
 export interface ImageOptions {
     /**
