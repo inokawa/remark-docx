@@ -4,6 +4,7 @@ import { unified } from "unified";
 import markdown from "remark-parse";
 import gfm from "remark-gfm";
 import math from "remark-math";
+import directive from "remark-directive";
 import {
   sectionMarginDefaults,
   sectionPageSizeDefaults,
@@ -12,6 +13,7 @@ import {
 import docx, { browserToPng, type DocxOptions } from "../src";
 import { shikiPlugin } from "../src/plugins/shiki";
 import { mermaidPlugin } from "../src/plugins/mermaid";
+import { directiveOptions, directivePlugins } from "./directive";
 // @ts-expect-error no type definition
 import readmeMd from "../README.md?raw";
 // @ts-expect-error no type definition
@@ -24,18 +26,29 @@ import codeTs from "../src/mdast-util-to-docx.ts?raw";
 import latexMd from "../fixtures/latex.md?raw";
 // @ts-expect-error no type definition
 import mermaidMd from "../fixtures/mermaid.md?raw";
+// @ts-expect-error no type definition
+import directiveMd from "../fixtures/directive.md?raw";
 import { saveAs } from "file-saver";
 import { renderAsync } from "docx-preview";
 import debounce from "lodash.debounce";
 
 const plugins = [mermaidPlugin(), shikiPlugin({ theme: "everforest-dark" })];
 
-const toDocx = async (text: string, options: DocxOptions) => {
+const toDocx = async (
+  text: string,
+  options: DocxOptions,
+  directives?: boolean,
+) => {
   const file = await unified()
     .use(markdown)
     .use(gfm)
     .use(math)
-    .use(docx, { ...options, image: { toPng: browserToPng }, plugins })
+    .use(directives ? [directive] : [])
+    .use(docx, {
+      ...options,
+      image: { toPng: browserToPng },
+      plugins: directives ? [...plugins, ...directivePlugins] : plugins,
+    })
     .process(text);
   for (const message of file.messages) {
     console.warn(String(message));
@@ -266,9 +279,20 @@ const Controls = ({
   );
 };
 
-const Component = ({ text: initialText }: { text: string }) => {
+const Component = ({
+  text: initialText,
+  options: initialOptions,
+  directives,
+}: {
+  text: string;
+  options?: DocxOptions;
+  directives?: boolean;
+}) => {
   const [text, setText] = useState(initialText);
-  const [options, setOptions] = useState<DocxOptions>({ title: "example" });
+  const [options, setOptions] = useState<DocxOptions>({
+    title: "example",
+    ...initialOptions,
+  });
   const [pane, setPane] = useState("preview");
   const previewRef = useRef<HTMLDivElement>(null);
 
@@ -277,9 +301,13 @@ const Component = ({ text: initialText }: { text: string }) => {
       debounce(async (text: string, options: DocxOptions) => {
         const el = previewRef.current;
         if (!el) return;
-        const buffer = await toDocx(text, options);
+        const buffer = await toDocx(text, options, directives);
         // Blob URLs of images are never revoked by docx-preview
-        await renderAsync(buffer, el, undefined, { useBase64URL: true });
+        await renderAsync(buffer, el, undefined, {
+          useBase64URL: true,
+          renderComments: true,
+          renderChanges: true,
+        });
         // Measure the natural width without zoom. It's synchronous so it won't flicker.
         // scrollWidth can't be used because docx-preview centers pages and they overflow on both sides.
         el.style.removeProperty("--width");
@@ -328,7 +356,7 @@ const Component = ({ text: initialText }: { text: string }) => {
           className="download"
           disabled={!options.title}
           onClick={async () => {
-            const buffer = await toDocx(text, options);
+            const buffer = await toDocx(text, options, directives);
             saveAs(new Blob([buffer as BlobPart]), `${options.title}.docx`);
           }}
         >
@@ -376,6 +404,12 @@ const Component = ({ text: initialText }: { text: string }) => {
 
 export const Readme: StoryObj = {
   render: () => <Component text={readmeMd} />,
+};
+
+export const Directive: StoryObj = {
+  render: () => (
+    <Component text={directiveMd} options={directiveOptions} directives />
+  ),
 };
 
 export const Cover: StoryObj = {

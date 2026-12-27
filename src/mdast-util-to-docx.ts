@@ -95,7 +95,7 @@ const LIST_INDENT = 720;
 const LIST_HANGING = 360;
 const QUOTE_INDENT = 720;
 
-type DocxContent = Paragraph | Table | TableOfContents | ParagraphChild;
+type DocxContent = FileChild | ParagraphChild;
 
 type KnownNodeType = mdast.RootContent["type"];
 
@@ -194,7 +194,11 @@ export type RemarkDocxPlugin = (
       name: string,
     ) => Promise<DocxImageData | undefined>;
   }>,
-) => Promise<NodeBuilders>;
+) => Promise<
+  NodeBuilders & {
+    $document?: (options: IPropertiesOptions) => IPropertiesOptions;
+  }
+>;
 
 type LoadFn = (url: string, file: VFile) => Promise<ArrayBuffer | Uint8Array>;
 
@@ -794,11 +798,31 @@ const separateTables = <T extends DocxContent>(
       : [c],
   );
 
-const FLOW_PARENTS = new Set<mdast.Parents["type"]>([
-  "root",
-  "blockquote",
-  "listItem",
-  "footnoteDefinition",
+const PHRASING_PARENTS = new Set<mdast.Nodes["type"]>([
+  "paragraph",
+  "heading",
+  "tableCell",
+  "emphasis",
+  "strong",
+  "delete",
+  "link",
+  "linkReference",
+]);
+
+/** Nodes that are only in phrasing content, unlike html */
+const PHRASING_ONLY = new Set<string>([
+  "text",
+  "emphasis",
+  "strong",
+  "delete",
+  "inlineCode",
+  "break",
+  "link",
+  "linkReference",
+  "image",
+  "imageReference",
+  "footnoteReference",
+  "inlineMath",
 ]);
 
 const escapeHtml = (value: string): string =>
@@ -1398,10 +1422,13 @@ export const mdastToDocx = async (
     // In markdown, inline raw HTML is split into a node per tag, with markdown parsed between them.
     // https://spec.commonmark.org/0.31.2/#raw-html
     // So join nodes from the start tag to the end tag into one node, to let docx.js parse them as HTML like browsers.
+    // HTML in other parents is blocks. Parents of plugins don't tell what they have, so the ones in or with phrasing content have inline HTML.
     if (
       "children" in n &&
-      !FLOW_PARENTS.has(n.type) &&
-      n.children.some((c) => c.type === "html")
+      n.children.some((c) => c.type === "html") &&
+      (PHRASING_PARENTS.has(n.type) ||
+        ancestors.some((a) => PHRASING_PARENTS.has(a.type)) ||
+        n.children.some((c) => PHRASING_ONLY.has(c.type)))
     ) {
       const results: mdast.RootContent[] = [];
       // From the innermost
@@ -1643,12 +1670,10 @@ export const mdastToDocx = async (
     render(nodes, c) {
       const results: DocxContent[] = [];
       render: for (const node of joinedChildren.get(nodes) ?? nodes) {
-        let supported = false;
         for (const layer of layers) {
           const builder = layer[node.type] as
             NodeBuilder<mdast.RootContent["type"]> | undefined;
           if (builder) {
-            supported = true;
             const r = builder(node, c ?? this);
             if (r) {
               results.push(...(Array.isArray(r) ? r : [r]));
@@ -1656,7 +1681,7 @@ export const mdastToDocx = async (
             }
           }
         }
-        if (!supported) {
+        if (!(node.type in defaultBuilders)) {
           warn(`${node.type} node is not supported without plugins.`, node);
         }
       }
@@ -1889,7 +1914,7 @@ export const mdastToDocx = async (
   // Empty sections would be empty pages
   const filledSections = sections.filter((s) => s.children.length);
 
-  const doc = new Document({
+  const documentOptions: IPropertiesOptions = {
     title,
     subject,
     // docx.js names them "Un-named" if not set
@@ -2077,7 +2102,13 @@ export const mdastToDocx = async (
         },
       ],
     },
-  });
+  };
+  const doc = new Document(
+    pluginBuilders.reduce(
+      (options, b) => b.$document?.(options) ?? options,
+      documentOptions,
+    ),
+  );
 
   // HACK: docx.js has no option to remove default numbering definitions from .docx. So do it here for now.
   // https://github.com/dolanmiu/docx/blob/master/src/file/numbering/numbering.ts
