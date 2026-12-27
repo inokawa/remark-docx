@@ -6,7 +6,7 @@
 
 - Uses [docx](https://github.com/dolanmiu/docx) for compilation, without the need for Microsoft Word, LibreOffice or pandoc.
 - Works in any environment (e.g. browser, Node.js, CLI).
-- Renders standard [CommonMark](https://commonmark.org/) in the built-in styles of Word, customizable with options or [HTML and CSS](https://docx.js.org/#/usage/html), and extensible with [plugins](#plugins).
+- Renders standard [CommonMark](https://commonmark.org/) in the built-in styles of Word, customizable with options or [HTML and CSS](https://docx.js.org/#/usage/html), and extensible with [plugins](#plugins), or [your own with directives](#custom-plugins-and-directives).
 - Has options for what a finished document needs, such as a [cover page](#cover-page), table of contents, page numbers, and layouts like columns and vertical writing.
 - Takes care of easy-to-miss details of Word, such as list numbering, footnotes, anchor links, table and image sizes, and RTL layout.
 
@@ -303,6 +303,55 @@ const processor = unified()
       }),
     ],
   });
+```
+
+### Custom plugins and directives
+
+A plugin makes [docx](https://github.com/dolanmiu/docx) objects from mdast nodes, and changes the options of the whole [Document](https://docx.js.org/#/usage/document) with `$document`. So any syntax added to remark, such as the ones of [remark-directive](https://github.com/remarkjs/remark-directive), can be written as what Word has, like the comment below. See [the story](./stories/directive.ts) for more.
+
+```markdown
+The new plan starts in :comment[the **first** week of April]{text="Is this date fixed?"}.
+```
+
+```typescript
+import { unified } from "unified";
+import markdown from "remark-parse";
+import directive from "remark-directive";
+import docx, { type RemarkDocxPlugin } from "remark-docx";
+import {
+  CommentRangeEnd,
+  CommentRangeStart,
+  CommentReference,
+  Paragraph,
+  TextRun,
+  type ICommentOptions,
+} from "docx";
+
+const commentPlugin: RemarkDocxPlugin = async () => {
+  const comments: ICommentOptions[] = [];
+  return {
+    textDirective: (node, ctx) => {
+      if (node.name !== "comment") {
+        return null;
+      }
+      const id = comments.length;
+      const { text } = node.attributes ?? {};
+      comments.push({ id, children: [new Paragraph(text ?? "")] });
+      return [
+        new CommentRangeStart(id),
+        ...ctx.render(node.children),
+        new CommentRangeEnd(id),
+        new TextRun({ children: [new CommentReference(id)] }),
+      ];
+    },
+    $document: (options) => ({ ...options, comments: { children: comments } }),
+  };
+};
+
+const processor = unified()
+  .use(markdown)
+  .use(directive)
+  .use(docx, { plugins: [commentPlugin] });
 ```
 
 ## Documentation

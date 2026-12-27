@@ -6,9 +6,11 @@ import markdown from "remark-parse";
 import gfm from "remark-gfm";
 import frontmatter from "remark-frontmatter";
 import math from "remark-math";
+import directive from "remark-directive";
 import Zip from "adm-zip";
 import prettier from "prettier";
-import docx, { type DocxOptions } from "./index.js";
+import { Paragraph, TextRun, type ParagraphChild } from "docx";
+import docx, { type DocxOptions, type RemarkDocxPlugin } from "./index.js";
 import { shikiPlugin } from "./plugins/shiki/index.js";
 import { codeToImagePlugin } from "./plugins/code-to-image/index.js";
 import { mermaidPlugin } from "./plugins/mermaid/index.js";
@@ -765,6 +767,28 @@ describe("e2e", () => {
     expect(new Set(file.messages.map((m) => m.source))).toEqual(
       new Set(["remark-docx"]),
     );
+
+    // also when plugins leave the node to the next ones
+    const left = await processor({
+      plugins: [async () => ({ yaml: () => null })],
+    }).process("---\na: 1\n---");
+    expect(left.messages.map(String)).toEqual([
+      "1:1-3:4: yaml node is not supported without plugins.",
+    ]);
+  });
+
+  it("document options changed by plugins in their order", async () => {
+    const file = await processor({
+      title: "a",
+      plugins: [
+        async () => ({ $document: (o) => ({ ...o, title: o.title + "b" }) }),
+        async () => ({}),
+        async () => ({ $document: (o) => ({ ...o, title: o.title + "c" }) }),
+      ],
+    }).process("content");
+    expect(readXml(file.value, "docProps/core.xml")).toContain(
+      "<dc:title>abc</dc:title>",
+    );
   });
 
   it("html not converted as is", async () => {
@@ -951,6 +975,35 @@ describe("e2e", () => {
       },
       plugins: [mermaidPlugin()],
     }).process(md);
+    for await (const xml of readDocx(file.value)) {
+      expect(xml).toMatchSnapshot();
+    }
+  });
+
+  it("directive", async () => {
+    const md = await fs.readFile(path.join(fixturesDir, "directive.md"));
+    // Not what the directives mean, but every way a plugin builds each kind of them
+    const plugin: RemarkDocxPlugin = async () => ({
+      textDirective: (node, ctx) =>
+        node.name === "comment"
+          ? ctx.render(node.children)
+          : node.name === "ins"
+            ? new TextRun({ text: "inserted", highlight: "yellow" })
+            : node.name === "del"
+              ? []
+              : null,
+      leafDirective: (node, ctx) =>
+        node.name === "references"
+          ? null
+          : new Paragraph({
+              children: ctx.render(node.children) as ParagraphChild[],
+            }),
+      containerDirective: (node, ctx) => ctx.render(node.children),
+      $document: (options) => ({ ...options, title: "directive" }),
+    });
+    const file = await processor({ plugins: [plugin] })
+      .use(directive)
+      .process(md);
     for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
