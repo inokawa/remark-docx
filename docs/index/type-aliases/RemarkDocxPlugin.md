@@ -4,9 +4,9 @@
 
 # Type Alias: RemarkDocxPlugin
 
-> **RemarkDocxPlugin** = (`ctx`) => `Promise`\<`NodeBuilders`\>
+> **RemarkDocxPlugin** = (`ctx`) => `Promise`\<`NodeBuilders` & `object`\>
 
-Defined in: [src/mdast-util-to-docx.ts:186](https://github.com/inokawa/remark-docx/blob/9865685d9982fed49e119f7ad61596f0e49f36fe/src/mdast-util-to-docx.ts#L186)
+Defined in: [src/mdast-util-to-docx.ts:186](https://github.com/inokawa/remark-docx/blob/ccf90026a5b212363b501c0d3f5c5067f51f5f5b/src/mdast-util-to-docx.ts#L186)
 
 ## Parameters
 
@@ -16,4 +16,4 @@ Defined in: [src/mdast-util-to-docx.ts:186](https://github.com/inokawa/remark-do
 
 ## Returns
 
-`Promise`\<`NodeBuilders`\>
+`Promise`\<`NodeBuilders` & `object`\>
