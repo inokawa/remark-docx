@@ -21,7 +21,7 @@
 
 <table style="width: 100%; border: none; border-collapse: collapse">
 <tr>
-<td style="width: 30%; background-color: #1f3864; color: #fff; height: 660pt; padding: 24pt 16pt; vertical-align: bottom"><p>Example Inc.</p><p>January 2027</p></td>
+<td style="width: 30%; background-color: #1f3864; color: #fff; height: 600pt; padding: 24pt 16pt; vertical-align: bottom"><p>Example Inc.</p><p>January 2027</p></td>
 <td style="width: 70%; padding: 24pt 32pt; vertical-align: middle"><p style="font-size: 32pt; font-weight: bold; color: #1f3864">Project Proposal</p><p style="font-size: 14pt; color: #595959; margin-top: 12pt">Cloud Migration Program</p><p style="margin-top: 48pt">Prepared by Alice Example</p></td>
 </tr>
 </table>

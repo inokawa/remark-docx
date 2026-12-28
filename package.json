@@ -47,6 +47,8 @@
     "unist-util-visit-parents": "^6.1.0"
   },
   "devDependencies": {
+    "@docx-editor.dev/core": "^2.46.0",
+    "@docx-editor.dev/fonts": "^2.46.0",
     "@prettier/plugin-xml": "^3.4.2",
     "@storybook/react-vite": "^11.0.0",
     "@types/file-saver": "^2.0.7",
@@ -57,7 +59,6 @@
     "@types/react-dom": "^19.2.3",
     "@types/unist": "^3.0.0",
     "adm-zip": "^0.6.0",
-    "docx-preview": "^0.4.1",
     "file-saver": "^2.0.5",
     "lodash.debounce": "^4.0.8",
     "prettier": "^3.10.1",

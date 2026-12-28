@@ -24,7 +24,7 @@ import {
 import { toString } from "mdast-util-to-string";
 import { visit } from "unist-util-visit";
 import type {} from "remark-directive";
-import type { DocxOptions, RemarkDocxPlugin } from "../src";
+import type { RemarkDocxPlugin } from "../src";
 
 /**
  * `:comment[text]{text="..." author="..." date="..."}` as a comment of Word
@@ -287,29 +287,6 @@ const columnsPlugin: RemarkDocxPlugin = async () => {
       }),
     }),
   };
-};
-
-/**
- * What proceedings ask of papers: a serif font in 10pt and plain headings
- */
-export const directiveOptions: DocxOptions = {
-  pageNumbers: true,
-  styles: {
-    default: {
-      document: {
-        run: { font: "Times New Roman", size: 20 },
-        paragraph: { spacing: { after: 120, line: 240 } },
-      },
-      heading1: {
-        run: { color: "000000", bold: true, size: 36 },
-        paragraph: { alignment: "center", spacing: { after: 240 } },
-      },
-      heading2: {
-        run: { color: "000000", bold: true, size: 22 },
-        paragraph: { spacing: { before: 200, after: 80 } },
-      },
-    },
-  },
 };
 
 export const directivePlugins = [
