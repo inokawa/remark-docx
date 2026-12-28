@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/1 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">1/1 info</a><span class="filter-pill ok" aria-disabled="true">7 stories ok</span></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/1 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">1/1 info</a><span class="filter-pill ok" aria-disabled="true">6 stories ok</span></div>
   </div>
 </header>
 <main>
@@ -648,7 +648,7 @@
       <div class="badges">
         <label for="c-0-playground-err" class="badge err as-toggle">API error</label>
         <label for="c-0-playground-info" class="badge info as-toggle">1 info</label>
-        <label for="c-0-playground-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-0-playground-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -674,8 +674,8 @@
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/playground.stories.tsx: (85:0)
-&gt; 85 | export default {
+stories/playground.stories.tsx: (92:0)
+&gt; 92 | export default {
      | ^
 
 ./stories/playground.stories.tsx:
@@ -694,13 +694,11 @@ import {
 import docx, { browserToPng, type DocxOptions } from &quot;../src&quot;;
 import { shikiPlugin } from &quot;../src/plugins/shiki&quot;;
 import { mermaidPlugin } from &quot;../src/plugins/mermaid&quot;;
-import { directiveOptions, directivePlugins } from &quot;./directive&quot;;
+import { directivePlugins } from &quot;./directive&quot;;
 // @ts-expect-error no type definition
 import readmeMd from &quot;../README.md?raw&quot;;
 // @ts-expect-error no type definition
 import coverMd from &quot;../fixtures/cover.md?raw&quot;;
-// @ts-expect-error no type definition
-import footnotesMd from &quot;../fixtures/footnotes.md?raw&quot;;
 // @ts-expect-error no type definition
 import codeTs from &quot;../src/mdast-util-to-docx.ts?raw&quot;;
 // @ts-expect-error no type definition
@@ -710,7 +708,13 @@ import mermaidMd from &quot;../fixtures/mermaid.md?raw&quot;;
 // @ts-expect-error no type definition
 import directiveMd from &quot;../fixtures/directive.md?raw&quot;;
 import { saveAs } from &quot;file-saver&quot;;
-import { renderAsync } from &quot;docx-preview&quot;;
+import {
+  createDocxEditor,
+  type DocxEditorInstance,
+} from &quot;@docx-editor.dev/core/editor&quot;;
+// @ts-expect-error no type definition
+import &quot;@docx-editor.dev/core/styles/editor.css&quot;;
+import { packagedFonts } from &quot;@docx-editor.dev/fonts&quot;;
 import debounce from &quot;lodash.debounce&quot;;
 
 const plugins = [mermaidPlugin(), shikiPlugin({ theme: &quot;everforest-dark&quot; })];
@@ -751,6 +755,9 @@ const MARGINS = {
   bottom: sectionMarginDefaults.BOTTOM,
   left: sectionMarginDefaults.LEFT,
   right: sectionMarginDefaults.RIGHT,
+  header: sectionMarginDefaults.HEADER,
+  footer: sectionMarginDefaults.FOOTER,
+  gutter: sectionMarginDefaults.GUTTER,
 };
 
 const PROPERTIES = [
@@ -767,7 +774,7 @@ export default {
   title: &quot;Playground&quot;,
 };
 
-// Only page options which docx-preview can render, and document properties and settings for download
+// Only page options which the preview can render, and document properties and settings for download
 const Controls = ({
   value: o,
   onChange,
@@ -917,6 +924,12 @@ const Controls = ({
         checked={!!o.toc}
         onChange={(e) =&gt; onChange({ ...o, toc: e.target.checked })}
       /&gt;
+      &lt;label&gt;pageNumbers&lt;/label&gt;
+      &lt;input
+        type=&quot;checkbox&quot;
+        checked={!!o.pageNumbers}
+        onChange={(e) =&gt; onChange({ ...o, pageNumbers: e.target.checked })}
+      /&gt;
       &lt;label&gt;
         &lt;input
           type=&quot;checkbox&quot;
@@ -978,27 +991,55 @@ const Component = ({
     ...initialOptions,
   });
   const [pane, setPane] = useState(&quot;preview&quot;);
+  const [error, setError] = useState&lt;unknown&gt;();
   const previewRef = useRef&lt;HTMLDivElement&gt;(null);
+  const editorRef = useRef&lt;DocxEditorInstance&gt;(null);
 
   const render = useMemo(
     () =&gt;
       debounce(async (text: string, options: DocxOptions) =&gt; {
-        const el = previewRef.current;
-        if (!el) return;
-        const buffer = await toDocx(text, options, directives);
-        // Blob URLs of images are never revoked by docx-preview
-        await renderAsync(buffer, el, undefined, {
-          useBase64URL: true,
-          renderComments: true,
-          renderChanges: true,
-        });
-        // Measure the natural width without zoom. It&#39;s synchronous so it won&#39;t flicker.
-        // scrollWidth can&#39;t be used because docx-preview centers pages and they overflow on both sides.
-        el.style.removeProperty(&quot;--width&quot;);
-        el.style.setProperty(&quot;--width&quot;, `${el.offsetWidth}px`);
-      }, 1000),
+        try {
+          const buffer = await toDocx(text, options, directives);
+          setError(undefined);
+          const editor = editorRef.current;
+          if (!editor) return;
+          const bytes = buffer as Uint8Array;
+          // Update only what changed, which is faster than load() and keeps the scroll position.
+          // It&#39;s refused in view mode, and edit mode takes the focus from the textarea unless inert.
+          const container = previewRef.current!;
+          container.inert = true;
+          editor.setMode(&quot;edit&quot;);
+          const { replaceDocument } = editor.exec({
+            type: &quot;replaceDocument&quot;,
+            docx: bytes,
+          });
+          editor.setMode(&quot;view&quot;);
+          container.inert = false;
+          // Refused if no document is open yet or the open one is protected
+          if (!replaceDocument?.ok) {
+            editor.load(bytes);
+          }
+        } catch (e) {
+          setError(e);
+        }
+      }, 300),
     [],
   );
+  useEffect(() =&gt; {
+    const editor = (editorRef.current = createDocxEditor({
+      container: previewRef.current!,
+      mode: &quot;view&quot;,
+      // Shrink pages to fit the width of the container
+      zoomMode: { type: &quot;fit&quot;, fit: &quot;pageWidth&quot;, maxZoom: 1 },
+      fonts: packagedFonts(),
+    }));
+    editor.on(&quot;error&quot;, setError);
+    return () =&gt; {
+      render.cancel();
+      editorRef.current = null;
+      editor.destroy();
+    };
+  }, []);
   useEffect(() =&gt; {
     render(text, options);
   }, [text, options]);
@@ -1045,8 +1086,7 @@ const Component = ({
           }}
         &gt;
           {&quot;download docx&quot;}
-        &lt;/button&gt;{&quot; &quot;}
-        &lt;span&gt;Live preview may be different from the real Word rendering&lt;/span&gt;
+        &lt;/button&gt;
       &lt;/div&gt;
       &lt;div
         style={{ flex: 1, display: &quot;flex&quot;, minHeight: 0, position: &quot;relative&quot; }}
@@ -1059,22 +1099,42 @@ const Component = ({
         /&gt;
         &lt;div
           className={pane === &quot;preview&quot; ? &quot;pane active&quot; : &quot;pane&quot;}
-          style={{
-            flex: 1,
-            minWidth: 0,
-            overflow: &quot;auto&quot;,
-            containerType: &quot;inline-size&quot;,
-          }}
+          style={{ flex: 1, minWidth: 0 }}
         &gt;
-          &lt;div
-            ref={previewRef}
-            style={{
-              width: &quot;fit-content&quot;,
-              minWidth: &quot;100%&quot;,
-              // Shrink pages to fit the width of the container
-              zoom: &quot;min(1, calc(100cqw / var(--width)))&quot;,
-            }}
-          /&gt;
+          &lt;div style={{ position: &quot;relative&quot;, height: &quot;100%&quot; }}&gt;
+            &lt;div
+              // The editor finds its scroll container by this class
+              className=&quot;docx-editor docx-editor__scroll-container&quot;
+              style={{
+                height: &quot;100%&quot;,
+                overflow: &quot;auto&quot;,
+                background: &quot;gray&quot;,
+                boxSizing: &quot;border-box&quot;,
+                padding: &quot;24px 0&quot;,
+              }}
+            &gt;
+              {/* The editor sets the size of all pages to its container */}
+              &lt;div
+                ref={previewRef}
+                className=&quot;docx-paginated-surface&quot;
+                style={{ margin: &quot;0 auto&quot; }}
+              /&gt;
+            &lt;/div&gt;
+            {!!error &amp;&amp; (
+              &lt;pre
+                style={{
+                  position: &quot;absolute&quot;,
+                  inset: &quot;0 0 auto&quot;,
+                  margin: 0,
+                  padding: 8,
+                  whiteSpace: &quot;pre-wrap&quot;,
+                  background: &quot;mistyrose&quot;,
+                }}
+              &gt;
+                {String(error)}
+              &lt;/pre&gt;
+            )}
+          &lt;/div&gt;
         &lt;/div&gt;
         &lt;Controls
           className={pane === &quot;options&quot; ? &quot;pane active&quot; : &quot;pane&quot;}
@@ -1092,16 +1152,35 @@ export const Readme: StoryObj = {
 
 export const Directive: StoryObj = {
   render: () =&gt; (
-    &lt;Component text={directiveMd} options={directiveOptions} directives /&gt;
+    &lt;Component
+      text={directiveMd}
+      // What proceedings ask of papers: a serif font in 10pt and plain headings
+      options={{
+        pageNumbers: true,
+        styles: {
+          default: {
+            document: {
+              run: { font: &quot;Times New Roman&quot;, size: 20 },
+              paragraph: { spacing: { after: 120, line: 240 } },
+            },
+            heading1: {
+              run: { color: &quot;000000&quot;, bold: true, size: 36 },
+              paragraph: { alignment: &quot;center&quot;, spacing: { after: 240 } },
+            },
+            heading2: {
+              run: { color: &quot;000000&quot;, bold: true, size: 22 },
+              paragraph: { spacing: { before: 200, after: 80 } },
+            },
+          },
+        },
+      }}
+      directives
+    /&gt;
   ),
 };
 
 export const Cover: StoryObj = {
   render: () =&gt; &lt;Component text={coverMd} /&gt;,
-};
-
-export const Footnotes: StoryObj = {
-  render: () =&gt; &lt;Component text={footnotesMd} /&gt;,
 };
 
 export const Code: StoryObj = {
@@ -1158,7 +1237,30 @@ export const Mermaid: StoryObj = {
               
               
               <pre><code>const Directive = () =&gt; (
-  &lt;Component text={directiveMd} options={directiveOptions} directives /&gt;
+  &lt;Component
+    text={directiveMd}
+    // What proceedings ask of papers: a serif font in 10pt and plain headings
+    options={{
+      pageNumbers: true,
+      styles: {
+        default: {
+          document: {
+            run: { font: &quot;Times New Roman&quot;, size: 20 },
+            paragraph: { spacing: { after: 120, line: 240 } },
+          },
+          heading1: {
+            run: { color: &quot;000000&quot;, bold: true, size: 36 },
+            paragraph: { alignment: &quot;center&quot;, spacing: { after: 240 } },
+          },
+          heading2: {
+            run: { color: &quot;000000&quot;, bold: true, size: 22 },
+            paragraph: { spacing: { before: 200, after: 80 } },
+          },
+        },
+      },
+    }}
+    directives
+  /&gt;
 );</code></pre>
               
             </div>
@@ -1170,16 +1272,6 @@ export const Mermaid: StoryObj = {
               
               
               <pre><code>const Cover = () =&gt; &lt;Component text={coverMd} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Footnotes</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Footnotes = () =&gt; &lt;Component text={footnotesMd} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -1244,7 +1336,7 @@ export const Mermaid: StoryObj = {
       <div class="badges">
         <label for="c-error-0-playground-err" class="badge err as-toggle">API error</label>
         <label for="c-error-0-playground-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-0-playground-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-error-0-playground-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -1270,8 +1362,8 @@ export const Mermaid: StoryObj = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-stories/playground.stories.tsx: (85:0)
-&gt; 85 | export default {
+stories/playground.stories.tsx: (92:0)
+&gt; 92 | export default {
      | ^
 
 ./stories/playground.stories.tsx:
@@ -1290,13 +1382,11 @@ import {
 import docx, { browserToPng, type DocxOptions } from &quot;../src&quot;;
 import { shikiPlugin } from &quot;../src/plugins/shiki&quot;;
 import { mermaidPlugin } from &quot;../src/plugins/mermaid&quot;;
-import { directiveOptions, directivePlugins } from &quot;./directive&quot;;
+import { directivePlugins } from &quot;./directive&quot;;
 // @ts-expect-error no type definition
 import readmeMd from &quot;../README.md?raw&quot;;
 // @ts-expect-error no type definition
 import coverMd from &quot;../fixtures/cover.md?raw&quot;;
-// @ts-expect-error no type definition
-import footnotesMd from &quot;../fixtures/footnotes.md?raw&quot;;
 // @ts-expect-error no type definition
 import codeTs from &quot;../src/mdast-util-to-docx.ts?raw&quot;;
 // @ts-expect-error no type definition
@@ -1306,7 +1396,13 @@ import mermaidMd from &quot;../fixtures/mermaid.md?raw&quot;;
 // @ts-expect-error no type definition
 import directiveMd from &quot;../fixtures/directive.md?raw&quot;;
 import { saveAs } from &quot;file-saver&quot;;
-import { renderAsync } from &quot;docx-preview&quot;;
+import {
+  createDocxEditor,
+  type DocxEditorInstance,
+} from &quot;@docx-editor.dev/core/editor&quot;;
+// @ts-expect-error no type definition
+import &quot;@docx-editor.dev/core/styles/editor.css&quot;;
+import { packagedFonts } from &quot;@docx-editor.dev/fonts&quot;;
 import debounce from &quot;lodash.debounce&quot;;
 
 const plugins = [mermaidPlugin(), shikiPlugin({ theme: &quot;everforest-dark&quot; })];
@@ -1347,6 +1443,9 @@ const MARGINS = {
   bottom: sectionMarginDefaults.BOTTOM,
   left: sectionMarginDefaults.LEFT,
   right: sectionMarginDefaults.RIGHT,
+  header: sectionMarginDefaults.HEADER,
+  footer: sectionMarginDefaults.FOOTER,
+  gutter: sectionMarginDefaults.GUTTER,
 };
 
 const PROPERTIES = [
@@ -1363,7 +1462,7 @@ export default {
   title: &quot;Playground&quot;,
 };
 
-// Only page options which docx-preview can render, and document properties and settings for download
+// Only page options which the preview can render, and document properties and settings for download
 const Controls = ({
   value: o,
   onChange,
@@ -1513,6 +1612,12 @@ const Controls = ({
         checked={!!o.toc}
         onChange={(e) =&gt; onChange({ ...o, toc: e.target.checked })}
       /&gt;
+      &lt;label&gt;pageNumbers&lt;/label&gt;
+      &lt;input
+        type=&quot;checkbox&quot;
+        checked={!!o.pageNumbers}
+        onChange={(e) =&gt; onChange({ ...o, pageNumbers: e.target.checked })}
+      /&gt;
       &lt;label&gt;
         &lt;input
           type=&quot;checkbox&quot;
@@ -1574,27 +1679,55 @@ const Component = ({
     ...initialOptions,
   });
   const [pane, setPane] = useState(&quot;preview&quot;);
+  const [error, setError] = useState&lt;unknown&gt;();
   const previewRef = useRef&lt;HTMLDivElement&gt;(null);
+  const editorRef = useRef&lt;DocxEditorInstance&gt;(null);
 
   const render = useMemo(
     () =&gt;
       debounce(async (text: string, options: DocxOptions) =&gt; {
-        const el = previewRef.current;
-        if (!el) return;
-        const buffer = await toDocx(text, options, directives);
-        // Blob URLs of images are never revoked by docx-preview
-        await renderAsync(buffer, el, undefined, {
-          useBase64URL: true,
-          renderComments: true,
-          renderChanges: true,
-        });
-        // Measure the natural width without zoom. It&#39;s synchronous so it won&#39;t flicker.
-        // scrollWidth can&#39;t be used because docx-preview centers pages and they overflow on both sides.
-        el.style.removeProperty(&quot;--width&quot;);
-        el.style.setProperty(&quot;--width&quot;, `${el.offsetWidth}px`);
-      }, 1000),
+        try {
+          const buffer = await toDocx(text, options, directives);
+          setError(undefined);
+          const editor = editorRef.current;
+          if (!editor) return;
+          const bytes = buffer as Uint8Array;
+          // Update only what changed, which is faster than load() and keeps the scroll position.
+          // It&#39;s refused in view mode, and edit mode takes the focus from the textarea unless inert.
+          const container = previewRef.current!;
+          container.inert = true;
+          editor.setMode(&quot;edit&quot;);
+          const { replaceDocument } = editor.exec({
+            type: &quot;replaceDocument&quot;,
+            docx: bytes,
+          });
+          editor.setMode(&quot;view&quot;);
+          container.inert = false;
+          // Refused if no document is open yet or the open one is protected
+          if (!replaceDocument?.ok) {
+            editor.load(bytes);
+          }
+        } catch (e) {
+          setError(e);
+        }
+      }, 300),
     [],
   );
+  useEffect(() =&gt; {
+    const editor = (editorRef.current = createDocxEditor({
+      container: previewRef.current!,
+      mode: &quot;view&quot;,
+      // Shrink pages to fit the width of the container
+      zoomMode: { type: &quot;fit&quot;, fit: &quot;pageWidth&quot;, maxZoom: 1 },
+      fonts: packagedFonts(),
+    }));
+    editor.on(&quot;error&quot;, setError);
+    return () =&gt; {
+      render.cancel();
+      editorRef.current = null;
+      editor.destroy();
+    };
+  }, []);
   useEffect(() =&gt; {
     render(text, options);
   }, [text, options]);
@@ -1641,8 +1774,7 @@ const Component = ({
           }}
         &gt;
           {&quot;download docx&quot;}
-        &lt;/button&gt;{&quot; &quot;}
-        &lt;span&gt;Live preview may be different from the real Word rendering&lt;/span&gt;
+        &lt;/button&gt;
       &lt;/div&gt;
       &lt;div
         style={{ flex: 1, display: &quot;flex&quot;, minHeight: 0, position: &quot;relative&quot; }}
@@ -1655,22 +1787,42 @@ const Component = ({
         /&gt;
         &lt;div
           className={pane === &quot;preview&quot; ? &quot;pane active&quot; : &quot;pane&quot;}
-          style={{
-            flex: 1,
-            minWidth: 0,
-            overflow: &quot;auto&quot;,
-            containerType: &quot;inline-size&quot;,
-          }}
+          style={{ flex: 1, minWidth: 0 }}
         &gt;
-          &lt;div
-            ref={previewRef}
-            style={{
-              width: &quot;fit-content&quot;,
-              minWidth: &quot;100%&quot;,
-              // Shrink pages to fit the width of the container
-              zoom: &quot;min(1, calc(100cqw / var(--width)))&quot;,
-            }}
-          /&gt;
+          &lt;div style={{ position: &quot;relative&quot;, height: &quot;100%&quot; }}&gt;
+            &lt;div
+              // The editor finds its scroll container by this class
+              className=&quot;docx-editor docx-editor__scroll-container&quot;
+              style={{
+                height: &quot;100%&quot;,
+                overflow: &quot;auto&quot;,
+                background: &quot;gray&quot;,
+                boxSizing: &quot;border-box&quot;,
+                padding: &quot;24px 0&quot;,
+              }}
+            &gt;
+              {/* The editor sets the size of all pages to its container */}
+              &lt;div
+                ref={previewRef}
+                className=&quot;docx-paginated-surface&quot;
+                style={{ margin: &quot;0 auto&quot; }}
+              /&gt;
+            &lt;/div&gt;
+            {!!error &amp;&amp; (
+              &lt;pre
+                style={{
+                  position: &quot;absolute&quot;,
+                  inset: &quot;0 0 auto&quot;,
+                  margin: 0,
+                  padding: 8,
+                  whiteSpace: &quot;pre-wrap&quot;,
+                  background: &quot;mistyrose&quot;,
+                }}
+              &gt;
+                {String(error)}
+              &lt;/pre&gt;
+            )}
+          &lt;/div&gt;
         &lt;/div&gt;
         &lt;Controls
           className={pane === &quot;options&quot; ? &quot;pane active&quot; : &quot;pane&quot;}
@@ -1688,16 +1840,35 @@ export const Readme: StoryObj = {
 
 export const Directive: StoryObj = {
   render: () =&gt; (
-    &lt;Component text={directiveMd} options={directiveOptions} directives /&gt;
+    &lt;Component
+      text={directiveMd}
+      // What proceedings ask of papers: a serif font in 10pt and plain headings
+      options={{
+        pageNumbers: true,
+        styles: {
+          default: {
+            document: {
+              run: { font: &quot;Times New Roman&quot;, size: 20 },
+              paragraph: { spacing: { after: 120, line: 240 } },
+            },
+            heading1: {
+              run: { color: &quot;000000&quot;, bold: true, size: 36 },
+              paragraph: { alignment: &quot;center&quot;, spacing: { after: 240 } },
+            },
+            heading2: {
+              run: { color: &quot;000000&quot;, bold: true, size: 22 },
+              paragraph: { spacing: { before: 200, after: 80 } },
+            },
+          },
+        },
+      }}
+      directives
+    /&gt;
   ),
 };
 
 export const Cover: StoryObj = {
   render: () =&gt; &lt;Component text={coverMd} /&gt;,
-};
-
-export const Footnotes: StoryObj = {
-  render: () =&gt; &lt;Component text={footnotesMd} /&gt;,
 };
 
 export const Code: StoryObj = {
@@ -1754,7 +1925,30 @@ export const Mermaid: StoryObj = {
               
               
               <pre><code>const Directive = () =&gt; (
-  &lt;Component text={directiveMd} options={directiveOptions} directives /&gt;
+  &lt;Component
+    text={directiveMd}
+    // What proceedings ask of papers: a serif font in 10pt and plain headings
+    options={{
+      pageNumbers: true,
+      styles: {
+        default: {
+          document: {
+            run: { font: &quot;Times New Roman&quot;, size: 20 },
+            paragraph: { spacing: { after: 120, line: 240 } },
+          },
+          heading1: {
+            run: { color: &quot;000000&quot;, bold: true, size: 36 },
+            paragraph: { alignment: &quot;center&quot;, spacing: { after: 240 } },
+          },
+          heading2: {
+            run: { color: &quot;000000&quot;, bold: true, size: 22 },
+            paragraph: { spacing: { before: 200, after: 80 } },
+          },
+        },
+      },
+    }}
+    directives
+  /&gt;
 );</code></pre>
               
             </div>
@@ -1766,16 +1960,6 @@ export const Mermaid: StoryObj = {
               
               
               <pre><code>const Cover = () =&gt; &lt;Component text={coverMd} /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Footnotes</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Footnotes = () =&gt; &lt;Component text={footnotesMd} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">

@@ -17,9 +17,9 @@
         "playground--directive": {
           "id": "playground--directive",
           "name": "Directive",
-          "snippet": "const Directive = () => (\n  <Component text={directiveMd} options={directiveOptions} directives />\n);",
+          "snippet": "const Directive = () => (\n  <Component\n    text={directiveMd}\n    // What proceedings ask of papers: a serif font in 10pt and plain headings\n    options={{\n      pageNumbers: true,\n      styles: {\n        default: {\n          document: {\n            run: { font: \"Times New Roman\", size: 20 },\n            paragraph: { spacing: { after: 120, line: 240 } },\n          },\n          heading1: {\n            run: { color: \"000000\", bold: true, size: 36 },\n            paragraph: { alignment: \"center\", spacing: { after: 240 } },\n          },\n          heading2: {\n            run: { color: \"000000\", bold: true, size: 22 },\n            paragraph: { spacing: { before: 200, after: 80 } },\n          },\n        },\n      },\n    }}\n    directives\n  />\n);",
           "template": [
-            "const Directive = () => (\n  <Component text={directiveMd} options={directiveOptions} directives />\n);"
+            "const Directive = () => (\n  <Component\n    text={directiveMd}\n    // What proceedings ask of papers: a serif font in 10pt and plain headings\n    options={{\n      pageNumbers: true,\n      styles: {\n        default: {\n          document: {\n            run: { font: \"Times New Roman\", size: 20 },\n            paragraph: { spacing: { after: 120, line: 240 } },\n          },\n          heading1: {\n            run: { color: \"000000\", bold: true, size: 36 },\n            paragraph: { alignment: \"center\", spacing: { after: 240 } },\n          },\n          heading2: {\n            run: { color: \"000000\", bold: true, size: 22 },\n            paragraph: { spacing: { before: 200, after: 80 } },\n          },\n        },\n      },\n    }}\n    directives\n  />\n);"
           ]
         },
         "playground--cover": {
@@ -28,14 +28,6 @@
           "snippet": "const Cover = () => <Component text={coverMd} />;",
           "template": [
             "const Cover = () => <Component text={coverMd} />;"
-          ]
-        },
-        "playground--footnotes": {
-          "id": "playground--footnotes",
-          "name": "Footnotes",
-          "snippet": "const Footnotes = () => <Component text={footnotesMd} />;",
-          "template": [
-            "const Footnotes = () => <Component text={footnotesMd} />;"
           ]
         },
         "playground--code": {

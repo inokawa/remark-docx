@@ -1,0 +1,1 @@
+import{n as e,t}from"./ocaml-CMUFrfFB.js";t();export{e as default};

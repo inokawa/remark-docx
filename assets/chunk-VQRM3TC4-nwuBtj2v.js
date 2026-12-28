@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";function t(e,t){return Number.isInteger(e)&&Number.isInteger(t)&&e>0&&t>0&&e<=8192&&t<=8192}function n(){return(n=e((()=>{})))()}export{t as n,n as t};
