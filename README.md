@@ -14,7 +14,7 @@
 
 - [x] paragraph
 - [x] heading
-- [x] thematicBreak (rendered as Page Break / Section Break / Horizontal line)
+- [x] thematicBreak (rendered as Page Break / Horizontal line)
 - [x] blockquote
 - [x] list / listItem (task lists require [remark-gfm](https://github.com/remarkjs/remark-gfm))
 - [x] table / tableRow / tableCell (requires [remark-gfm](https://github.com/remarkjs/remark-gfm))
