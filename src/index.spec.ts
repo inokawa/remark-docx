@@ -176,6 +176,7 @@ describe("e2e", () => {
       toc: { title: "Contents" },
       pageNumbers: true,
       lineNumbers: true,
+      footnotes: "endnote",
       spacing: 0,
       thematicBreak: "line",
     }).process(md);
@@ -187,6 +188,14 @@ describe("e2e", () => {
   it("footnotes", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "footnotes.md"));
     const file = await processor().process(md);
+    for await (const xml of readDocx(file.value)) {
+      expect(xml).toMatchSnapshot();
+    }
+  });
+
+  it("footnotes as endnotes", async () => {
+    const md = await fs.readFile(path.join(fixturesDir, "footnotes.md"));
+    const file = await processor({ footnotes: "endnote" }).process(md);
     for await (const xml of readDocx(file.value)) {
       expect(xml).toMatchSnapshot();
     }
@@ -207,6 +216,8 @@ describe("e2e", () => {
           hyperlink: { run: { bold: true } },
           footnoteReference: { run: { color: "FF0000" } },
           footnoteText: { paragraph: { spacing: { before: 120 } } },
+          endnoteReference: { run: { color: "FF0000" } },
+          endnoteText: { paragraph: { spacing: { before: 120 } } },
         },
       },
     }).process(md);

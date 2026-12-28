@@ -211,6 +211,19 @@ const Controls = ({
         <option>page</option>
         <option>line</option>
       </select>
+      <label>footnotes</label>
+      <select
+        value={o.footnotes ?? "footnote"}
+        onChange={(e) =>
+          onChange({
+            ...o,
+            footnotes: e.target.value as DocxOptions["footnotes"],
+          })
+        }
+      >
+        <option>footnote</option>
+        <option>endnote</option>
+      </select>
       <label>cover</label>
       <input
         type="checkbox"

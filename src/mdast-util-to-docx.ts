@@ -20,6 +20,8 @@ import {
   AlignmentType,
   type ILevelsOptions,
   FootnoteReferenceRun,
+  EndnoteReferenceRun,
+  NumberFormat,
   type IPropertiesOptions,
   type DocumentProtectionType,
   sectionPageSizeDefaults,
@@ -73,6 +75,8 @@ const QUOTE_STYLE_NAME = "Quote";
 const LIST_PARAGRAPH_STYLE_ID = "ListParagraph";
 const FOOTNOTE_TEXT_STYLE_ID = "FootnoteText";
 const FOOTNOTE_REFERENCE_STYLE_ID = "FootnoteReference";
+const ENDNOTE_TEXT_STYLE_ID = "EndnoteText";
+const ENDNOTE_REFERENCE_STYLE_ID = "EndnoteReference";
 const FOOTER_STYLE_ID = "Footer";
 const FOOTER_STYLE_NAME = "footer";
 export const CODE_STYLE_ID = "HTMLPreformatted";
@@ -143,7 +147,15 @@ type ListContext = Readonly<{
   end?: boolean;
 }>;
 
+type FootnoteContext = Readonly<{
+  type: FootnotesType;
+  number: (identifier: string) => number | undefined;
+  add: (identifier: string) => number[];
+}>;
+
 type ThematicBreakType = "page" | "line";
+
+type FootnotesType = "footnote" | "endnote";
 
 type DirectionType = "ltr" | "rtl" | "vertical";
 
@@ -162,10 +174,7 @@ type Context = Readonly<{
   direction?: DirectionType;
   definition: GetDefinition;
   images: ReadonlyMap<string, DocxImageData>;
-  footnote: Readonly<{
-    number: (identifier: string) => number | undefined;
-    add: (identifier: string) => number[];
-  }>;
+  footnote: FootnoteContext;
   orderedId: (numbers: readonly number[], id?: string) => string;
   orderedMarkers: readonly ListMarker[];
   bookmarks: ReadonlyMap<mdast.Heading | string, string>;
@@ -329,6 +338,14 @@ export interface DocxOptions extends Pick<
    * @default "page"
    */
   thematicBreak?: ThematicBreakType;
+  /**
+   * An option to select how footnotes work.
+   *
+   * - "footnote": Footnotes of Word, at the bottom of the page
+   * - "endnote": Endnotes of Word, at the end of the document
+   * @default "footnote"
+   */
+  footnotes?: FootnotesType;
   /**
    * Treat the contents before the first thematicBreak as a cover page.
    * The next page starts after it as page 1, with the table of contents if `toc` is set. `pageNumbers` and `lineNumbers` are not applied to it.
@@ -499,7 +516,9 @@ export const docxParagraph = (
       ? QUOTE_STYLE_ID
       : (style ??
         (inFootnote
-          ? FOOTNOTE_TEXT_STYLE_ID
+          ? ctx.footnote.type === "endnote"
+            ? ENDNOTE_TEXT_STYLE_ID
+            : FOOTNOTE_TEXT_STYLE_ID
           : list?.continuation
             ? LIST_PARAGRAPH_STYLE_ID
             : undefined)),
@@ -931,7 +950,10 @@ const buildHtml: NodeBuilder<"html"> = (node, ctx) => {
   if (ctx.inFootnote) {
     styleMap[
       "p, div, li, dt, dd, th, td, details, summary, figcaption, section, article, address, blockquote, pre"
-    ] = FOOTNOTE_TEXT_STYLE_ID;
+    ] =
+      ctx.footnote.type === "endnote"
+        ? ENDNOTE_TEXT_STYLE_ID
+        : FOOTNOTE_TEXT_STYLE_ID;
   }
   const results = (element || paragraph ? htmlToRuns : htmlToContent)(value, {
     styleMap,
@@ -1180,7 +1202,13 @@ const buildFootnoteReference: NodeBuilder<"footnoteReference"> = (
     return new SimpleField(
       // \h makes it a link, which can't be nested
       `NOTEREF _md_footnote_${number} \\f${ctx.style.link ? "" : " \\h"}`,
-      { text: String(number), style: FOOTNOTE_REFERENCE_STYLE_ID },
+      {
+        text: String(number),
+        style:
+          ctx.footnote.type === "endnote"
+            ? ENDNOTE_REFERENCE_STYLE_ID
+            : FOOTNOTE_REFERENCE_STYLE_ID,
+      },
     );
   }
   if (ctx.inFootnote) {
@@ -1192,7 +1220,11 @@ const buildFootnoteReference: NodeBuilder<"footnoteReference"> = (
       new Bookmark({
         // https://learn.microsoft.com/en-us/office/vba/api/word.bookmarks.showhidden
         id: `_md_footnote_${n}`,
-        children: [new FootnoteReferenceRun(n)],
+        children: [
+          ctx.footnote.type === "endnote"
+            ? new EndnoteReferenceRun(n)
+            : new FootnoteReferenceRun(n),
+        ],
       }),
   );
 };
@@ -1293,6 +1325,7 @@ export const mdastToDocx = async (
     direction,
     background,
     thematicBreak = "page",
+    footnotes = "footnote",
     cover,
     toc,
     pageNumbers,
@@ -1673,6 +1706,7 @@ export const mdastToDocx = async (
     definition,
     images,
     footnote: {
+      type: footnotes,
       number: (identifier) => footnoteNumbers.get(identifier),
       add: function add(identifier) {
         const definition = footnoteDefinitions.get(identifier);
@@ -1728,9 +1762,9 @@ export const mdastToDocx = async (
   const body = ctx.render(rest);
 
   // Rendered after the body, as they may refer to any footnote in it
-  const footnotes: { [id: number]: { children: (Paragraph | Table)[] } } = {};
+  const notes: { [id: number]: { children: (Paragraph | Table)[] } } = {};
   for (const [identifier, number] of footnoteNumbers) {
-    footnotes[number] = {
+    notes[number] = {
       children: buildFootnote(footnoteDefinitions.get(identifier)!, ctx),
     };
   }
@@ -1856,11 +1890,16 @@ export const mdastToDocx = async (
       gutter: marginGutter,
     },
   };
+  // https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/a910e9f7-f95f-49ad-ad23-68ea9a7922cd
+  const endnoteProperties: ISectionPropertiesOptions["endnoteProperties"] =
+    footnotes === "endnote"
+      ? { numberFormat: { type: NumberFormat.DECIMAL } }
+      : undefined;
   const sections: ISectionOptions[] = [];
   // Empty sections would be empty pages
   if (coverPage.length) {
     sections.push({
-      properties: { page },
+      properties: { page, endnoteProperties },
       children: separateTables(coverPage, ctx) as FileChild[],
     });
   }
@@ -1892,6 +1931,7 @@ export const mdastToDocx = async (
           ...page,
           pageNumbers: coverPage.length ? { start: 1 } : undefined,
         },
+        endnoteProperties,
       },
       children: separateTables(body, ctx) as FileChild[],
     });
@@ -1995,6 +2035,13 @@ export const mdastToDocx = async (
             },
             run: { size: 20 },
           },
+          endnoteReference: { run: { superScript: true } },
+          endnoteText: {
+            paragraph: {
+              spacing: { after: 0, line: 240, lineRule: LineRuleType.AUTO },
+            },
+            run: { size: 20 },
+          },
         },
         paragraphStyles,
         characterStyles,
@@ -2009,7 +2056,8 @@ export const mdastToDocx = async (
       ? (await import("docx/layout")).estimatePageNumbersWith({ guess: true })
       : undefined,
     sections,
-    footnotes,
+    footnotes: footnotes === "endnote" ? undefined : notes,
+    endnotes: footnotes === "endnote" ? notes : undefined,
     numbering: {
       config: [
         {
