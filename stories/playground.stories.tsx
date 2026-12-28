@@ -348,8 +348,6 @@ const Component = ({
     const editor = (editorRef.current = createDocxEditor({
       container: previewRef.current!,
       mode: "view",
-      // Shrink pages to fit the width of the container
-      zoomMode: { type: "fit", fit: "pageWidth", maxZoom: 1 },
       fonts: packagedFonts(),
     }));
     editor.on("error", setError);
