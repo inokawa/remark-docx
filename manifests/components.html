@@ -857,15 +857,6 @@ const Controls = ({
           /&gt;
         &lt;/React.Fragment&gt;
       ))}
-      &lt;label&gt;columns&lt;/label&gt;
-      &lt;input
-        type=&quot;number&quot;
-        min={1}
-        value={o.columns ?? 1}
-        onChange={(e) =&gt;
-          onChange({ ...o, columns: e.target.valueAsNumber || 1 })
-        }
-      /&gt;
       &lt;label&gt;spacing (pt)&lt;/label&gt;
       &lt;input
         type=&quot;number&quot;
@@ -899,7 +890,6 @@ const Controls = ({
         }
       &gt;
         &lt;option&gt;page&lt;/option&gt;
-        &lt;option&gt;section&lt;/option&gt;
         &lt;option&gt;line&lt;/option&gt;
       &lt;/select&gt;
       &lt;label&gt;cover&lt;/label&gt;
@@ -1450,15 +1440,6 @@ const Controls = ({
           /&gt;
         &lt;/React.Fragment&gt;
       ))}
-      &lt;label&gt;columns&lt;/label&gt;
-      &lt;input
-        type=&quot;number&quot;
-        min={1}
-        value={o.columns ?? 1}
-        onChange={(e) =&gt;
-          onChange({ ...o, columns: e.target.valueAsNumber || 1 })
-        }
-      /&gt;
       &lt;label&gt;spacing (pt)&lt;/label&gt;
       &lt;input
         type=&quot;number&quot;
@@ -1492,7 +1473,6 @@ const Controls = ({
         }
       &gt;
         &lt;option&gt;page&lt;/option&gt;
-        &lt;option&gt;section&lt;/option&gt;
         &lt;option&gt;line&lt;/option&gt;
       &lt;/select&gt;
       &lt;label&gt;cover&lt;/label&gt;

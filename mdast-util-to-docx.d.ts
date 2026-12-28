@@ -46,7 +46,7 @@ type ListContext = Readonly<{
     tight?: boolean;
     end?: boolean;
 }>;
-type ThematicBreakType = "page" | "section" | "line";
+type ThematicBreakType = "page" | "line";
 type DirectionType = "ltr" | "rtl" | "vertical";
 type WarnFn = (reason: string, node?: mdast.Nodes) => void;
 type Context = Readonly<{
@@ -69,7 +69,6 @@ type Context = Readonly<{
     orderedId: (numbers: readonly number[], id?: string) => string;
     orderedMarkers: readonly ListMarker[];
     bookmarks: ReadonlyMap<mdast.Heading | string, string>;
-    sectionBreak: Paragraph;
     inlineHtml: ReadonlyMap<mdast.Html, readonly mdast.RootContent[]>;
     warn: WarnFn;
 }>;
@@ -175,11 +174,6 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
      */
     orientation?: "portrait" | "landscape";
     /**
-     * Number of page columns.
-     * @default 1
-     */
-    columns?: number;
-    /**
      * Spacing after Paragraphs in twip (1 twip == 1/1440 inch) or with a unit.
      * @default 160
      */
@@ -199,14 +193,13 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
      * An option to select how thematicBreak works.
      *
      * - "page": Page Break
-     * - "section": Section Break
      * - "line": Horizontal line
      * @default "page"
      */
     thematicBreak?: ThematicBreakType;
     /**
      * Treat the contents before the first thematicBreak as a cover page.
-     * The next page starts after it as page 1, with the table of contents if `toc` is set. `pageNumbers`, `lineNumbers` and `columns` are not applied to it.
+     * The next page starts after it as page 1, with the table of contents if `toc` is set. `pageNumbers` and `lineNumbers` are not applied to it.
      * Its h1 is in the Title style of Word, which is not listed in the table of contents.
      */
     cover?: boolean;
@@ -248,5 +241,5 @@ export declare const docxTextRuns: (value: string, { verbatim, ...options }: Omi
 }) => TextRun[];
 declare const supportedTypes: readonly ["png", "jpg", "gif", "bmp", "svg"];
 type SupportedImageType = (typeof supportedTypes)[number];
-export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, columns, spacing, direction, background, thematicBreak, cover, toc, pageNumbers, lineNumbers, protection, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
+export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, spacing, direction, background, thematicBreak, cover, toc, pageNumbers, lineNumbers, protection, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
 export {};
