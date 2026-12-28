@@ -46,7 +46,13 @@ type ListContext = Readonly<{
     tight?: boolean;
     end?: boolean;
 }>;
+type FootnoteContext = Readonly<{
+    type: FootnotesType;
+    number: (identifier: string) => number | undefined;
+    add: (identifier: string) => number[];
+}>;
 type ThematicBreakType = "page" | "line";
+type FootnotesType = "footnote" | "endnote";
 type DirectionType = "ltr" | "rtl" | "vertical";
 type WarnFn = (reason: string, node?: mdast.Nodes) => void;
 type Context = Readonly<{
@@ -62,10 +68,7 @@ type Context = Readonly<{
     direction?: DirectionType;
     definition: GetDefinition;
     images: ReadonlyMap<string, DocxImageData>;
-    footnote: Readonly<{
-        number: (identifier: string) => number | undefined;
-        add: (identifier: string) => number[];
-    }>;
+    footnote: FootnoteContext;
     orderedId: (numbers: readonly number[], id?: string) => string;
     orderedMarkers: readonly ListMarker[];
     bookmarks: ReadonlyMap<mdast.Heading | string, string>;
@@ -198,6 +201,14 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
      */
     thematicBreak?: ThematicBreakType;
     /**
+     * An option to select how footnotes work.
+     *
+     * - "footnote": Footnotes of Word, at the bottom of the page
+     * - "endnote": Endnotes of Word, at the end of the document
+     * @default "footnote"
+     */
+    footnotes?: FootnotesType;
+    /**
      * Treat the contents before the first thematicBreak as a cover page.
      * The next page starts after it as page 1, with the table of contents if `toc` is set. `pageNumbers` and `lineNumbers` are not applied to it.
      * Its h1 is in the Title style of Word, which is not listed in the table of contents.
@@ -241,5 +252,5 @@ export declare const docxTextRuns: (value: string, { verbatim, ...options }: Omi
 }) => TextRun[];
 declare const supportedTypes: readonly ["png", "jpg", "gif", "bmp", "svg"];
 type SupportedImageType = (typeof supportedTypes)[number];
-export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, spacing, direction, background, thematicBreak, cover, toc, pageNumbers, lineNumbers, protection, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
+export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, spacing, direction, background, thematicBreak, footnotes, cover, toc, pageNumbers, lineNumbers, protection, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
 export {};

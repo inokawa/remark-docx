@@ -892,6 +892,19 @@ const Controls = ({
         &lt;option&gt;page&lt;/option&gt;
         &lt;option&gt;line&lt;/option&gt;
       &lt;/select&gt;
+      &lt;label&gt;footnotes&lt;/label&gt;
+      &lt;select
+        value={o.footnotes ?? &quot;footnote&quot;}
+        onChange={(e) =&gt;
+          onChange({
+            ...o,
+            footnotes: e.target.value as DocxOptions[&quot;footnotes&quot;],
+          })
+        }
+      &gt;
+        &lt;option&gt;footnote&lt;/option&gt;
+        &lt;option&gt;endnote&lt;/option&gt;
+      &lt;/select&gt;
       &lt;label&gt;cover&lt;/label&gt;
       &lt;input
         type=&quot;checkbox&quot;
@@ -1474,6 +1487,19 @@ const Controls = ({
       &gt;
         &lt;option&gt;page&lt;/option&gt;
         &lt;option&gt;line&lt;/option&gt;
+      &lt;/select&gt;
+      &lt;label&gt;footnotes&lt;/label&gt;
+      &lt;select
+        value={o.footnotes ?? &quot;footnote&quot;}
+        onChange={(e) =&gt;
+          onChange({
+            ...o,
+            footnotes: e.target.value as DocxOptions[&quot;footnotes&quot;],
+          })
+        }
+      &gt;
+        &lt;option&gt;footnote&lt;/option&gt;
+        &lt;option&gt;endnote&lt;/option&gt;
       &lt;/select&gt;
       &lt;label&gt;cover&lt;/label&gt;
       &lt;input
