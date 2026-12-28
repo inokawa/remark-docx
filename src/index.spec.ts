@@ -110,14 +110,6 @@ describe("e2e", () => {
     );
   });
 
-  it("toc in empty section", async () => {
-    const file = await processor({
-      toc: true,
-      thematicBreak: "section",
-    }).process("---\n\ncontent");
-    expect(readXml(file.value, "word/document.xml")).toContain("TOC \\");
-  });
-
   it("author", async () => {
     const named = await processor({ creator: "Alice" }).process("content");
     const namedXml = readXml(named.value, "docProps/core.xml");
@@ -177,14 +169,6 @@ describe("e2e", () => {
     }
   });
 
-  it("break section", async () => {
-    const md = await fs.readFile(path.join(fixturesDir, "break.md"));
-    const file = await processor({ thematicBreak: "section" }).process(md);
-    for await (const xml of readDocx(file.value)) {
-      expect(xml).toMatchSnapshot();
-    }
-  });
-
   it("break with cover", async () => {
     const md = await fs.readFile(path.join(fixturesDir, "break.md"));
     const file = await processor({
@@ -192,7 +176,6 @@ describe("e2e", () => {
       toc: { title: "Contents" },
       pageNumbers: true,
       lineNumbers: true,
-      columns: 2,
       spacing: 0,
       thematicBreak: "line",
     }).process(md);
@@ -407,16 +390,15 @@ describe("e2e", () => {
     for (const options of [
       { size: { width: 2000 } },
       { margin: { top: 9000, bottom: 9000 } },
-      { columns: 20 },
     ]) {
       await expect(processor(options).process("a")).rejects.toThrow(
-        "Margins and columns leave no room on the page.",
+        "Margins leave no room on the page.",
       );
     }
   });
 
   it("table with no room for indents", async () => {
-    const options = { columns: 4 };
+    const options = { size: { width: 4596 } };
     const file = await processor(options).process("> > |a|b|\n> > |-|-|");
     const withoutIndents = await processor(options).process("|a|b|\n|-|-|");
     expect(readXml(file.value, "word/document.xml")).toBe(
@@ -530,12 +512,6 @@ describe("e2e", () => {
       ]);
     });
 
-    it("columns", async () => {
-      expect(await extents("![](3000x300.svg)", { columns: 2 })).toEqual([
-        [277, 28],
-      ]);
-    });
-
     it("table cell", async () => {
       expect(
         await extents("|a|b|c|d|\n|-|-|-|-|\n|![](3000x300.svg)|x|y|z|"),
@@ -554,7 +530,7 @@ describe("e2e", () => {
     });
 
     it("no room for indents", async () => {
-      const options = { columns: 4 };
+      const options = { size: { width: 4596 } };
       const [withoutIndents] = await extents("![](300x300.svg)", options);
       expect(
         await extents(
@@ -569,7 +545,7 @@ describe("e2e", () => {
       expect(
         await extents(
           "|![](300x300.svg)|b|c|d|e|f|g|h|i|j|\n|-|-|-|-|-|-|-|-|-|-|",
-          { columns: 4 },
+          { size: { width: 4596 } },
         ),
       ).toEqual([[11, 11]]);
     });
@@ -579,7 +555,7 @@ describe("e2e", () => {
       expect(
         await extents(
           `<img src="data:image/png;base64,${png.toString("base64")}" width="1200">`,
-          { columns: 2 },
+          { size: { width: 7033 } },
         ),
       ).toEqual([[277, 231]]);
     });

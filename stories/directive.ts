@@ -274,6 +274,8 @@ const columnsPlugin: RemarkDocxPlugin = async () => {
                 column: count
                   ? { count, space: SPACE }
                   : section.properties?.column,
+                // Continue the page numbers of the part before
+                page: { ...section.properties?.page, pageNumbers: undefined },
               },
               children: [],
             });

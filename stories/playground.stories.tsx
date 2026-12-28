@@ -176,15 +176,6 @@ const Controls = ({
           />
         </React.Fragment>
       ))}
-      <label>columns</label>
-      <input
-        type="number"
-        min={1}
-        value={o.columns ?? 1}
-        onChange={(e) =>
-          onChange({ ...o, columns: e.target.valueAsNumber || 1 })
-        }
-      />
       <label>spacing (pt)</label>
       <input
         type="number"
@@ -218,7 +209,6 @@ const Controls = ({
         }
       >
         <option>page</option>
-        <option>section</option>
         <option>line</option>
       </select>
       <label>cover</label>
