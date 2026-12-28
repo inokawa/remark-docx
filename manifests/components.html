@@ -1029,8 +1029,6 @@ const Component = ({
     const editor = (editorRef.current = createDocxEditor({
       container: previewRef.current!,
       mode: &quot;view&quot;,
-      // Shrink pages to fit the width of the container
-      zoomMode: { type: &quot;fit&quot;, fit: &quot;pageWidth&quot;, maxZoom: 1 },
       fonts: packagedFonts(),
     }));
     editor.on(&quot;error&quot;, setError);
@@ -1717,8 +1715,6 @@ const Component = ({
     const editor = (editorRef.current = createDocxEditor({
       container: previewRef.current!,
       mode: &quot;view&quot;,
-      // Shrink pages to fit the width of the container
-      zoomMode: { type: &quot;fit&quot;, fit: &quot;pageWidth&quot;, maxZoom: 1 },
       fonts: packagedFonts(),
     }));
     editor.on(&quot;error&quot;, setError);
