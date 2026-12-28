@@ -30,6 +30,7 @@ import {
   PageBreak,
   CheckBox,
   type ISectionPropertiesOptions,
+  type ISectionOptions,
   type IStylesOptions,
   type ICharacterStyleOptions,
   type IParagraphStyleOptions,
@@ -81,7 +82,6 @@ const INLINE_CODE_STYLE_NAME = "HTML Code";
 const TABLE_STYLE_ID = "TableGrid";
 const TABLE_STYLE_NAME = "Table Grid";
 
-const COLUMN_SPACE = 720;
 /** Left and right margins of cells in the default table style of docx.js */
 const TABLE_CELL_MARGIN = 108;
 /**
@@ -143,7 +143,7 @@ type ListContext = Readonly<{
   end?: boolean;
 }>;
 
-type ThematicBreakType = "page" | "section" | "line";
+type ThematicBreakType = "page" | "line";
 
 type DirectionType = "ltr" | "rtl" | "vertical";
 
@@ -169,7 +169,6 @@ type Context = Readonly<{
   orderedId: (numbers: readonly number[], id?: string) => string;
   orderedMarkers: readonly ListMarker[];
   bookmarks: ReadonlyMap<mdast.Heading | string, string>;
-  sectionBreak: Paragraph;
   inlineHtml: ReadonlyMap<mdast.Html, readonly mdast.RootContent[]>;
   warn: WarnFn;
 }>;
@@ -307,11 +306,6 @@ export interface DocxOptions extends Pick<
    */
   orientation?: "portrait" | "landscape";
   /**
-   * Number of page columns.
-   * @default 1
-   */
-  columns?: number;
-  /**
    * Spacing after Paragraphs in twip (1 twip == 1/1440 inch) or with a unit.
    * @default 160
    */
@@ -331,14 +325,13 @@ export interface DocxOptions extends Pick<
    * An option to select how thematicBreak works.
    *
    * - "page": Page Break
-   * - "section": Section Break
    * - "line": Horizontal line
    * @default "page"
    */
   thematicBreak?: ThematicBreakType;
   /**
    * Treat the contents before the first thematicBreak as a cover page.
-   * The next page starts after it as page 1, with the table of contents if `toc` is set. `pageNumbers`, `lineNumbers` and `columns` are not applied to it.
+   * The next page starts after it as page 1, with the table of contents if `toc` is set. `pageNumbers` and `lineNumbers` are not applied to it.
    * Its h1 is in the Title style of Word, which is not listed in the table of contents.
    */
   cover?: boolean;
@@ -598,22 +591,14 @@ const buildHeading: NodeBuilder<"heading"> = (node, ctx) => {
 };
 
 const buildThematicBreak: NodeBuilder<"thematicBreak"> = (node, ctx) => {
-  if (ctx.inFootnote && ctx.thematicBreak !== "line") {
-    ctx.warn(
-      `${ctx.thematicBreak === "page" ? "Page" : "Section"} breaks can't be in footnotes, leaving it out.`,
-      node,
-    );
+  if (ctx.thematicBreak === "line") {
+    return docxParagraph({ thematicBreak: true }, ctx);
+  }
+  if (ctx.inFootnote) {
+    ctx.warn("Page breaks can't be in footnotes, leaving it out.", node);
     return [];
   }
-  switch (ctx.thematicBreak) {
-    case "page":
-      return docxParagraph({ children: [new PageBreak()] }, ctx);
-    case "section":
-      // Sections are split when rendering the root
-      return ctx.sectionBreak;
-    case "line":
-      return docxParagraph({ thematicBreak: true }, ctx);
-  }
+  return docxParagraph({ children: [new PageBreak()] }, ctx);
 };
 
 const buildMarkerLine = (ctx: Context): Paragraph => {
@@ -711,10 +696,7 @@ const buildList: NodeBuilder<"list"> = (
 const buildListItem: NodeBuilder<"listItem"> = ({ children }, ctx) => {
   const results = renderContainer(children, ctx);
   // Only paragraphs can have numbering in Word
-  if (
-    ctx.list &&
-    (!(results.at(0) instanceof Paragraph) || results[0] === ctx.sectionBreak)
-  ) {
+  if (ctx.list && !(results.at(0) instanceof Paragraph)) {
     results.unshift(
       results.length ? buildMarkerLine(ctx) : docxParagraph({}, ctx),
     );
@@ -1307,7 +1289,6 @@ export const mdastToDocx = async (
     size,
     margin,
     orientation,
-    columns,
     spacing = 160,
     direction,
     background,
@@ -1627,13 +1608,9 @@ export const mdastToDocx = async (
   const contentWidth = bodyWidth - marginLeft - marginRight - marginGutter;
   const contentHeight = bodyHeight - marginTop - marginBottom;
   const vertical = direction === "vertical";
-  const lineWidth = vertical ? contentHeight : contentWidth;
-  const columnCount = columns || 1;
-  const columnWidth =
-    (lineWidth - COLUMN_SPACE * (columnCount - 1)) / columnCount;
   // https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/e7017520-06b4-438f-97d2-3e49f247ca9f
-  if (contentWidth <= 0 || contentHeight <= 0 || columnWidth <= 0) {
-    throw new Error("Margins and columns leave no room on the page.");
+  if (contentWidth <= 0 || contentHeight <= 0) {
+    throw new Error("Margins leave no room on the page.");
   }
 
   // Numbered in the order of rendering
@@ -1687,7 +1664,7 @@ export const mdastToDocx = async (
       }
       return results;
     },
-    width: columnWidth,
+    width: vertical ? contentHeight : contentWidth,
     height: vertical ? contentWidth : contentHeight,
     direction,
     style: {},
@@ -1733,42 +1710,22 @@ export const mdastToDocx = async (
     },
     orderedMarkers,
     bookmarks,
-    sectionBreak: new Paragraph({}),
     inlineHtml,
     warn,
   };
 
-  const sections: { children: DocxContent[]; cover?: boolean }[] = [];
-  const addToSections = (contents: DocxContent[], cover?: boolean) => {
-    for (const c of contents) {
-      if (c === ctx.sectionBreak) {
-        sections.push({ children: [], cover });
-      } else {
-        sections.at(-1)!.children.push(c);
-      }
-    }
-  };
+  let coverPage: DocxContent[] = [];
   let rest = node.children;
   if (cover) {
     const end = rest.findIndex((n) => n.type === "thematicBreak");
     if (end === -1) {
       warn("No cover page because there is no thematicBreak after it.");
     } else {
-      sections.push({ children: [], cover: true });
-      addToSections(
-        ctx.render(rest.slice(0, end), {
-          ...ctx,
-          width: lineWidth,
-          inCover: true,
-        }),
-        true,
-      );
+      coverPage = ctx.render(rest.slice(0, end), { ...ctx, inCover: true });
       rest = rest.slice(end + 1);
     }
   }
-  const body: DocxContent[] = [];
-  sections.push({ children: body });
-  addToSections(ctx.render(rest));
+  const body = ctx.render(rest);
 
   // Rendered after the body, as they may refer to any footnote in it
   const footnotes: { [id: number]: { children: (Paragraph | Table)[] } } = {};
@@ -1788,7 +1745,6 @@ export const mdastToDocx = async (
     const { title: tocTitle, depth = 3 } = tocOptions;
     // Prepend from the last to the first
     if (body.length) {
-      // The next section break already starts a new page
       body.unshift(new Paragraph({ children: [new PageBreak()] }));
     }
     body.unshift(
@@ -1887,32 +1843,59 @@ export const mdastToDocx = async (
 
   const orderedLevels = numberingLevels((i) => orderedMarkers[i]!);
 
-  const sectionProperties: ISectionPropertiesOptions = {
-    column: columns ? { count: columns } : undefined,
-    lineNumbers: lineNumbers
-      ? {
-          // https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/c4252e13-48d2-4ac9-9fb5-3b276d02be30
-          countBy: 1,
-          restart: LineNumberRestartFormat.CONTINUOUS,
-        }
-      : undefined,
-    page: {
-      textDirection: vertical ? "tbRl" : undefined,
-      size: { width: pageWidth, height: pageHeight, orientation },
-      margin: {
-        top: marginTop,
-        left: marginLeft,
-        bottom: marginBottom,
-        right: marginRight,
-        header: marginHeader,
-        footer: marginFooter,
-        gutter: marginGutter,
-      },
+  const page: ISectionPropertiesOptions["page"] = {
+    textDirection: vertical ? "tbRl" : undefined,
+    size: { width: pageWidth, height: pageHeight, orientation },
+    margin: {
+      top: marginTop,
+      left: marginLeft,
+      bottom: marginBottom,
+      right: marginRight,
+      header: marginHeader,
+      footer: marginFooter,
+      gutter: marginGutter,
     },
   };
-
+  const sections: ISectionOptions[] = [];
   // Empty sections would be empty pages
-  const filledSections = sections.filter((s) => s.children.length);
+  if (coverPage.length) {
+    sections.push({
+      properties: { page },
+      children: separateTables(coverPage, ctx) as FileChild[],
+    });
+  }
+  // Documents need a section for the settings of pages, even if they are empty
+  if (body.length || !coverPage.length) {
+    sections.push({
+      footers: pageNumbers
+        ? {
+            default: new Footer({
+              children: [
+                new Paragraph({
+                  style: FOOTER_STYLE_ID,
+                  alignment: AlignmentType.CENTER,
+                  children: [new TextRun({ children: [PageNumber.CURRENT] })],
+                }),
+              ],
+            }),
+          }
+        : undefined,
+      properties: {
+        lineNumbers: lineNumbers
+          ? {
+              // https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/c4252e13-48d2-4ac9-9fb5-3b276d02be30
+              countBy: 1,
+              restart: LineNumberRestartFormat.CONTINUOUS,
+            }
+          : undefined,
+        page: {
+          ...page,
+          pageNumbers: coverPage.length ? { start: 1 } : undefined,
+        },
+      },
+      children: separateTables(body, ctx) as FileChild[],
+    });
+  }
 
   const documentOptions: IPropertiesOptions = {
     title,
@@ -2025,39 +2008,7 @@ export const mdastToDocx = async (
     pageNumbers: tocOptions
       ? (await import("docx/layout")).estimatePageNumbersWith({ guess: true })
       : undefined,
-    // Documents need a section for the settings of pages, even if they are empty
-    sections: (filledSections.length ? filledSections : sections.slice(-1)).map(
-      (s, i, all) => ({
-        footers:
-          pageNumbers && !s.cover
-            ? {
-                default: new Footer({
-                  children: [
-                    new Paragraph({
-                      style: FOOTER_STYLE_ID,
-                      alignment: AlignmentType.CENTER,
-                      children: [
-                        new TextRun({ children: [PageNumber.CURRENT] }),
-                      ],
-                    }),
-                  ],
-                }),
-              }
-            : undefined,
-        properties: s.cover
-          ? { page: sectionProperties.page }
-          : all[i - 1]?.cover
-            ? {
-                ...sectionProperties,
-                page: {
-                  ...sectionProperties.page,
-                  pageNumbers: { start: 1 },
-                },
-              }
-            : sectionProperties,
-        children: separateTables(s.children, ctx) as FileChild[],
-      }),
-    ),
+    sections,
     footnotes,
     numbering: {
       config: [
