@@ -1002,40 +1002,6 @@ const buildMath: NodeBuilder<"math"> = (node, ctx) => {
   );
 };
 
-const buildFootnote = (
-  { children }: mdast.FootnoteDefinition,
-  ctx: Context,
-): (Paragraph | Table)[] => {
-  const noteCtx: Context = {
-    ...ctx,
-    inFootnote: true,
-  };
-  const contents = separateTables(
-    ctx
-      .render(children, noteCtx)
-      .filter((c) => c instanceof Paragraph || c instanceof Table),
-    noteCtx,
-  );
-  // Footnotes must start with a paragraph for the number, and end with a paragraph
-  const first = contents.at(0);
-  // Other blocks would take the number as their own, as items of lists do
-  if (first instanceof Paragraph && children[0]?.type === "paragraph") {
-    // Word writes a space after the number when it inserts a footnote
-    first.addRunToFront(
-      new TextRun({
-        text: " ",
-        rightToLeft: ctx.direction === "rtl" || undefined,
-      }),
-    );
-  } else {
-    contents.unshift(docxParagraph({}, noteCtx));
-  }
-  if (!(contents.at(-1) instanceof Paragraph)) {
-    contents.push(docxParagraph({}, noteCtx));
-  }
-  return contents;
-};
-
 const buildText: NodeBuilder<"text"> = ({ value }, { style, direction }) => {
   // Soft line breaks are spaces
   return docxTextRuns(value.replace(LINE_ENDING, " "), {
@@ -1761,8 +1727,36 @@ export const mdastToDocx = async (
   // Rendered after the body, as they may refer to any footnote in it
   const notes: { [id: number]: { children: (Paragraph | Table)[] } } = {};
   for (const [identifier, number] of footnoteNumbers) {
+    const { children } = footnoteDefinitions.get(identifier)!;
+    const noteCtx: Context = {
+      ...ctx,
+      inFootnote: true,
+    };
+    const contents = separateTables(
+      ctx
+        .render(children, noteCtx)
+        .filter((c) => c instanceof Paragraph || c instanceof Table),
+      noteCtx,
+    );
+    // Footnotes must start with a paragraph for the number, and end with a paragraph
+    const first = contents.at(0);
+    // Other blocks would take the number as their own, as items of lists do
+    if (first instanceof Paragraph && children[0]?.type === "paragraph") {
+      // Word writes a space after the number when it inserts a footnote
+      first.addRunToFront(
+        new TextRun({
+          text: " ",
+          rightToLeft: ctx.direction === "rtl" || undefined,
+        }),
+      );
+    } else {
+      contents.unshift(docxParagraph({}, noteCtx));
+    }
+    if (!(contents.at(-1) instanceof Paragraph)) {
+      contents.push(docxParagraph({}, noteCtx));
+    }
     notes[number] = {
-      children: buildFootnote(footnoteDefinitions.get(identifier)!, ctx),
+      children: contents,
     };
   }
 
