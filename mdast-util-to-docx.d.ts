@@ -121,6 +121,10 @@ type ListFormat = {
  * A number in twip (1 twip == 1/1440 inch), or a string with a unit such as `"25mm"`, `"2.5cm"`, `"1in"` and `"10pt"`.
  */
 type Length = number | UniversalMeasure;
+/**
+ * Converts a length with a unit to twip (1 twip == 1/1440 inch), which `spacing` in `styles` option is in.
+ */
+export declare const toTwip: (value: Length) => number;
 export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject" | "creator" | "keywords" | "description" | "styles" | "background"> {
     /**
      * Page size defined in twip (1 twip == 1/1440 inch) or with a unit.
@@ -176,11 +180,6 @@ export interface DocxOptions extends Pick<IPropertiesOptions, "title" | "subject
      * @default "portrait"
      */
     orientation?: "portrait" | "landscape";
-    /**
-     * Spacing after Paragraphs in twip (1 twip == 1/1440 inch) or with a unit.
-     * @default 160
-     */
-    spacing?: Length;
     /**
      * Direction of texts.
      * @default "ltr"
@@ -252,5 +251,5 @@ export declare const docxTextRuns: (value: string, { verbatim, ...options }: Omi
 }) => TextRun[];
 declare const supportedTypes: readonly ["png", "jpg", "gif", "bmp", "svg"];
 type SupportedImageType = (typeof supportedTypes)[number];
-export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, spacing, direction, background, thematicBreak, footnotes, cover, toc, pageNumbers, lineNumbers, protection, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
+export declare const mdastToDocx: (node: mdast.Root, { plugins, image, title, subject, creator, keywords, description, styles, size, margin, orientation, direction, background, thematicBreak, footnotes, cover, toc, pageNumbers, lineNumbers, protection, orderedListFormat, }: DocxOptions | undefined, file: VFile) => Promise<Uint8Array>;
 export {};

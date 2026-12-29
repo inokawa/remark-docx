@@ -864,15 +864,6 @@ const Controls = ({
           /&gt;
         &lt;/React.Fragment&gt;
       ))}
-      &lt;label&gt;spacing (pt)&lt;/label&gt;
-      &lt;input
-        type=&quot;number&quot;
-        min={0}
-        value={universalMeasureToTwips(o.spacing ?? 160) / 20}
-        onChange={(e) =&gt;
-          onChange({ ...o, spacing: `${e.target.valueAsNumber || 0}pt` })
-        }
-      /&gt;
       &lt;label&gt;direction&lt;/label&gt;
       &lt;select
         value={o.direction ?? &quot;ltr&quot;}
@@ -1550,15 +1541,6 @@ const Controls = ({
           /&gt;
         &lt;/React.Fragment&gt;
       ))}
-      &lt;label&gt;spacing (pt)&lt;/label&gt;
-      &lt;input
-        type=&quot;number&quot;
-        min={0}
-        value={universalMeasureToTwips(o.spacing ?? 160) / 20}
-        onChange={(e) =&gt;
-          onChange({ ...o, spacing: `${e.target.valueAsNumber || 0}pt` })
-        }
-      /&gt;
       &lt;label&gt;direction&lt;/label&gt;
       &lt;select
         value={o.direction ?? &quot;ltr&quot;}
