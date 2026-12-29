@@ -4,6 +4,10 @@
 
 # index
 
+## Functions
+
+- [toTwip](functions/toTwip.md)
+
 ## Interfaces
 
 - [DocxOptions](interfaces/DocxOptions.md)
