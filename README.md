@@ -99,6 +99,44 @@ To embed local images, use [remark-embed-images](https://github.com/remarkjs/rem
 npx remark input.md --use remark-embed-images --use remark-docx=image:true --output output.docx
 ```
 
+## Style
+
+Set `styles.default` option to change fonts, sizes, colors and spacing. It is merged into the default styles, so set only what to change.
+
+```javascript
+import docx, { toTwip } from "remark-docx";
+
+const processor = unified()
+  .use(markdown)
+  .use(docx, {
+    styles: {
+      default: {
+        // Base of all texts. Headings have their own size, color and spacing
+        document: {
+          run: {
+            font: "Georgia",
+            size: 24, // in half-points, 12pt
+          },
+          paragraph: {
+            spacing: {
+              after: toTwip("6pt"), // space after paragraphs
+              line: 360, // line spacing, 240 is single and 360 is 1.5
+            },
+          },
+        },
+        // Set heading2 - heading6 in the same way
+        heading1: {
+          run: { size: 40, bold: true, color: "000000" },
+        },
+      },
+    },
+  });
+```
+
+`run` is for text and `paragraph` is for blocks. See [docx](https://docx.js.org/#/usage/styling-with-js) for what can be set in them.
+
+For the page itself, use `size`, `margin` and `orientation` options.
+
 ## Image
 
 Set `image` option to embed `png`, `jpg`, `gif` and `bmp` images.
