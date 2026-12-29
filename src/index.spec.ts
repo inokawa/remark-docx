@@ -10,7 +10,11 @@ import directive from "remark-directive";
 import Zip from "adm-zip";
 import prettier from "prettier";
 import { Paragraph, TextRun, type ParagraphChild } from "docx";
-import docx, { type DocxOptions, type RemarkDocxPlugin } from "./index.js";
+import docx, {
+  toTwip,
+  type DocxOptions,
+  type RemarkDocxPlugin,
+} from "./index.js";
 import { shikiPlugin } from "./plugins/shiki/index.js";
 import { codeToImagePlugin } from "./plugins/code-to-image/index.js";
 import { mermaidPlugin } from "./plugins/mermaid/index.js";
@@ -177,7 +181,9 @@ describe("e2e", () => {
       pageNumbers: true,
       lineNumbers: true,
       footnotes: "endnote",
-      spacing: 0,
+      styles: {
+        default: { document: { paragraph: { spacing: { after: 0 } } } },
+      },
       thematicBreak: "line",
     }).process(md);
     for await (const xml of readDocx(file.value)) {
@@ -377,7 +383,11 @@ describe("e2e", () => {
         footer: "10mm",
         gutter: "5mm",
       },
-      spacing: "12pt",
+      styles: {
+        default: {
+          document: { paragraph: { spacing: { after: toTwip("12pt") } } },
+        },
+      },
     }).process(md);
     const expected = await processor({
       size: { width: 8391, height: 11906 },
@@ -390,7 +400,11 @@ describe("e2e", () => {
         footer: 567,
         gutter: 283,
       },
-      spacing: 240,
+      styles: {
+        default: {
+          document: { paragraph: { spacing: { after: 240 } } },
+        },
+      },
     }).process(md);
     for (const name of ["word/document.xml", "word/styles.xml"]) {
       expect(readXml(file.value, name)).toBe(readXml(expected.value, name));
