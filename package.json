@@ -47,8 +47,8 @@
     "unist-util-visit-parents": "^6.1.0"
   },
   "devDependencies": {
-    "@docx-editor.dev/core": "^2.46.0",
-    "@docx-editor.dev/fonts": "^2.46.0",
+    "@docx-editor.dev/core": "^2.47.0",
+    "@docx-editor.dev/fonts": "^2.47.0",
     "@prettier/plugin-xml": "^3.4.2",
     "@storybook/react-vite": "^11.0.0",
     "@types/file-saver": "^2.0.7",
