@@ -77,6 +77,7 @@ describe("e2e", () => {
         const xml = await prettier.format(z.readAsText(e), {
           parser: "xml",
           plugins: ["@prettier/plugin-xml"],
+          xmlWhitespaceSensitivity: "preserve",
         });
         yield xml;
       }
