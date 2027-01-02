@@ -984,10 +984,11 @@ exports[`e2e > article 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -3427,10 +3428,11 @@ exports[`e2e > article rtl 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -5240,10 +5242,11 @@ exports[`e2e > blockquote 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -6771,10 +6774,11 @@ exports[`e2e > break 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -8290,10 +8294,11 @@ exports[`e2e > break with cover 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -9775,10 +9780,11 @@ exports[`e2e > characters 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -13716,10 +13722,11 @@ exports[`e2e > code 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -15326,10 +15333,11 @@ exports[`e2e > decoration 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -17025,10 +17033,11 @@ exports[`e2e > directive 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -18746,10 +18755,11 @@ exports[`e2e > footnotes 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -21727,10 +21737,11 @@ exports[`e2e > footnotes as endnotes 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -24239,10 +24250,11 @@ exports[`e2e > frontmatter 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -25540,10 +25552,11 @@ exports[`e2e > heading 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -27090,10 +27103,11 @@ exports[`e2e > heading toc 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -28723,10 +28737,11 @@ exports[`e2e > heading toc with options 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -31109,10 +31124,11 @@ exports[`e2e > html 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -32498,10 +32514,11 @@ exports[`e2e > image 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -34887,10 +34904,11 @@ exports[`e2e > latex 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -36401,10 +36419,11 @@ exports[`e2e > link 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -37951,10 +37970,11 @@ exports[`e2e > link heading 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -39451,10 +39471,11 @@ exports[`e2e > list bullet 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -41232,10 +41253,11 @@ exports[`e2e > list multiple blocks 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -43117,10 +43139,11 @@ exports[`e2e > list ordered 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -45015,10 +45038,11 @@ exports[`e2e > list ordered start 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -47756,10 +47780,11 @@ exports[`e2e > list spread 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -50033,10 +50058,11 @@ exports[`e2e > list task 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -51629,10 +51655,11 @@ exports[`e2e > math 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -55248,10 +55275,11 @@ exports[`e2e > mermaid 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -56504,10 +56532,11 @@ exports[`e2e > paragraph 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -58003,10 +58032,11 @@ exports[`e2e > rtl 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -60210,10 +60240,11 @@ exports[`e2e > styles changing default styles in part 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -61657,10 +61688,11 @@ exports[`e2e > svg 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
@@ -63834,10 +63866,11 @@ exports[`e2e > table align 2`] = `
       <w:color w:val="1F4D78" />
     </w:rPr>
   </w:style>
-  <w:style w:type="paragraph" w:styleId="Strong">
+  <w:style w:type="character" w:styleId="Strong">
     <w:name w:val="Strong" />
-    <w:basedOn w:val="Normal" />
-    <w:next w:val="Normal" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:uiPriority w:val="22" />
+    <w:unhideWhenUsed />
     <w:qFormat />
     <w:rPr>
       <w:b />
